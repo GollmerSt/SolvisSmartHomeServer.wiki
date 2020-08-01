@@ -1,5 +1,4 @@
-# SolvisSmartHomeServer
-## Einführung
+# Einführung
 
 Die SolvisRemote bietet einen Zugriff über mehrere Web-Seiten an. Über diese kann der aktuelle Status der Anlage untersucht werden und Einstellungen der Anlage verändert werden.
 
