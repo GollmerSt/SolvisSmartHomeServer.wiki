@@ -15,3 +15,5 @@
 * [Verwendete Schnittstellen der Solvis-Anlage](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Verwendete-Schnittstellen-der-Solvis-Anlage)
 
 * [Interne Komponenten des SolvisSmartHomeServer](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Interne-Komponenten-des-SolvisSmartHomeServer)
+
+* ![Ablauf des Programmes](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms)
