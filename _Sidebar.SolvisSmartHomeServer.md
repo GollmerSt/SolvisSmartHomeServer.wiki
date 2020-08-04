@@ -16,4 +16,4 @@
 
 * [Interne Komponenten des SolvisSmartHomeServer](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Interne-Komponenten-des-SolvisSmartHomeServer)
 
-* ![Ablauf des Programmes](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms)
+* [Ablauf des Programmes](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms)
