@@ -31,3 +31,77 @@
 </tr>
 <tr><td>--onBoot</td><td>Im Zusammenhang mit --create-task-xml zu verwenden. Der erstellte Windows-Task startet des SolvisSmartHomeServer nach jedem Boot-Vorgang, andernfalls erst mit der User-Anmeldung.</td></tr>
 </table>
+
+## Dateien
+
+Folgende Dateien dienen der Konfiguration und der datenablage des Programmes:
+
+Name               | Beschreibung
+------------------ | --------------
+base.xml           | Hier finden sich die wesentlichen Anlagen-, Anwender- und Netzwerk-spezifischen Konfigurationsdaten. Sie ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
+control.xml        | Enthält die wesentlichen Informationen. Dort sind die Daten enthalten, welche Bildschirmbereiche zur Identifikation der Bildschirme herangezogen werden müssen, welche Touch-Points unter welchen Umständen gedrückt werden müssen, die Auswertungsinformation für die Daten des Hex-Strings sowie weitere programmbezogene Daten.
+log4j2.xml         | Datei zur Steuerung des Log4j2-Loggings (wird aktuell nicht genutzt, durch TinyLog ersetzt).
+tinylog.properties | Datei zur Steuerung des Tiny-Loggings.
+graficData.xml     | Eine vom Programm generierte Datei mit den zur Identifikation der Bildschirme notwendigen Bildausschnitten. Diese Datei wird beim Learning generiert.
+measurements.xml   | Datei mit den Messwerten X*.*. Diese Messwerte werden bei einem Beenden des Programms sowie stündlich (veränderbar im control.xml)  gespeichert.
+
+Bis auf die Datei „log4j2.xml“ existiert für jede der XML-Dateien ein XML-Shema. In dieser Datei sind die einzelnen XML-Elemente dokumentiert. Auf eine weitere Dokumentation wird hier daher verzichtet. Wenn jemand die control.xml verändern will, sollte er einen XML-Editor verwenden, der auch mit den XSD-Dateien umgehen kann (z.B. der XML-Editor des Eclipse-Pakets). Auf diese Weise werden die Fehlermöglichkeiten reduziert. In dem Editor kann man sich dann in der Regel zu jedem Attribut/Element auch die dazugehörige Dokumentation ansehen (in Eclipse durch Tool-Tips).
+
+### Die Properties-Datei „tinylog.properties“
+Seit Version V01.00.11 zum Loggen nicht mehr Log4j2 verwendet sonder TinyLog. Dadurch ist das Programmpaket um 2 MByte kleiner geworden (nun 1,4 MByte). Der Fileinhalt sieht wie folgt aus:
+
+```properties
+writer1             = console  
+writer1.level       = error  
+writer1.format      = {date: HH:mm:ss,SSS}|{level}|{message}  
+writer1.tag         = -  
+  
+writer2             = rolling file  
+writer2.level       = info  
+writer2.file        = solvis-tiny.log.{count}  
+writer2.format      = [{date: yyyy-MM-dd HH:mm:ss,SSS}] {level} {message}  
+writer2.append      = true  
+writer2.policies    = size: 1mb  
+writer2.backups     = 5  
+  
+writer3             = console  
+writer3.level       = info  
+writer3.format      = {date: HH:mm:ss,SSS}|LEARN|{message}  
+writer3.tag         = LEARN  
+
+writer4             = rolling file  
+writer4.level       = error  
+writer4.file        = solvis-error.log.{count}  
+writer4.format      = [{date: yyyy-MM-dd HH:mm:ss,SSS}] {level} {message}  
+writer4.append      = true  
+writer4.policies    = size: 1mb  
+writer4.backups     = 2  
+
+writingthread       = false  
+autoshutdown        = false  
+```
+Wenn mehr geloggt werden soll, ist der Wert des Properties „writer2.level“ von „info“ auf „debug“ zu stellen. Dies ist zur Fehleranalyse u. U. notwendig.
+
+### Die XML-Datei „log4j2.xml“
+
+Bis zur Version V01.00.10 genutzt.
+
+Der Server nutzt log4j2 von der Apache Software Foundation. Dieses System bietet eine Vielzahl von Möglichkeiten, so ermöglichst es auch das Logging auch in einer Datenbank.
+
+Für den Anwender ist der letzte Abschnitt dieser Datei interessant:
+```xml
+<Async name="Async">
+	<appender-ref ref="Solvis" level="info" />
+	<appender-ref ref="Console" level="LEARN"/>
+	<appender-ref ref="Solvis-Error" level="error"/>
+	<!-- appender-ref ref="RFC5424" level="info"/ --> <!-- Database logging -->
+</Async>
+```
+Der erste Appender (Solvis) schreibt in die Datei „solvis.log“. In der obigen Einstellungen werden alle Levels ab „info“ dort reingeschrieben. Zur Fehlersuche ist es sinnvoll „info“ durch „debug“ zu ersetzen. Dann liefert der Log noch mehr Informationen.
+
+Der zweite Appender (Console) bestimmt, was auf die Konsole geschrieben wird. Mit der obigen Definition werden nur die Ausgaben des Lern-Vorgangs sowie Fehlermeldungen ausgegeben. Läuft der Server als Service, kann man die letzten Meldungen mittels „sudo systemctl status“ ausgeben lassen.
+
+Der dritte Appender (Solvis-Error) bewirkt, dass Fehlermeldungen in eine Extra-Datei mit dem Namen „solvis-error.log“ geschrieben werden.
+
+Der letzte auskommentierte Appender (RFC5424) wäre für ein Datenbank-Logging notwendig. Der ist aktuell nicht aktiv und die in der log4j2.xml dazu notwendigen Teile habe ich einfach die verwendet, die ich auch in der Arbeit verwende. Das erfordert noch weitere Infrastruktur, daher ist das erst mal auskommentiert.
+
