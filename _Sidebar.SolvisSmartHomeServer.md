@@ -21,6 +21,10 @@
 
 * [Entwicklungsumgebung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Aufbau-der-Entwicklungsumgebung)
 
-* Anhang
+Anhang:
 
-  * [Kommando-Zeilen-Parameter](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#kommando-zeilen-parameter)
+* [Kommando-Zeilen-Parameter](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#kommando-zeilen-parameter)
+
+* Schnittstellen
+
+  * [Server-Client](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client)
