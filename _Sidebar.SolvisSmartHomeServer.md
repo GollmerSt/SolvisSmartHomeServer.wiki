@@ -21,6 +21,7 @@
 
 Anhang:
 
+* [FAQs](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/FAQs)
 * [Kommando-Zeilen-Parameter](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#kommando-zeilen-parameter)
 * [Steuer/Daten-Dateien](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#dateien)
 * [Makefile-Aufrufsarten](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#das-makefile)
