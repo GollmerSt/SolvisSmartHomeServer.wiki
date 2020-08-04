@@ -11,3 +11,5 @@
   * [Installation unter Linux](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Installation#solvissmarthome-server-linux-installation)
   * [Installation unter Windows](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Installation#solvissmarthome-server-windows-installation)
   * [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml)
+
+* ![Verwendete Schnittstellen der Solvis-Anlage](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Verwendete-Schnittstellen-der-Solvis-Anlage)
