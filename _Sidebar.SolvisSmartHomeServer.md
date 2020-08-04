@@ -28,3 +28,4 @@ Anhang:
 * Schnittstellen
 
   * [Server-Client](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client)
+  * [MQTT](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle)
