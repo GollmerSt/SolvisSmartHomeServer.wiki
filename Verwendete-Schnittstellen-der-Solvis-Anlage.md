@@ -6,8 +6,12 @@ Dies kann man unter der folgenden Adresse auslesen:
 
 > `http://<tcp-ip-Adresse der Solvis-Anlage>/sc2_val.xml?`
 
-Dieser String wurde bisher auch durch das Fhem-Modul „73_SolvisMax.pm“ ausgewertet um die Daten auf der FHEM-Oberfläche darstellen zu können.
-Über diesen Weg lassen sich jedoch nicht die Anlagenparameter – wie Tag-/Nacht-Temperatur, Raumeinfluss etc. – verändern. Das geht nur über die SolvisControl, deren Web-Seite unter folgender Adresse zugänglich ist:
+Dieser String wurde bisher auch durch das Fhem-Modul „73_SolvisMax.pm“ ausgewertet um die Daten auf der FHEM-Oberfläche darstellen zu können. Auch andwere SmartHome - Systeme nutzten diesen Weg.
+
+
+Über diesen Weg lassen sich jedoch nicht die Anlagenparameter – wie Tag-/Nacht-Temperatur, Raumeinfluss etc. – verändern. Erst mit den neuesten Anlagen hat Solvis einen Zugang über das Modbus-Interface implementiert. Bei älteren Anlagen ist es meist nicht nachrüstbar.
+
+Dort geht Modifikation der Anlagenparameter nur über die SolvisRemotel, deren Web-Seite unter folgender Adresse zugänglich ist:
 
 > `http://<tcp-ip-Adresse der Solvis-Anlage>/remote.html`
 
