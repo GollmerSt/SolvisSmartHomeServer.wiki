@@ -10,6 +10,7 @@ Bei Learning-Vorgang erscheint folgende Fehlermeldung:
 ```
 Diese Fehlermeldung kann beim Anlernvorgang bis zur Programmversion 1.2 auftreten.
 
-Bis zu dieser Version war es erforderlich, **vor** dem Start des Learning den Anlagenstatus (erreichbar über Sonstig/Anlagenstatus) auf den Anlagenstatus des Warmwasserkreislaufes zu setzen. Bei Anlagen mit einem Solarkreislauf steht der Anlagenmodus meist auf dem Solarkreislauf.
+Dieser Fehler tritt auf, wenn **vor** dem Start des Learning der Anlagenstatus (erreichbar über Sonstig/Anlagenstatus) nicht auf dem Bild "Warmwasserkreislauf" stand. Bei Anlagen mit einem Solarkreislauf steht der Anlagenmodus meist auf dem Bild mit dem Solarkreislauf, vor dem Learning muss der Anwender diesen manuell auf das des Warmwasserkreislaufes stellen.
 
-Von der Version 1.3 an sollte dsa nicht mehr auftreten, da in dieser Version der Learning-Algorithmus umfangreich verbessert wurde.
+Von der Version 1.3 an sollte dsa nicht mehr auftreten, da in dieser Version der Learning-Algorithmus umfangreich verbessert wurde und der
+Anlagenstatus belie
