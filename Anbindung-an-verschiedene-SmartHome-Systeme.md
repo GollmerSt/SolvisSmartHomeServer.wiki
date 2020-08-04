@@ -30,10 +30,9 @@ Zusätzliche subscriptions | Topic/#                         | Subscription, wel
 
 Hierbei ist
 
-|       |        |
-|------ | ------ |
-|Topic  | der Wert von „topicPrefix“ der in base.xml zutragen ist |
-|Client | Ein vom User festzulegender Name, über den der IoBroker MQTT Client beim SolvisSmartHomeServer identifiziert wird (z.B. IoBroker). |
+<table>
+  <tr><td>Topic</td><td>Der Wert von „topicPrefix“ der in base.xml zutragen ist.</td></tr>
+  <tr><td>Client </td><td>Ein vom User festzulegender Name, über den der IoBroker MQTT Client beim SolvisSmartHomeServer identifiziert wird (z.B. IoBroker).</td></tr></table>
 
 Im Installationspaket befindet sich die Datei _mqtt.0.SolvisSmartHomeServer.json_. Diese Datei kann man den eigenen Wünschen anpassen und anschließend in die Objekt-Liste des IoBrokers importieren.
 
