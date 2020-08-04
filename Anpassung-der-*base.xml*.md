@@ -1,0 +1,145 @@
+Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen.
+Die Datei „base.xml“ enthält die wesentlichen Daten, welche vom Anwender anzupassen sind.
+Es enthält aktuell (Stand 4.084.2020) folgenden Inhalt:
+
+## Aufbau der XML-Datei:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:BaseData xmlns:tns="http://www.example.org/control"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.example.org/control base.xsd ">
+	<tns:ExecutionData timeZone="Europe/Berlin"
+		port="10735" writablePathLinux="/opt/fhem"
+		writeablePathWindows="C:\JavaPgms\SolvisSmartHomeServer\log"
+		echoInhibitTime_ms="2000" />
+	<tns:Units>
+		<tns:Unit id="mySolvis" type="SolvisMax" configOrMask="0x00"
+			fwLth2_21_02A="true" account="account" passwordCrypt="AES-coded"
+			url="aaa.bbb.ccc.ddd" defaultAverageCount="12"
+			measurementHysteresisFactor="4"
+			defaultReadMeasurementsInterval_ms="10000"
+			forcedUpdateInterval_ms="3600000" doubleUpdateInterval_ms="10000"
+			bufferedInterval_ms="60000" watchDogTime_ms="30000"
+			releaseBlockingAfterUserAccess_ms="300000"
+			releaseBlockingAfterServiceAccess_ms="3600000"
+			delayAfterSwitchingOnEnable="true"
+			ignoredFrameThicknesScreenSaver="3">
+			<tns:Features>
+				<tns:ClockTuning>false</tns:ClockTuning>
+				<tns:EquipmentTimeSynchronisation>false</tns:EquipmentTimeSynchronisation>
+				<tns:UpdateAfterUserAccess>false</tns:UpdateAfterUserAccess>
+				<tns:DetectServiceAccess>false</tns:DetectServiceAccess>
+				<tns:PowerOffIsServiceAccess>false</tns:PowerOffIsServiceAccess>
+				<tns:SendMailOnError>false</tns:SendMailOnError>
+				<tns:ClearErrorMessageAfterMail>false</tns:ClearErrorMessageAfterMail>
+				<tns:OnlyMeasurements>true</tns:OnlyMeasurements>
+			</tns:Features>
+		</tns:Unit>
+	</tns:Units>
+	<tns:Mqtt enable="false" brokerUrl="192.168.0.71" port="1883"
+		subscribeQoS="1" publishQoS="1" idPrefix="SolvisSmartHomeServer"
+		topicPrefix="SolvisSmartHomeServer" />
+	<tns:ExceptionMail port="5870"
+		passwordCrypt="AES-coded" name="Vorname Nachname" securityType="TLS"
+		provider="securesmtp.t-online.de" from="Mailadresse@t-online.de">
+		<tns:Recipients>
+			<tns:Recipient address="Mailadresse@t-online.de"
+				type="TO" />
+			<tns:Recipient address="Mailadresse@gmail.com"
+				type="TO" />
+		</tns:Recipients>
+	</tns:ExceptionMail>
+</tns:BaseData>
+```
+## Verschlüsselung der Passwörter
+Von der Version 1.00.02 an sind die Passwörter in diese Datei AES-256-verschlüsselt einzutragen. Nur für die Solvis-Anlage kann noch das Password im Klartext drin stehen.
+
+Um diese Werte unter Linux zu generieren, ist der  makefile-Aufruf `sudo make crypt`zu nutzen.
+
+Unter Windows ist hierzu nach der Installation im Startmenü der Eintrag `SolvisSmartHomeServer/Crtypt` auszuwählen.
+	
+Es wird anschließend nach dem zu verschlüsselnden Wort gefragt. Im Anschluss erfolgt die Ausgabe des verschlüsselten Wortes.
+
+## Notwendige Anpassungen
+
+Folgende Werte des obigen XML-Files müssen entsprechend der beim Anwender vorliegenden Voraussetzungen angepasst werden.:
+
+Wert                         | Bedeutung
+---------------------------- | ---------
+writablePathLinux            | Pfad (für Linux), in dem der Server seine Dateien ablegt
+writeablePathWindows         | Pfad (für Windows), in dem der Server seine Dateien ablegt
+id                           | ID der Solvis-Anlage, entspricht in FHEM dem Gerätenamen
+fwLth2_21_02A                | Die Solvis-RemoteControl-Firmwares vor der Version 2.21.02A haben einen Bug, der durch Setzen dieses Attributes auf „true“ umgangen wird. Da bei der Umgehung dieses Bugs eine Fehlermeldung ignoriert wird, sollte man auf eine neuere Firmware updaten.
+Type                         | Typ der Anlage, aktuell nur „SolvisMax“ oder „SolvisBen“ möglich
+configOrMask                 | Dient dazu, die Konfiguration der Solvis-Anlage noch genauer zu bestimmen, soweit sie nicht automatisiert ermittelt werden können. 
+account                      | Account der Solvis-Anlage
+passwordCrypt                | Password der Solvis-Anlage AES-256 verschlüsselt 
+password                     | Passwort der Solvis-Anlage  (depricated)
+url                          | Url der Solvis-Anlage
+ClockTuning                  | true:	Die Uhr wird automatisch eingestellt, Genauigkeit ± 31s
+EquipmentTimeSynchronisation | true:	Synchronisation der sekundengenauen Laufzeiten von bestimmten Geräten (z.B. Brenner, Pumpen) der Anlage mit den stündlichen der SolvisControl
+UpdateAfterUserAccess        | true:	Nach jedem Anwenderzugriff werden automatisch die Anlagenparameter abgefragt
+DetectServiceAccess          | true:	Es werden die Service-Screens "Schornsteinfeger", "Nutzerauswahl", "Nutzerauswahl-Code" besonders behandlt, werden diese erkannt, sind sämtliche Gui-Actionen für 1h 	deaktiviert. Jeder Anwender-Eingriff in dieser Zeit triggert die Stunde erneut.
+PowerOffIsServiceAccess	     | true:	Wird ein Power-Off der Anlage erkannt, wird der wie ein Zugriff auf die Service-Screens behandelt (siehe vorheriges Element)
+SendMailOnError	True         | Wird das Fehlerfenster oder der Fehler-Button erkannt, wird einen Mail versendet
+ClearErrorMessageAfterMail   |   true:	Im Fehlerfall der Solvis-Anlage erscheint eine Message-Box auf dem Bildschirm. Wenn die Mail eingerichtet ist wird eine Hardcopy dieser Messagebox per Mail versendet. Ist das erfolgt  wird mit der „<“-Taste die MessageBox verlassen und die GUI-Steuerung bleibt erhalten. Im anderen Fall ist die GUI-Steuerung unterdrückt.
+OnlyMeasurements             | true:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht
+
+### Werte der configOrMask
+Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können
+Aktuell sind folgende Werte möglich:
+Wert | Bedeutung
+---- | ---------
+0x00 | Standard (default)
+0x10 | Solaranlage mit externem Plattenwärmetauscher und zwei Pumpen A01 und A07
+
+
+Zu beachten:
+Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand” bis hin zum möglichen Absturz der SolvisControl beim  Feature „ClockFineTuning”). Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
+
+## Anpassungen bei der Nutzung der MQTT-Schnittstelle
+
+Will man die MQTT-Schnittstelle nutzen, muss man im Mqtt-Tag noch folgende Parameter anpassen:
+
+Wert         | Bedeutung
+------------ | ---------
+enable       | True enabled die MQTT-Schnittstelle
+brokerUrl    | Url des Brokers (ohne Protokoll)
+port         | Port dees Brokers, Standard ist 1883
+subscribeQoS | Quality of service zum Empfang (0 … 2)
+publishQoS   | Quality of service zum Sendeng (0 … 2)
+idPrefix     | Prefix der Mqtt-Id des Servers (wird mit einer eindeutigen Zufallsnummer ergänzt)
+topicPrefix  | Prefix der MQTT-Topics
+
+## Weitere Anpassungsmöglichkeiten
+
+Die übrigen Parameter können vom User angepasst werden und haben folgende Bedeutung:
+
+Wert                                 | Bedeutung
+------------------------------------ | ---------
+Port                                 | Port des Servers, über den sich der Client mit dem Server verbinden kann
+echoInhibitTime_ms                   | Je nach SmartHome-System-Realisierung kann es sein, dass vom Server gesendete Werte als Stellwerte vom SmartHome-System zurückgesendet werden. Der Server ignoriert über diese echoInhibitTime die zurückgesendeten Stellwerte mit dem identischen Wert.
+defaultAverageCount                  | Anzahl der Messwerte, über die der Mittelwert gebildet wird
+measurementHysteresisFactor          | Hysteresis-Faktor für Messungen, über die ein Mittelwert gebildet wird. Bei 0 führt jede Änderung zu einer Messwertausgabe, bei != 0 wird abhängig vom Sensorrauschen die Hysteresis eingestellt.
+forcedUpdateInterval_ms              | Nach Ablauf dieser Zeit werden sämtliche Messwerte zum Client gesendet. Zum Disablen ist hier 0 einzutragen.
+doubleUpdateInterval_ms              | Symmetrisch um den Zeitpunkt, der durch forcedUpdateInterval_ms vorgegeben ist, erfolgen Updates sämtlicher Messwerte. Dadurch füllen die Messkurven sauber das FHEM-Diagramm von links nach rechts, ohne Anfangs- und Endlücken.
+bufferedInterval_ms                  | Bei bestimmten Messwerten kann hiermit die minimale Zeit zwischen der Ausgabe von 2 Messwerten bestimmt werden. Zum Disablen ist hier 0 einzutragen.
+releaseBlockingAfterUserAccess_ms    | Zeit, in der die GUI-Steuerung des Servers nach Erkennung eines User-Eingriffs deaktiviert ist (default: 5 Minuten)
+releaseBlockingAfterServiceAccess_ms | Zeit, in der die GUI-Steuerung des Servers nach Erkennung eines Service-Eingriffs deaktiviert ist (default: 2 Stunden)
+delayAfterSwitchingOnEnable          | Bestimmte Sensoren benötigen bei meiner Anlage nach dem Einschalten relativ viel Zeit, bis sie stabile Werte anzeigen (Der Raumfühler benötigt 25 min). Mit diesem Parameter kann dieses Verhalten deaktiviert werden.
+defaultReadMeasurementsInterval_ms   | Gibt die Zeit vor, in welchem Abstand die Messwerte der Solvis-Anlage gelesen werden.
+ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bildschirms Fragmente zu sehen sind, muss der Rand-Bereich zur Bildschirmschoner-Erkennung ausgeblendet werden. Die Breite dieses Bereichs wird durch diesen Parameter bestimmt (Default: 3 Pixel).
+
+## Anpassungen für eine Anlagen-Störungs-Mail
+
+Zusätzlich gibt es noch das ExceptionMail-Element, mit dem man die Zugangsdaten des Mail-Providers definiert, sowie die zu benachrichtigenden Adressen.
+
+Wert          | Bedeutung
+port|         | Port-Nummer des Providers
+passwordCrypt | Passwort AES-256 verschlüsselt
+name          | Name des Absenders (z.B. Max Mustermann)
+securityType  | TLS oder SSL möglich)
+provider      | Url des Providers, z.B. securesmtp.t-online.de
+from          | Mailadresse, z.B. Mailadresse1@t-online.de
+address       | Empfängeradresse, z.B. Mailadresse2@gmail.com
+type          | Art (TO, CC oder BCC)
