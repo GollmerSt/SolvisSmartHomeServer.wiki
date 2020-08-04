@@ -63,6 +63,8 @@ Erfolgte eine Änderung des Bildschirms ohne vom Server veranlasst ist und es we
 Er sperrt dann für eine bestimmte Zeit (in base.xml definiert) die GUI-Command-Ausführung.
 
 Werden eins der folgenden Bildschirme erkannt, dann geht der Server von einem Eingriff eines Service-Mitarbeiter aus:
+
+![Schornsteinfeger-Screen](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Hierarchie/5%20Sonstig%201/Schornsteinfeger.png) ![Nuzer-Eingabe Code](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Hierarchie/6%20Sonstig%202/Nutzerauswahl/Nutzerauswahl%20Code.png)
     
 In diesem Fall wird ebenfalls die GUI-Steuerung gesperrt, dies jedoch deutlich länger (default 2h, in der base.xml konfigurierbar). Auf diese Weise wird verhindert, dass ein Service-Mitarbeiter durch den Eingriff des Servers irritiert wird und von einem falschen Fehler ausgeht.
 ## Logging
