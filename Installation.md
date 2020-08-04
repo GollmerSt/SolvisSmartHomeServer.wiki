@@ -194,3 +194,104 @@ Das Programm selber legt in das Verzeichnis „<writablePathLinux>/SolvisServerD
 Sowie die Log-Dateien
 
     solvis.log, solvis.log.*, solvis-error.log
+
+## SolvisSmartHome-Server Windows-Installation
+
+### Dateien des Windows-Installationspaketes
+
+Das Installationspaket beinhaltet folgende Dateien:
+
+Datei                                    | Bedeutung
+---------------------------------------- | ----------
+SolvisSmartHomeServer setup.exe          | Installationsprogramm
+SolvisSmartHomeServer.pdf                | Diese Dokumentation
+mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für IoBroker unter Verwendung des MQTT-Client
+73_SolvisClient.pm                       | FHEM-Modul
+
+### Aufruf des Installationsprogramms
+
+Durch Aufruf des Programmes SolvisSmartHomeServer setup.exe erfolgt die Vorinstallation des Servers. Das Installationsprogramm fragt folgendes ab:
+
+* Das Installationsverzeichnis (Default: C:\JavaPgms\SolvisSmartHomeServer)
+* Der Pfad im Startmenü
+* Abfrage, ob der Server mit Windows oder bei Benutzeranmeldung gestartet werden soll
+
+### Vom Installationspaket angelegte Dateien
+
+Dabei werden folgende Dateien im dabei auszuwählenden Installationsverzeichnisses angelegt:
+
+Datei | Bedeutung
+----- | -----------
+SolvisSmartHomeServer.jar | Das eigentliche Programm
+base.xml.new              | Steuerdatei mit den Basis-Daten
+base.xsd                  | XML Schema hierzu
+CHANGES.txt               | Datei mit den Änderungen
+Startup.bat               | Batch-Datei für die Aufrufsvarianten
+Task.xml                  | XML-Datei welche in die Aufgabenplanung importiert wird
+unins000.dat              | Datei zur Deinstallation
+unins000.exe              | Deinstallationsprogramm
+
+### Einträge im Startmenü
+
+Ide Installation hat noch folgende Einträge im Startmenü bereitgestellt:
+
+![Windows Menü](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Windows%20Men%C3%BC2.png) ![Windows Menü](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Windows%20Men%C3%BC1.png)
+
+Die Einträge im Start-Menü haben folgende Bedeutung:
+
+Eintrag                             | Bedeutung
+----------------------------------- | -------------------------------------------
+Crypt                               | Aufruf zum Verschlüsseln der Passwörter
+Learn                               | Aufruf zum Anlernen der Solvis-Grafik
+Send testmail                       | Sendet eine Testmail
+SolvisSmartHomeServer               | Manueller Start des SolvisSmartHomeServer
+SolvisSmartHomeServer in DOS window | Server im DOS-Fenster starten
+Terminate                           | SolvisSmartHomeServer kontrolliert beenden
+Uninstall SolvisSmartHomeServer     | Server-Paket deinstallieren
+
+### Anpassung der Datei *base.xml*
+
+Im Installationsverzeichnis liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Page [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
+
+### Automatisches Anlernen der Grafiken
+Nachdem die base.xml angepasst wurde, muss der Server die Grafiken der Solvis-Anlage anlernen. Dazu ist er erst mal mittels des Startmenü-Eintrages *Learn* zu starten.
+
+Dabei öffnet sich ein DOS-Fenster, auf dem man die Server-Ausgaben beobachten kann.
+
+Dieses Anlernen ist etwas kritisch. Man sollte dabei die Fenster-Ausgaben als auch den Solvis-Bildschirm im Auge behalten. Da die SolvisControl leider manchmal Touchs verschluckt, kann der Learn-Vorgang fehlerhaft sein. Ich habe sehr viel Aufwand dazu verwendet, dass dies erkannt wird und in den meisten Fällen wird auch richtig darauf reagiert und der fehlgelaufene Lern-Vorgang wird wiederholt. 100%ig ist es noch nicht, ganz selten muss man den Lernvorgang wiederholen.
+
+Sollte er nicht durchlaufen, bitte nochmal versuchen, wenn kein prinzipielles Problem (z.B. mit der speziellen Anlagenkonfiguration) vorliegt, sollte er dann fehlerfrei durchkommen.
+
+#### Zu beachten:
+
+> Während des Anlernens sollte niemand unter der Dusche stehen, da kurz die Warmwasser-Pumpe ein- /ausgeschaltet wird um die Grafiken der Pumpe zu lernen (ca. 4s). Je nach Kesseltemperatur kann das zu Überraschungen führen.
+
+### Starten des Servers im DOS-Fenster
+
+Will man die Meldungen des Servers direkt sehen, kann man den Server auch in der im DOS-Fenster mittels des Start-Menüs SolvisSmartHomeServer im DOS-Fenster. Dann werden mögliche Fehlermeldungen direkt angezeigt und man kann das base.xml-File entsprechend korrigieren.
+Evtl. kommt beim Start auch einen Meldung der Firewall. Der lokale Netztwerkzugriff muss für den SolvisSmartHomeServer erlaubt werden.
+
+### Anpassungen der Aufgabenplanung
+
+Nach der Installation  und falls die Checkbox selektiert wurde, dass der Server mit Windows oder mit dem Anwender-Login gestartet werden soll, ist in der Aufgabenplanung der Task SolvisSmartHomeServerTask automatisch angelegt worden.
+Die Start-Optionen können nachträglich über die Aufgabenplanung geändert werden.
+
+#### Wichtig:
+> Der Task muss über die Aufgabenplanung einmal manuell gestartet werden, um die Firewall-Einstellung richtig setzen zu können.
+
+### Update des Servers
+
+Um den Server zu aktualisieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü _Terminate_. Anschließend reicht es das Installationsprogramm SolvisSmartHomeServer setup.exe der neuen Version aufzurufen.
+
+Möglicherweise ist das base.xml noch an die neue Version anzupassen.
+
+Es empfiehlt sich den Server über den Startmenüeintrag SolvisSmartHomeServer im DOS-Fenster zu starten, damit man mögliche Fehlermeldungen direkt erkennen kann und evtl. die base.xml entsprechend zu erweitertn/ändern.
+
+#### Zu beachten:
+Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, ist statt des Update-Aufrufs der Learn-Aufruf - wie unter 4.3.5 beschrieben - erneut anlernen.
+
+### Deinstallation
+Um den Server zu aktualisieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü Terminate.
+
+Das Programmpaket kann danach mit den üblichen Windows-Bordmitteln wieder deinstalliert werden. Dabei bleibt das Installationsverzeichnis bestehen, da dort noch die manuell erstellte Datei base.xml liegt. Wenn man wirklich auch später den Server nicht mehr benötigt, kann man den kompletten Installationspfad manuell löschen.
+
