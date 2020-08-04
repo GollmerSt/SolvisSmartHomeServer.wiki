@@ -288,7 +288,7 @@ Möglicherweise ist das base.xml noch an die neue Version anzupassen.
 Es empfiehlt sich den Server über den Startmenüeintrag SolvisSmartHomeServer im DOS-Fenster zu starten, damit man mögliche Fehlermeldungen direkt erkennen kann und evtl. die base.xml entsprechend zu erweitertn/ändern.
 
 #### Zu beachten:
-Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, ist statt des Update-Aufrufs der Learn-Aufruf - wie unter 4.3.5 beschrieben - erneut anlernen.
+> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, ist statt des Update-Aufrufs der Learn-Aufruf - wie unter [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Installation#automatisches-anlernen-der-grafiken-1) beschrieben - erneut anlernen.
 
 ### Deinstallation
 Um den Server zu aktualisieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü Terminate.
