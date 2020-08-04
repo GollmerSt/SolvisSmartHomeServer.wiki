@@ -1,4 +1,4 @@
-Hier ist einen Sammlung von häufig auftauchenden Fragen und Fehlermeldung und deren Antworten/Behebunge
+Hier ist einen Sammlung von häufig auftauchenden Fragen und Fehlermeldungen und deren Antworten/Behebung
 
 ## 1. Fehler beim Learning des _Anlagenstatus Solar_
 
