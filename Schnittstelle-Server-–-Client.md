@@ -93,7 +93,7 @@ Mit dieser Anweisung wird die Verbindung zwischen Server und Client endgültig g
 ### CONNECTION_STATE
 Dieses Paket sendet der Server an den Client. Es ist wie folgt aufgebaut:
 ```JSON
-{"CONNECTION_STATE": {"State": "state"}, {"Message": "message" }
+{"CONNECTION_STATE": {"State": "state", "Message": "message" }
 ```
 _state_ kann folgende Werte annehmen:
 
@@ -170,7 +170,7 @@ ServerCommand | Name ist ein Server-Befehl
 ### SOLVIS_STATE
 Dieses Paket sendet der Server an den Client und wird bei jeder Status-Änderung der Anlage versendet. Das Paket hat folgenden Aufbau:
 ```JSON
-{"SOLVIS_STATE": {"SolvisState": "state"}, {"Message": "message" }
+{"SOLVIS_STATE": {"SolvisState": "state", "Message": "message" }
 ```
 state kann folgende Werte annehmen:
 
@@ -186,17 +186,17 @@ ERROR               | Anlage befindet sich im Fehlerzustand (Fehlermeldung auf d
 Die gemessenen Werte sendet der Server bei Veränderungen an den Client in Form des MEASUREMENTS-Pakets. Es besitzt folgenden Aufbau:
 ```JSON
 {"MEASUREMENTS": { 
-	"Kanalname 1“: boolean/float/“String“,
-	"Kanalname 2“: boolean/float/“String“,
+	"Kanalname 1": boolean/float/"String",
+	"Kanalname 2": boolean/float/"String",
 	……………
-	"Kanalname n“: boolean/float/“String“,
+	"Kanalname n": boolean/float/"String",
 	}
 }
 ```
 ### SET
 Zum Verändern der Anlagenwerte (Type CONTROL) sendet der Client an den Server das SET-Package. Es hat folgenden Aufbau:
 ```JSON
-{"SET":{"Kanalname": boolean/float/“String“}}
+{"SET":{"Kanalname": boolean/float/"String"}}
 ```
 ### GET
 CONTROL-Werte werden nicht periodisch abgefragt, da immer ein Eingriff auf das GUI der Solvis-Anlage notwendig ist. Um die neuen Werte ermitteln zu können, kann der GUI-Auslesevorgang mit dem GET-Paket veranlasst werden. Dazu sendet der Client an den Server dieses Paket. Es hat folgenden Aufbau:
