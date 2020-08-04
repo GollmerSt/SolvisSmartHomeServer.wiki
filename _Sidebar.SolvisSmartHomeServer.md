@@ -20,3 +20,7 @@
 * [Ablauf des Programmes](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms)
 
 * [Entwicklungsumgebung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Aufbau-der-Entwicklungsumgebung)
+
+* Anhang
+
+  * [Kommando-Zeilen-Parameter](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#kommando-zeilen-parameter)
