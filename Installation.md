@@ -178,6 +178,10 @@ Das Programmpaket kann mit folgendem Make-Befehl deinstalliert werden:
 
 Dieser Befehl löscht die vom Makefile angelegten Dateien. Auch der Dienst wird abgemeldet.
 
+Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Dateien, Steuerfiles, Sicherungadateien, so solte man folgenden Make-Befehl nutzen:
+
+> `sudo make uninstallAll`
+
 ### Veränderungen am Linux-System durch die Installation und durch das Programm
 
 * Die Datei “73_SolvisClient.pm” wird in den Ordner “/opt/fhem/FHEM” kopiert
