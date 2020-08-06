@@ -1,6 +1,6 @@
 Hier ist einen Sammlung von häufig auftauchenden Fragen und Fehlermeldungen und deren Antworten/Behebung
 
-## 1. Fehler beim Learning des _Anlagenstatus Solar_
+# Fehler beim Learning des _Anlagenstatus Solar_
 
 Bei Learning-Vorgang erscheint folgende Fehlermeldung:
 
@@ -14,7 +14,7 @@ Dieser Fehler tritt auf, wenn **vor** dem Start des Learning der Anlagenstatus (
 
 Von der Version 1.3 an sollte dieser Fehler nicht mehr auftreten, da in dieser Version der Learning-Algorithmus umfangreich verbessert wurde und der Anlagenstatus auf einem beliebiken Kreis stehen kann.
 
-## 2. Das frühere Google-Drive mit älteren Versionen existiert nicht mehr, wie komme ich an ältere Versionen ran?
+# Das frühere Google-Drive mit älteren Versionen existiert nicht mehr, wie komme ich an ältere Versionen ran?
 
 Auf folgender Seite finden sich die Tags der älteren Versionen:
 
