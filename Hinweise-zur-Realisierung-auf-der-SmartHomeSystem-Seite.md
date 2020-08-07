@@ -2,7 +2,7 @@
 
 
 
-Die folgenden Hinweise gelten allgenein für alle SmartHomeSystem, welche entweder mittels der Server-Client- oder der MQTT-Schnittstelle angebunden sind.
+Die folgenden Hinweise gelten allgemein für alle SmartHomeSystem, welche entweder mittels der Server-Client- oder der MQTT-Schnittstelle angebunden sind.
 
 Die eigentliche Realisierung ist natürlich sehr System-abhängig, hier können daher nur allgemeine Hinweise gegeben werden.
 
@@ -17,9 +17,18 @@ Unter MQTT existiert dafür folgender Topic, hier für die Warmwasser-Temperatur
 
 `SolvisSmartHomeServer/mySolvis/C05:WassertemperaturSoll/meta`
 
-Dieses Topic liefert folgenden Wert:
+Dieses Topic liefert folgende JSON-Struktur:
 ```JSON
-{"Writeable":true,"Type":"CONTROL","Unit":"°C","Accuracy":1.0,"IsBoolean":false,"Upper":65.0,"Lower":10.0,"Step":1.0}
+{  
+    "Writeable":true,  
+    "Type":"CONTROL",  
+    "Unit":"°C",  
+    "Accuracy":1.0,  
+    "IsBoolean":false,  
+    "Upper":65.0,  
+    "Lower":10.0,  
+    "Step":1.0
+}
 ```
 
 Dieser JSON-Ausdruck gibt an, dass die Einheit °C ist, der kleinste Wert somit 10,0°C, der größte 65°C und die Schrittbreite 1°C beträgt.
