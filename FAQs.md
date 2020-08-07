@@ -54,4 +54,5 @@ Im Fall einer neuen Version kann es folgende Warnung geben:
 `00:47:25,918|LEARN|***********************************************************************`  
 
 Diese kann man meist ignorieren, es sei denn man hat die `control.xml` bearbeitet, welche im vom Programm beschreibbaren Pfad liegt (eingetragen im Attribut `writablePathLinux`bzw. `writeablePathWindows` in der `base.xml`). Das ist sinnvoll, wenn man z.B. noch weitere Parameter der Anlage über das GUI auslesen will. Damit bei einem Update diese Ergänzungen nicht verloren gehen, wird die alte Datei umbenannt. Der Anwender müsste dann die neue Datei entsprechend ergänzen.
+
 Besser ist es natürlich, wenn der Anwender seine Ergänzung der Community zur Verfügung stellt, z.B.  auf GitHub als Issue oder gar in einem Branch mit Pull-Request.
