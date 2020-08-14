@@ -28,22 +28,6 @@ Für Git-Insider kann man sich natürlich auch direkt an das Repository hängen 
 
 # Nach einen Versions-Update erscheint eine umfangreiche Attention-Meldung
 
-Im fall einer neuen Version kann es folgende Warnung geben:
-
-`00:47:25,918|LEARN|***********************************************************************`
-`00:47:25,918|LEARN|                     A T T E N T I O N`
-`00:47:25,918|LEARN|`
-`00:47:25,918|LEARN|The file <control.xml> was manually changed. It's renamed to`
-`00:47:25,918|LEARN|<control.xml.1>.The new one of the new server version is used!`
-`00:47:25,918|LEARN|***********************************************************************`
-
-Diese kann man meist ignorieren, es sei denn man hat die `control.xml bearbeitet, welche im vom Programm beschreibbaren Pfad liegt.
-
-00:47:25,980|LEARN|Learning started.
-
-00:47:36,287|ERROR|de.sgollmer.solvismax.model.Solvis - Solvis not available. The password or account name may not be correct. Will try again.
-# Nach einen Versions-Update erscheint eine umfangreiche Attention-Meldung
-
 Im Fall einer neuen Version kann es folgende Warnung geben:
 
 `00:47:25,918|LEARN|***********************************************************************`  
@@ -53,6 +37,10 @@ Im Fall einer neuen Version kann es folgende Warnung geben:
 `00:47:25,918|LEARN|<control.xml.1>.The new one of the new server version is used!`  
 `00:47:25,918|LEARN|***********************************************************************`  
 
-Diese kann man meist ignorieren, es sei denn man hat die `control.xml` bearbeitet, welche im vom Programm beschreibbaren Pfad liegt (eingetragen im Attribut `writablePathLinux`bzw. `writeablePathWindows` in der `base.xml`). Das ist sinnvoll, wenn man z.B. noch weitere Parameter der Anlage über das GUI auslesen will. Damit bei einem Update diese Ergänzungen nicht verloren gehen, wird die alte Datei umbenannt. Der Anwender müsste dann die neue Datei entsprechend ergänzen.
+Diese Meldung erschein dann, wenn man die `control.xml` bearbeitet hat, welche im vom Programm beschreibbaren Pfad liegt (eingetragen im Attribut `writablePathLinux`bzw. `writeablePathWindows` in der `base.xml`). Das ist sinnvoll, wenn man z.B. noch weitere Parameter der Anlage über das GUI auslesen will. Damit bei einem Update diese Ergänzungen nicht verloren gehen, wird die alte Datei umbenannt. Der Anwender müsste dann die neue Datei entsprechend ergänzen.
 
 Besser ist es natürlich, wenn der Anwender seine Ergänzung der Community zur Verfügung stellt, z.B.  auf GitHub als Issue oder gar in einem Branch mit Pull-Request.
+
+# Nach einem Update ist der Zugriff vom Smart-Home-System erst nach ca. 5 Minuten möglich
+
+Bei einer neuen Versioen des SolvisSmartHomeServers wurde meist die zentrale Steuerdatei _control.xml_ verändert. Dadurch ist beim ersten Programmstart mit der neuen Version ein Learning erfolderleich, das seit der Version 1.2.1 automatisch angestoßen wird. Ein Zugriff vom Smart-Home-System ist erst nach dem vollständigen Durchlauf des Learnings möglich. Das dauert ca. 5 Minuten.
