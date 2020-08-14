@@ -10,7 +10,7 @@ Neben der Server-Client-Schnittstelle kann der „Server“ auch als MQTT-Client
 
 ## Messwerte-Erfassung
 
-Diese fragt regelmäßig (default alle 10s) den Solvis-Hex-String (siehe [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Verwendete-Schnittstellen-der-Solvis-Anlage#bisher-genutzte-schnittstellen)) mit den Messwerten ab, interpretiert den Hexstring und sendet bei einer Änderung dem Client die gemessenen Werte. Für bestimmte Daten (Temperaturen) erfolgt eine Mittelwertbildung über eine Messwerte-Reihe (Default: 12, entspricht über einen Zeitraum von 2 Minuten). Erkennt dabei das Modul einen Wert, der vom Mittelwert stärker abweicht als die normale Schwankungsbereich des Sensors, wird der Wert bei der Mittelwertbildung mehrfach gewichtet(abhängig von der Abweichung), so dass der vom Modul gelieferte Wert trotz Mittelwert-Bildung dem wirklichen Wert (trotz Mittelwertbildung) bei größeren Änderungen besser folgt (z.B. bei Aufheizung des Kesselwassers durch laufenden Brenner in der höchsten Stufe).
+Diese fragt regelmäßig (default alle 10s) den Solvis-Hex-String (siehe [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Verwendete-Schnittstellen-der-Solvis-Anlage#bisher-genutzte-schnittstellen)) mit den Messwerten ab, interpretiert den Hexstring und sendet bei einer Änderung dem Client die gemessenen Werte. Für bestimmte Daten (Temperaturen) erfolgt eine Mittelwertbildung über eine Messwerte-Reihe (Default: 12, entspricht über einen Zeitraum von 2 Minuten). Erkennt dabei das Modul einen Wert, der vom Mittelwert stärker abweicht als die normale Schwankungsbereich des Sensors, wird der Wert bei der Mittelwertbildung mehrfach gewichtet(abhängig von der Abweichung), so dass der vom Modul gelieferte Wert trotz Mittelwert-Bildung dem wirklichen Wert bei größeren Änderungen besser folgt (z.B. bei Aufheizung des Kesselwassers durch laufenden Brenner in der höchsten Stufe).
 
 ## Auswertung und Steuerung über die  SolvisControl-Bildschirme
 
@@ -35,7 +35,8 @@ Der Bildschirm wird in den Ruhephasen auch auf eine Meldungs-Box untersucht. Daz
 
 ![Störungsanzeige](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/testFiles/images/Stoerung%202.png)
  
-Wird eine Meldung erkannt, so wird der Status der Anlage im Server auf den Status „ERROR. Ist die ExceptionMail in der base.xml eingerichtet, wird zusätzlich eine Hardcopy des Bildschirminhalts an die in base.xml eingetragenen Mail-Empfänger versendet.
+Wird eine Meldung erkannt, so wird der Status der Anlage im Server auf den Status „ERROR. Ist die ExceptionMail in der base.xml eingerichtet, wird zusätzlich eine Hardcopy des Bildschirminhalts an die in base.xml eingetragenen Mail-Empfänger versendet. Zusätzlich werden die letzten 100 Fehlerbildschirme in den Ordner  
+ _&lt;beschreibarer Pfad&gt;/SolvisServerData/SolvisErrorImages_ abgegt.
 
 Anschließend gibt es noch zwei unterschiedliche Behandlungen, je nachdem das Feature „ClearErrorMessageAfterMail“ im base.xml gesetzt ist.
 
