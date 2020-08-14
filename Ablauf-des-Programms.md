@@ -66,6 +66,17 @@ Dieser Teil erzeugt auf der Console folgende Einträge (Stand 14.08.2020):
 
 Die Dabei ausgewerteten Bildschirme werden im Ordner _LearnedImages_ in dem beschreibbaren Pfad abgelegt, der in der _base.xml_ unter dem Attribut _writablePathLinux_ bzw. _writeablePathWindows_ definiert ist. Dabei sind die Namen der Screenshots so gewählt, dass er den zu erwartenden Bildschirminhalt gut beschreiben sollte und Differenzen leicht erkennbar sind (wichtig beim Test neuer Konstellationen).
 
+## Gesammelte Snapshots der Phasen 1 und 2
+
+Seit Version 1.2.1 liegen nach Ablauf der Phasen 1 und 2 in dem Pfad _&lt;beschreibbarer Pfad&gt;/SolvisServerData/LearnedImages_ folgende Screenshots:
+![Screenshots](https://github.com/GollmerSt/SolvisSmartHomeServer/raw/master/docu/images/2020-08-13%2000_22_31-E__Eigene%20Dateien_Programmierung_Java_workspace_SolvisServerGitHub_private_Learn.png)
+
+Die Namen der Screenshots haben folgende Syntax:
+
+&lt;Name der Anlage&gt;\_\_&lt;Bildschirmname;&gt;\_\_&lt;Symbolname (optional)&gt;\_\_&lt;Fortlaufende Nummer&gt;.png
+
+Durch diese Namensgebung kann man seit der Version 1.2.1 den Learning-Vorgang deutlich besser analysiern, z.B. wenn der Server eine nicht getestete Konstellation der Solvis-Anlage unterstützen soll.
+
 ## Phase 3:	Auslesen der aktuellen Anlageparametern
 
 In dieser Phase beginnt das zyklische Auslesen der Messwerte. Der Client erhält entsprechend die Werte.
