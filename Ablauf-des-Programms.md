@@ -2,80 +2,69 @@
 Das Programm durchläuft nach dem Start vier verschiedene Phasen. Erst in der dritten Phase sind sämtliche Messwerte eingelesen und das Modul ist zur Steuerung der Solvis-Anlage bereit.
 
 #### Anwerkung:
-> Die Phasen 1 und 2 werden im Learning-Mode ausgeführt. Dazu ist der Server mit den Parameter `--server-learn` aufzurufen. Ist der Lernvorgang (Phase 1 und 2) beendet, wird das Programm beendet.
-> Die Phase 3 und 4 werden dann ausgeführt, wenn der Server normal gestartet wird. Das kann auch im Hintergrund erfolgen.
+> Die Phasen 1 und 2 werden nur dann ausgeführt, wenn das Programm neu installiert wurde oder sich die Steuerdatei _control.xml_ verändert hatte. Dies wird vom Server seit Version 1.2.1 selber erkannt. Wenn man diese Phasen gezielt manuell anstoßen will, kann man den Server mit dem Parameter `--server-learn` aufzurufen. In diesem Fall wird das Programm nach dem Lernvorgang (Phase 1 und 2) beendet.
 
 ### Phase 1:	Learning der Bildschirme (nur beim ersten Start oder späteren Updates)
 
-Beim ersten Start des Programmes und nach Änderung des _control.xml_-Files müssen die Grafiken angelernt werden, die zur Identifikation der Screens benötigt werden. Das erfolgt vom Server Großteils vollautomatisch, in dem es durch die verschiedenen Bildschirme der SolvisControl geht und sich dabei die zur Identifikation notwendigen Bildschirmbereiche merkt. Diese werden in die Datei „graficData.xml“ gespeichert, so dass die Learning-Phase nur beim ersten Starten des Moduls durchlaufen wird.
+Beim ersten Start des Programmes und nach Änderung des _control.xml_-Files müssen die Grafiken angelernt werden, die zur Identifikation der Screens benötigt werden. Das erfolgt vom Server (seit Version V1.2.1) normalerweise vollautomatisch, in dem es durch die verschiedenen Bildschirme der SolvisControl geht und sich dabei die zur Identifikation notwendigen Bildschirmbereiche merkt. Diese werden in die Datei „graficData.xml“ gespeichert, so dass die Learning-Phase nur beim ersten Starten des Moduls durchlaufen wird.
 
-Dieser Teil erzeugt auf der Console folgende Einträge (Stand 03.08.2020, bei einem Heizkreis):
+Dieser Teil erzeugt auf der Console folgende Einträge (Stand 14.08.2020, bei einem Heizkreis):
 
-14:16:08,982|LEARN|Learning started.  
-14:16:30,874|LEARN|Screen grafic <Home> learned.  
-14:16:34,495|LEARN|Screen grafic <Solar> learned.  
-14:16:38,708|LEARN|Configuration mask: 0x1000001  
-14:16:46,988|LEARN|Screen grafic <Nachttemperatur> learned.  
-14:16:46,991|LEARN|Screen grafic <NachttemperaturNotSelected> learned.  
-14:16:50,566|LEARN|Screen grafic <NachttemperaturSelected> learned.  
-14:16:57,301|LEARN|Screen grafic <Warmwasser> learned.  
-14:17:08,524|LEARN|Screen grafic <Tagestemperatur> learned.  
-14:17:08,527|LEARN|Screen grafic <TagestemperaturNotSelected> learned.  
-14:17:12,100|LEARN|Screen grafic <TagestemperaturSelected> learned.  
-14:17:25,919|LEARN|Screen grafic <Zirkulation> learned.  
-14:17:32,644|LEARN|Screen grafic <Sonstiges> learned.  
-14:17:32,645|LEARN|Screen grafic <Sonstiges 1> learned.  
-14:17:36,259|LEARN|Screen grafic <Heizkreise> learned.  
-14:17:39,844|LEARN|Screen grafic <Heizkreis> learned.  
-14:17:49,754|LEARN|Screen grafic <Schornsteinfeger> learned.  
-14:17:56,490|LEARN|Screen grafic <Anlagenstatus HK> learned.  
-14:18:00,090|LEARN|Screen grafic <Anlagenstatus WW> learned.  
-14:18:30,734|LEARN|Screen grafic <Sonstiges 2> learned.  
-14:19:04,612|LEARN|Screen grafic <Sonstiges_Nutzerauswahl> learned.  
-14:19:08,310|LEARN|Screen grafic <Nutzerauswahl> learned.  
-14:19:18,366|LEARN|Screen grafic <Zaehlfunktion> learned.  
-14:19:25,077|LEARN|Screen grafic <Sonstiges 3> learned.  
-14:19:28,782|LEARN|Screen grafic <Uhrzeit / Datum> learned.  
-14:19:32,379|LEARN|Screen grafic <Zeiteinstellung> learned.  
-14:19:35,905|LEARN|Screen grafic <Zeiteinstellung_YYYY> learned.  
-14:19:42,901|LEARN|Screen grafic <Zeiteinstellung_MM> learned.  
-14:19:49,976|LEARN|Screen grafic <Zeiteinstellung_DD> learned.  
-14:19:57,036|LEARN|Screen grafic <Zeiteinstellung_hh> learned.  
-14:20:04,014|LEARN|Screen grafic <Zeiteinstellung_mm> learned.  
-14:20:55,458|LEARN|Screen grafic <ModeTag> learned.  
-14:20:58,182|LEARN|Screen grafic <ModeNacht> learned.  
-14:21:00,744|LEARN|Screen grafic <ModeStandby> learned.  
-14:21:03,551|LEARN|Screen grafic <ModeTimer> learned.  
-14:21:12,403|LEARN|Screen grafic <WWPumpeAus> learned.  
-14:21:14,920|LEARN|Screen grafic <WWPumpeAn> learned.  
-14:21:17,436|LEARN|Screen grafic <WWPumpeAuto> learned.  
-14:21:23,341|LEARN|Learning finished.
+08:09:25,989|LEARN|Learning started.  
+08:09:51,429|LEARN|Screen grafic <Home> learned.  
+08:09:55,580|LEARN|Screen grafic <Solar> learned.  
+08:10:00,270|LEARN|Configuration mask: 0x1000001  
+08:10:08,975|LEARN|Screen grafic <Nachttemperatur> learned.  
+08:10:08,977|LEARN|Screen grafic <NachttemperaturNotSelected> learned.  
+08:10:13,083|LEARN|Screen grafic <NachttemperaturSelected> learned.  
+08:10:20,808|LEARN|Screen grafic <Warmwasser> learned.  
+08:10:33,150|LEARN|Screen grafic <Tagestemperatur> learned.  
+08:10:33,152|LEARN|Screen grafic <TagestemperaturNotSelected> learned.  
+08:10:37,273|LEARN|Screen grafic <TagestemperaturSelected> learned.  
+08:11:00,887|LEARN|Screen grafic <Zirkulation> learned.  
+08:11:08,540|LEARN|Screen grafic <Sonstiges> learned.  
+08:11:08,542|LEARN|Screen grafic <Sonstiges 1> learned.  
+08:11:16,659|LEARN|Screen grafic <Heizkreis> learned.  
+08:11:27,964|LEARN|Screen grafic <Schornsteinfeger> learned.  
+08:11:35,606|LEARN|Screen grafic <Anlagenstatus WW> learned.  
+08:11:39,609|LEARN|Screen grafic <Anlagenstatus HK> learned.  
+08:11:51,463|LEARN|Screen grafic <Sonstiges 2> learned.  
+08:11:55,509|LEARN|Screen grafic <Sonstiges_Nutzerauswahl> learned.  
+08:11:59,536|LEARN|Screen grafic <Nutzerauswahl> learned.  
+08:12:10,849|LEARN|Screen grafic <Zaehlfunktion> learned.  
+08:12:18,532|LEARN|Screen grafic <Sonstiges 3> learned.  
+08:12:22,570|LEARN|Screen grafic <Uhrzeit/Datum> learned.  
+08:12:26,782|LEARN|Screen grafic <Zeiteinstellung> learned.  
+
+Die Dabei ausgewerteten Bildschirme werden im Ordner _LearnedImages_ in dem beschreibbaren Pfad abgelegt, der in der _base.xml_ unter dem Attribut _writablePathLinux_ bzw. _writeablePathWindows_ definiert ist. Dabei sind die Namen der Screenshots so gewählt, dass er den zu erwartenden Bildschirminhalt gut beschreiben sollte und Differenzen leicht erkennbar sind (wichtig beim Test neuer Konstellationen).
 
 ### Phase 2: Learning der Status-Symbole (nur beim ersten Start oder späteren Updates)
 
-Beim ersten Start des Programmes und nach Änderung des „control.xml“-Files müssen die Grafiken angelernt werden, die zur Identifikation der Status benötigt werden. Das erfolgt durch das Modul Großteils vollautomatisch, in dem es durch die verschiedenen Bildschirme der SolvisControl geht und sich dabei die zur Identifikation des Status notwendigen Symbole merkt. Diese werden in die Datei „graficData.xml“ gespeichert, so dass die Learning-Phase nur beim ersten Starten des Moduls durchlaufen wird.
+Beim ersten Start des Programmes und nach Änderung des control.xml-Files müssen die Grafiken angelernt werden, die zur Identifikation der Status benötigt werden. Das erfolgt vom Server (seit Version V1.2.1) normalerweise vollautomatisch, in dem es durch die verschiedenen Bildschirme der SolvisControl geht und sich dabei die zur Identifikation des Status notwendigen Symbole merkt. Diese werden in die Datei „graficData.xml“ gespeichert, so dass die Learning-Phase nur beim ersten Starten des Moduls durchlaufen wird.
 
 #### Zu beachten:
 > Bei diesem Vorgang werden temporär die Betriebszustände der Anlage verändert!
 
 Der Server stellt nach dem Anlernen der Symbole des jeweiligen Betriebsmodus wieder auf den ursprünglichen zurück, kurzzeitig befindet sich die Anlage jedoch in einem anderen Zustand, das sollte beachtet werden um entsprechend vorher oder nachher (wenn in dieser einzugreifen.
-Dieser Teil erzeugt auf der Console folgende Einträge (Stand 4.08.2020):
+Dieser Teil erzeugt auf der Console folgende Einträge (Stand 14.08.2020):
 
-14:19:35,905|LEARN|Screen grafic <Zeiteinstellung_YYYY> learned.  
-14:19:42,901|LEARN|Screen grafic <Zeiteinstellung_MM> learned.  
-14:19:49,976|LEARN|Screen grafic <Zeiteinstellung_DD> learned.  
-14:19:57,036|LEARN|Screen grafic <Zeiteinstellung_hh> learned.  
-14:20:04,014|LEARN|Screen grafic <Zeiteinstellung_mm> learned.  
-14:20:55,458|LEARN|Screen grafic <ModeTag> learned.  
-14:20:58,182|LEARN|Screen grafic <ModeNacht> learned.  
-14:21:00,744|LEARN|Screen grafic <ModeStandby> learned.  
-14:21:03,551|LEARN|Screen grafic <ModeTimer> learned.  
-14:21:12,403|LEARN|Screen grafic <WWPumpeAus> learned.  
-14:21:14,920|LEARN|Screen grafic <WWPumpeAn> learned.  
-14:21:17,436|LEARN|Screen grafic <WWPumpeAuto> learned.  
-14:21:23,341|LEARN|Learning finished.
+08:12:30,816|LEARN|Screen grafic <Zeiteinstellung_YYYY> learned.  
+08:12:38,803|LEARN|Screen grafic <Zeiteinstellung_MM> learned.  
+08:12:46,840|LEARN|Screen grafic <Zeiteinstellung_DD> learned.  
+08:12:54,809|LEARN|Screen grafic <Zeiteinstellung_hh> learned.  
+08:13:02,863|LEARN|Screen grafic <Zeiteinstellung_min> learned.  
+08:13:20,134|LEARN|Screen grafic <ModeTag> learned.  
+08:13:22,785|LEARN|Screen grafic <ModeNacht> learned.  
+08:13:25,385|LEARN|Screen grafic <ModeStandby> learned.  
+08:13:27,952|LEARN|Screen grafic <ModeTimer> learned.  
+08:13:37,593|LEARN|Screen grafic <WWPumpeAus> learned.  
+08:13:40,679|LEARN|Screen grafic <WWPumpeAn> learned.  
+08:13:43,899|LEARN|Screen grafic <WWPumpeAuto> learned.  
+08:13:47,577|LEARN|Learning finished.  
 
 (Die Bildschirm-Ausschnitte der Uhreinstellung werden auch in dieser Phase erkannt. Das hat Programm-interne Gründe.)
+
+Die Dabei ausgewerteten Bildschirme werden im Ordner _LearnedImages_ in dem beschreibbaren Pfad abgelegt, der in der _base.xml_ unter dem Attribut _writablePathLinux_ bzw. _writeablePathWindows_ definiert ist. Dabei sind die Namen der Screenshots so gewählt, dass er den zu erwartenden Bildschirminhalt gut beschreiben sollte und Differenzen leicht erkennbar sind (wichtig beim Test neuer Konstellationen).
 
 ## Phase 3:	Auslesen der aktuellen Anlageparametern
 
@@ -95,4 +84,4 @@ Wird der Server das erste Mal genutzt, dauert diese Synchronisationsphase länge
 
 Da die Uhr der Solvis-Anlage nicht besonders genau ist (meine geht mehr als 1 Minute/Woche vor), wird diese vom Server ständig beobachtet. Weicht sie mehr als 30s von der Uhr des Systems ab, auf dem der Server läuft, wird sie automatisch korrigiert.
 
-Daneben wird der Bildschirm der SolvisControl etwa alle 30s untersucht, on ein Anwenderzugriff erfolgt ist.
+Daneben wird der Bildschirm der SolvisControl etwa alle 30s untersucht, ob ein Anwenderzugriff erfolgt ist.
