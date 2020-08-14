@@ -117,7 +117,7 @@ Rule                  | Bedeutung
 --------------------- | ----------------
 install               | Installation des Servers als auch FHEM-Moduls
 installService        | Einrichten des Servers als Service
-installDebugService   | Einrichten des Servers als Service im Remote-Debug-Mode
+installDebugService   | Einrichten des Servers als Service im Remote-Debug-Mode. Es wird dazu der Port 10736 genutzt. Solange der Server läuft wird dieser Port beobachtet. Aus Sicherheitsgründen sollte der Server daher wirklich nur für Debug-Zwecke in diesem Mode gestartet werden.
 installFHEM           | Installation nur des FHEM-Moduls
 installSolvis         | Installation des Servers
 uninstall             | Deinstallation des Servers als auch des FHEM-Moduls
@@ -125,7 +125,7 @@ uninstallAll          | Löscht sämtliche Dateien, auch die, welche vom Program
 uninstallFHEM         | Deinstallation des FHEM-Moduls
 uninstallSolvis       | Deinstallation des Servers
 uninstallService      | Server ist nicht mehr ein Service des Systems
-uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Systems
+uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Systems.
 update	              | bei einer neuen Version, ohne dass ein Learning notwendig ist. Der Service wird dabei gestoppt, die Dateien werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird 			der Service wieder gestartet
 foreground            | Server im Vordergrund (nicht als Service) starten
