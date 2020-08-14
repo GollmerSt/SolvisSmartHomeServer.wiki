@@ -69,6 +69,7 @@ Die Dabei ausgewerteten Bildschirme werden im Ordner _LearnedImages_ in dem besc
 ## Gesammelte Snapshots der Phasen 1 und 2
 
 Seit Version 1.2.1 liegen nach Ablauf der Phasen 1 und 2 in dem Pfad _&lt;beschreibbarer Pfad&gt;/SolvisServerData/LearnedImages_ folgende Screenshots:
+
 ![Screenshots](https://github.com/GollmerSt/SolvisSmartHomeServer/raw/master/docu/images/2020-08-13%2000_22_31-E__Eigene%20Dateien_Programmierung_Java_workspace_SolvisServerGitHub_private_Learn.png)
 
 Die Namen der Screenshots haben folgende Syntax:
