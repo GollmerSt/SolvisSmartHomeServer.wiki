@@ -28,7 +28,7 @@ Datei | Bedeutung
 ------|----------
 Makefile | Zur Installation
 SolvisSmartHomeServer.jar | Das eigentliche Programm
-SolvisSmartHomeServer.pdf | Diese Dokumentation
+SolvisSmartHomeServer.pdf | Ein älterer Stand dieser Dokumentation
 base.xml.new | Steuerdatei mit den Basis-Daten
 base.xsd | XML Schema hierzu
 SolvisSmartHomeServer.service | SystemD-Datei für die Service-Einrichtung
@@ -39,7 +39,7 @@ mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für IoBroker unter
 
 ### Anpassung der Datei *base.xml*
 
-Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Page [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
+Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Seite [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
 
 ### Installation des Servers mittels Make
 
@@ -49,13 +49,17 @@ Es wird wie folgt aufgerufen:
 
 > `sudo make Installationsart`
 
-Die Aufrufmöglichkeiten werden im Anhang D näher aufgeführt, hier werden nur die wichtigsten genannt, welche zur Erstinstallation und später zum Update notwendig sind.
+Die Aufrufmöglichkeiten werden im Anhang unter [Makefile-Aufrufsarten](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#das-makefile) näher aufgeführt, hier werden nur die wichtigsten genannt, welche zur Erstinstallation und später zum Update notwendig sind.
 
-Bei der Erstinstallation wird das Makefile wie folgt starten:
+Bei der Erstinstallation ist das Makefile wie folgt starten:
 
 > `sudo make install`
 
-Nur wenn der SolvisSmartHome-Server nicht auf dem gleichen System wie Fhem läuft, sind die anderen Installationsarten interessant (Fhem-Client wird nicht installiert bei “sudo make installSolvis”).
+Nur wenn der SolvisSmartHome-Server nicht auf dem gleichen System wie Fhem läuft oder ein anderes Smart-Home-System verwendet werden soll, sind die anderen Installationsarten interessant.
+
+`> sudo make installSolvis`
+
+installiert nur den SolvisSmartHomeServer.
 
 ###	Generieren der AES-Schlüssel für das Solvis-Zugriffspasswort sowie für die Mail
 Ab Version 1.00.02 sind die Passworte AES-256-Verschlüsselt in die base.xml einzutragen. Nur das Passwort der Solvis-Anlage kann – wegen der Abwärtskompatibilität - NOCH im Klartext eingetragen werden. Auf längere Sicht sollte jedoch auch bei der Solvis-Anlage auf das verschlüsselte Password übergegangen werden. Um die verschlüsselten Passworte zu erhalten, ist das Makefile wie folgt aufzurufen:
@@ -112,9 +116,11 @@ Ist der Lernvorgang erfolgreich, ist der Server als Service einzurichten. Das er
 
 Hierbei werden die Datei *SolvisSmartHomeServer.service* bzw. *DebugSolvisSmartHomeServer.service* in das Verzeichnis `/etc/systemd/system` abgelegt, anschließend der Service enabled und gestartet.
 
+Man kann auch dem Server im Debug-Mode starten. Diese Art ermöglicht es, den Server Remote zu debuggen. Näheres im Anhang unter den [Make-Aufrufen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#das-makefile) zu finden.
+
 Der Server sollte nicht gleichzeitig im debug und normalem Mode gestartet sein. Nur der zuerst gestartete würde dann laufen.
 
-U.a. stehen folgende Befehle zur Verfügung, hierbei ist <server> im normalen mode „SolvisSmartHomeServer“, im Debug-Mode *DebugSolvisSmartHomeServer*:
+U.a. stehen folgende Befehle zur Verfügung, hierbei ist &lt;server&gt; im normalen mode _SolvisSmartHomeServer_, im Debug-Mode _DebugSolvisSmartHomeServer_:
 
 Make-Befehl                       | Bedeutung
 --------------------------------- | ----
@@ -155,7 +161,11 @@ Ist der Service integriert, sollte folgender Make-Aufruf genutzt werden:
 
 > `sudo make update`
 
-Der bewirkt, dass zuerst der Service gestoppt wird, dann die Dateien ausgetauscht werden und zum Schluss der Service wieder gestartet wird.
+Der bewirkt, dass zuerst der Service gestoppt wird, dann die Dateien ausgetauscht werden und zum Schluss der Service wieder gestartet wird. Dabei wird auch der FHEM-Client mit aktualisiert.
+
+Bei einem System ohne FHEM ist stattdessen folgender Make-Aufruf zu verwenden:
+
+> `sudo make updateSolvis`
 
 Falls der Fhem-Client „73_SolvisClient.pm“ upgedatet worden sein sollte, sicherheitshalber Fhem mittels
 
@@ -173,7 +183,7 @@ Wer ihn von Hand anstoßen und beobachten will kann folgenden Make-Aufruf nutzen
 
 > `sudo make learn`
 
-Dieser Aufruf bewirkt bei einem installierten Server ein Stoppen des Servers, (nach einen Update) ein Austausch der geänderten Dateien und anschließend wird der Lernvorgang gestartet. Am Ende (bei fehlerfreiem Durchlauf) wird dann der Server wieder im Hintergrund gestartet.
+Dieser Aufruf bewirkt bei einem installierten Server ein Stoppen des Servers, (nach einem Update) ein Austausch der geänderten Dateien und anschließend wird der Lernvorgang gestartet. Am Ende (bei fehlerfreiem Durchlauf) wird dann der Server wieder im Hintergrund gestartet.
 
 ### Deinstallation
 Das Programmpaket kann mit folgendem Make-Befehl deinstalliert werden:
@@ -182,7 +192,7 @@ Das Programmpaket kann mit folgendem Make-Befehl deinstalliert werden:
 
 Dieser Befehl löscht die vom Makefile angelegten Dateien. Auch der Dienst wird abgemeldet.
 
-Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Dateien, Steuerfiles, Sicherungadateien, so solte man folgenden Make-Befehl nutzen:
+Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Dateien, Steuerfiles, Sicherungadateien, so sollte man folgenden Make-Befehl nutzen:
 
 > `sudo make uninstallAll`
 
@@ -199,7 +209,7 @@ Das Programm selber legt in das Verzeichnis &lt;writablePathLinux&gt;/SolvisServ
 
 * control.xml, control.xsd, graficData.xml, graficData.xsd, log4j2.xml, measurements.xml, measurements.xsd
 * Die Log-Dateien solvis.log, solvis-tiny.log.*, solvis-error.log
-* Zusätzlich wird in diesem Orner die Orner LearnedImages und SolvisErrorImages angelegt, welche Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage beinhalten.
+* Zusätzlich wird in diesem Orner die Ordner _LearnedImages _und _SolvisErrorImages _angelegt, welche Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage beinhalten.
 
 # SolvisSmartHome-Server Windows-Installation
 
