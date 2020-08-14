@@ -1,4 +1,4 @@
-## Java
+# Java
 
 Der SolvisSmartHome-Server benötigt die Laufzeitumgebung von Java (JRE). Auf Windows-Systemen stehen Installtionsdateien unter folgendem Link zur Verfügung: https://www.java.com/en/download/
 
@@ -17,9 +17,9 @@ Die installierte Version kann dann über
 
 angezeigt werden.
 
-Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_251, auf der Linux-Seite (Raspbian) mittels OpenJDK 9.
+Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_261, auf der Linux-Seite (Raspbian) mittels OpenJDK 9.
 
-## SolvisSmartHome-Server Linux-Installation
+# SolvisSmartHome-Server Linux-Installation
 ### Dateien des Linux-Installationspaketes
 
 Das Installationspaket beinhaltet folgende Dateien:
@@ -74,10 +74,10 @@ Anschließend wird mit den Daten der base.xml-Datei eine Testmail verschickt. Di
 
 Sollte man beim Austesten des Mail-Versands die base.xml geändert haben, ist anschließend noch ein `sudo make update` notwendig.
 
-### Automatisches Anlernen der Grafiken
+### Anlernen der Grafiken (gilt nur bis Version 1.02.00)
 Nach `sudo make install` oder `sudo make installSolvis` kann der Server auf dem System ausgeführt werden.
 
-Wie unter 7.1 und 7.2 erwähnt wird, muss als Erstes der Server die Grafiken der Solvis-Anlage lernen.
+Wie [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms) erwähnt wird, muss als Erstes der Server die Grafiken der Solvis-Anlage lernen.
 
 Dazu ist erst die Solvis-Anlage wie folgt einzurichten: (Ab Version 1.02.00 nicht mehr nötig)
 
@@ -100,7 +100,10 @@ Will man die Meldungen des Servers direkt sehen, kann man den Server auch in der
 
 > `sudo make  foreground`
 
-Das empfiehlt sich auch für die ersten Beobachtungen nach einer Neuinstallation.
+Das empfiehlt sich auch für die ersten Beobachtungen nach einer Neuinstallation oder Updates.
+
+Ab Version 1.2.1 kann man dabei auch den Anlernvorgang verfolgen, wenn sich die Steuerdatei geändert hat. Die beim Anlernvorgang
+ausgewerteten Scrweenshots werden in den Orner _LearnedImages_ abgelegt.
 
 ### Einrichten des Servers als Service
 Ist der Lernvorgang erfolgreich, ist der Server als Service einzurichten. Das erfolgt mit folgendem Makefile-Aufruf:
@@ -153,6 +156,7 @@ Ist der Service integriert, sollte folgender Make-Aufruf genutzt werden:
 > `sudo make update`
 
 Der bewirkt, dass zuerst der Service gestoppt wird, dann die Dateien ausgetauscht werden und zum Schluss der Service wieder gestartet wird.
+
 Falls der Fhem-Client „73_SolvisClient.pm“ upgedatet worden sein sollte, sicherheitshalber Fhem mittels
 
 > `shutdown restart`
@@ -160,16 +164,16 @@ Falls der Fhem-Client „73_SolvisClient.pm“ upgedatet worden sein sollte, sic
 neu starten.
 
 #### Zu beachten:
-Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, ist statt des Update-Aufrufs der Learn-Aufruf wie folgt auszuführen:
+> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Starten des Servers (ab Version 1.2.1) automatisch ein Learning gestartet. Erst nach dem Learning werden die Client-/MQTT-Schnittstellen geöffnet. In diesem Fall kann es ca. 5 Minuten dauern, bis der Zugriff des Smart-Home-Systems möglich ist. Bei späteren Serverstarts erfolgt dieser Lernvorgang nicht mehr.
 
 ### Erneutes Anlernen der Grafik
-Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen.
+Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
 
-Dazu ist folgender Make-Aufruf notwendig:
+Wer ihn von Hand anstoßen und beobachten will kann folgenden Make-Aufruf nutzen:
 
 > `sudo make learn`
 
-Dieser Aufruf bewirkt bei einem installierten Server ein Stoppen des Servers, ein Austausch der geänderten Dateien und anschließend wird der Lernvorgang gestartet Am Ende (bei fehlerfreiem Durchlauf) wird dann der Server wieder als Server gestartet.
+Dieser Aufruf bewirkt bei einem installierten Server ein Stoppen des Servers, (nach einen Update) ein Austausch der geänderten Dateien und anschließend wird der Lernvorgang gestartet. Am Ende (bei fehlerfreiem Durchlauf) wird dann der Server wieder im Hintergrund gestartet.
 
 ### Deinstallation
 Das Programmpaket kann mit folgendem Make-Befehl deinstalliert werden:
@@ -186,20 +190,18 @@ Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Da
 
 * Die Datei “73_SolvisClient.pm” wird in den Ordner “/opt/fhem/FHEM” kopiert
 * Es wird ein Ordner „/opt/SolvisSmartHomeServer“ angelegt
-* In diesen werden die Dateien base.xml,  base.xsd und  SolvisSmartHomeServer.jar kopiert und mit entsprechenden Rechten versehen
+* In diesen werden die Dateien base.xml, base.xsd und SolvisSmartHomeServer.jar kopiert und mit entsprechenden Rechten versehen
 * In den Ordner „/etc/systemd/system“ wird die Datei „SolvisSmartHomeServer.service“ sowie  „DebugSolvisSmartHomeServer.service“ kopiert
 * Durch den Befehl „systemctl enable SolvisSmartHomeServer“ erstellt das System einen Link zur Datei „/etc/systemd/system/SolvisSmartHomeServer.service“ im Ordner „/etc/systemd/system/multi-user.target.wants“
 * Durch den Befehl „systemctl enable DebugSolvisSmartHomeServer“ erstellt das System einen Link zur Datei „/etc/systemd/system/DebugSolvisSmartHomeServer.service“ im Ordner „/etc/systemd/system/multi-user.target.wants“
 
-Das Programm selber legt in das Verzeichnis „<writablePathLinux>/SolvisServerData folgende Dateien an:
+Das Programm selber legt in das Verzeichnis &lt;writablePathLinux&gt;/SolvisServerData folgende Dateien an:
 
-    control.xml, control.xsd, graficData.xml, graficData.xsd, log4j2.xml, measurements.xml, measurements.xsd
+* control.xml, control.xsd, graficData.xml, graficData.xsd, log4j2.xml, measurements.xml, measurements.xsd
+* Die Log-Dateien solvis.log, solvis-tiny.log.*, solvis-error.log
+* Zusätzlich wird in diesem Orner die Orner LearnedImages und SolvisErrorImages angelegt, welche Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage beinhalten.
 
-Sowie die Log-Dateien
-
-    solvis.log, solvis.log.*, solvis-error.log
-
-## SolvisSmartHome-Server Windows-Installation
+# SolvisSmartHome-Server Windows-Installation
 
 ### Dateien des Windows-Installationspaketes
 
@@ -257,18 +259,16 @@ Uninstall SolvisSmartHomeServer     | Server-Paket deinstallieren
 
 Im Installationsverzeichnis liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Page [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
 
-### Automatisches Anlernen der Grafiken
-Nachdem die base.xml angepasst wurde, muss der Server die Grafiken der Solvis-Anlage anlernen. Dazu ist er erst mal mittels des Startmenü-Eintrages *Learn* zu starten.
+### Anlernen der Grafiken (gilt nur bis Version 1.02.00)
+Nachdem die base.xml angepasst wurde, muss der Server die Grafiken der Solvis-Anlage anlernen, wie [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms) erwähnt wird. Dazu ist er erst mal mittels des Startmenü-Eintrages *Learn* zu starten.
 
-Dabei öffnet sich ein DOS-Fenster, auf dem man die Server-Ausgaben beobachten kann.
-
-Dieses Anlernen ist etwas kritisch. Man sollte dabei die Fenster-Ausgaben als auch den Solvis-Bildschirm im Auge behalten. Da die SolvisControl leider manchmal Touchs verschluckt, kann der Learn-Vorgang fehlerhaft sein. Ich habe sehr viel Aufwand dazu verwendet, dass dies erkannt wird und in den meisten Fällen wird auch richtig darauf reagiert und der fehlgelaufene Lern-Vorgang wird wiederholt. 100%ig ist es noch nicht, ganz selten muss man den Lernvorgang wiederholen.
+Nun beginnt das Lernen der Grafiken. Dieses Anlernen ist etwas kritisch. Man sollte dabei die Terminal-Ausgaben als auch den Solvis-Bildschirm im Auge behalten. Da die SolvisControl leider manchmal Touchs verschluckt, kann der Learn-Vorgang fehlerhaft sein. Ich habe sehr viel Aufwand dazu verwendet, dass dies erkannt wird und in den meisten Fällen wird auch richtig darauf reagiert und der fehlgelaufene Lern-Vorgang wird wiederholt. 100%ig ist es noch nicht, ganz selten muss man den Lernvorgang wiederholen.
 
 Sollte er nicht durchlaufen, bitte nochmal versuchen, wenn kein prinzipielles Problem (z.B. mit der speziellen Anlagenkonfiguration) vorliegt, sollte er dann fehlerfrei durchkommen.
 
 #### Zu beachten:
 
-> Während des Anlernens sollte niemand unter der Dusche stehen, da kurz die Warmwasser-Pumpe ein- /ausgeschaltet wird um die Grafiken der Pumpe zu lernen (ca. 4s). Je nach Kesseltemperatur kann das zu Überraschungen führen.
+> Während des Anlernens sollte niemand unter der Dusche stehen, da kurz die Warmwasser-Pumpe ein- /ausgeschaltet wird um die Grafik einer eingeschalteten Pumpe zu lernen (ca. 4s). Je nach Kesseltemperatur kann das zu Überraschungen führen.
 
 ### Starten des Servers im DOS-Fenster
 
@@ -292,10 +292,31 @@ Möglicherweise ist das base.xml noch an die neue Version anzupassen.
 Es empfiehlt sich den Server über den Startmenüeintrag SolvisSmartHomeServer im DOS-Fenster zu starten, damit man mögliche Fehlermeldungen direkt erkennen kann und evtl. die base.xml entsprechend zu erweitertn/ändern.
 
 #### Zu beachten:
-> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, ist statt des Update-Aufrufs der Learn-Aufruf - wie unter [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Installation#automatisches-anlernen-der-grafiken-1) beschrieben - erneut anlernen.
+> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Programmsart automatisch der Lern-Vorgang gestartet. In dieser Zeit sind die MQTT- und Client-Schnittstelle noch nicht offen. Das learning dauert ca. 5 Minuten!
+
+### Erneutes Anlernen der Grafik
+Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
+
+Wer ihn von Hand anstoßen und beobachten will kann über das Menü *Learn* den Vorgang von Hand anstoßen. Dabei öffnet sich ein DOS-Fenster, in dem man dann die einzelenn Schritte des Vorganges sieht.
+
 
 ### Deinstallation
 Um den Server zu aktualisieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü Terminate.
 
 Das Programmpaket kann danach mit den üblichen Windows-Bordmitteln wieder deinstalliert werden. Dabei bleibt das Installationsverzeichnis bestehen, da dort noch die manuell erstellte Datei base.xml liegt. Wenn man wirklich auch später den Server nicht mehr benötigt, kann man den kompletten Installationspfad manuell löschen.
+
+### Veränderungen am Windows-System durch die Installation und durch das Programm
+
+* Im Installationsverzeichnis werden die Dateien base.xml, base.xsd und SolvisSmartHomeServer.jar kopiert.
+* Hat man bei der Installation angegeben, dass der Server automatisch gestartet werden soll, wurde in der Aufgabenplanung der task _SolvisSmartHomeServerTask_ erstellt.
+
+Das Programm selber legt in das Verzeichnis &lt;writablePathWindows&gt;/SolvisServerData folgende Dateien an:
+
+* control.xml, control.xsd, graficData.xml, graficData.xsd, log4j2.xml, measurements.xml, measurements.xsd
+* Die Log-Dateien solvis.log, solvis-tiny.log.*, solvis-error.log
+* Zusätzlich wird in diesem Orner die Orner LearnedImages und SolvisErrorImages angelegt, welche Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage beinhalten.
+
+
+
+
 
