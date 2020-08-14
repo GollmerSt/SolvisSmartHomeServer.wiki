@@ -52,7 +52,7 @@ Eine Sollwert-Veränderung erfolgt über folgenden Topic (publish):
 
 Bei der ioBroker-Objektliste ist der publish-Topic als folgendes Objekt abgebildet:
 
-`SolvisSmartHomeServer/IoBroker/mySolvis/C05:WassertemperaturSoll/cmnd`
+`SolvisSmartHomeServer/mySolvis/C05:WassertemperaturSoll/cmnd`
 
 Mit dem gelesenen Sollwert stellt man dann denn Wert den aktuellen Wert des Dreh-/Schiebereglers ein. 
 
