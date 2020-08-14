@@ -2,7 +2,7 @@
 Übersicht über die Kommando-Zeilen-Parameter:
 
 <tr><table><th>Parameter</th><th>Bedeutung</th></tr>
-<tr><td>--server-learn</td><td>Lernt die Grafiken an (nur wenn notwendig).</td></tr>
+<tr><td>--server-learn</td><td>Lernt die Grafiken an.</td></tr>
 <tr>
     <td>--server-terminate</td>
     <td>Beendet den laufenden Server-Prozess so, dass noch ein Backup-File der aktuellen Messwerte geschrieben werden.</td>
