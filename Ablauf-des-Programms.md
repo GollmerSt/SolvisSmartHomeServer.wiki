@@ -68,15 +68,19 @@ Die Dabei ausgewerteten Bildschirme werden im Ordner _LearnedImages_ in dem besc
 
 ## Gesammelte Snapshots der Phasen 1 und 2
 
-Seit Version 1.2.1 liegen nach Ablauf der Phasen 1 und 2 in dem Pfad _&lt;beschreibbarer Pfad&gt;/SolvisServerData/LearnedImages_ folgende Screenshots:
+Seit Version 1.2.1 liegen nach Ablauf der Phasen 1 und 2 in dem Pfad _&lt;beschreibbarer Pfad&gt;/SolvisServerData/LearnedImages_ folgende Screenshots und Grafiken:
 
 ![Screenshots](https://github.com/GollmerSt/SolvisSmartHomeServer/raw/master/docu/images/2020-08-13%2000_22_31-E__Eigene%20Dateien_Programmierung_Java_workspace_SolvisServerGitHub_private_Learn.png)
 
 Die Namen der Screenshots haben folgende Syntax:
 
-&lt;Name der Anlage&gt;\_\_&lt;Bildschirmname;&gt;\_\_&lt;Symbolname (optional)&gt;\_\_&lt;Fortlaufende Nummer&gt;.png
+    &lt;Name der Anlage&gt;\_\_&lt;Bildschirmname;&gt;\_\_&lt;Symbolname (optional)&gt;\_\_&lt;Fortlaufende Nummer&gt;.png
 
-Durch diese Namensgebung kann man seit der Version 1.2.1 den Learning-Vorgang deutlich besser analysiern, z.B. wenn der Server eine nicht getestete Konstellation der Solvis-Anlage unterstützen soll.
+Grafiken, welche aus Teilen dieser Screenshots bestehen, haben folgende Namenskonvention:
+
+    &lt;Name der Anlage&gt;\_\_graphic\_\_&lt;Name der Grafik&gt;.png
+
+Durch diese Namensgebung kann man seit der Version 1.2.1 den Learning-Vorgang deutlich besser analysiern, z.B. wenn der Server eine noch nicht getestete Konstellation der Solvis-Anlage unterstützen soll.
 
 ## Phase 3:	Auslesen der aktuellen Anlageparametern
 
