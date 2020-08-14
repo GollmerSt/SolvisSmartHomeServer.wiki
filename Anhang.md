@@ -121,6 +121,7 @@ installDebugService   | Einrichten des Servers als Service im Remote-Debug-Mode
 installFHEM           | Installation nur des FHEM-Moduls
 installSolvis         | Installation des Servers
 uninstall             | Deinstallation des Servers als auch des FHEM-Moduls
+uninstallAll          | Löscht sämtliche Dateien, auch die, welche vom Programm selber erstellt wurden. Dies ist dann sinnvoll, wenn man das Programm komplett entfernen will oder eine vollständige Neuinstallation durchführen will (normalerweise nicht notwendig).
 uninstallFHEM         | Deinstallation des FHEM-Moduls
 uninstallSolvis       | Deinstallation des Servers
 uninstallService      | Server ist nicht mehr ein Service des Systems
