@@ -135,7 +135,8 @@ ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bilds
 Zusätzlich gibt es noch das ExceptionMail-Element, mit dem man die Zugangsdaten des Mail-Providers definiert, sowie die zu benachrichtigenden Adressen.
 
 Wert          | Bedeutung
-port|         | Port-Nummer des Providers
+------------- | ---------
+port          | Port-Nummer des Providers
 passwordCrypt | Passwort AES-256 verschlüsselt
 name          | Name des Absenders (z.B. Max Mustermann)
 securityType  | TLS oder SSL möglich)
