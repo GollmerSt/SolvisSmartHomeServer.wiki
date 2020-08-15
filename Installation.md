@@ -24,18 +24,18 @@ Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_261, auf der L
 
 Das Installationspaket beinhaltet folgende Dateien:
 
-Datei | Bedeutung
-------|----------
-Makefile | Zur Installation
-SolvisSmartHomeServer.jar | Das eigentliche Programm
-SolvisSmartHomeServer.pdf | Ein älterer Stand dieser Dokumentation
-base.xml.new | Steuerdatei mit den Basis-Daten
-base.xsd | XML Schema hierzu
-SolvisSmartHomeServer.service | SystemD-Datei für die Service-Einrichtung
-DebugSolvisSmartHomeServer.service | SystemD-Datei für die Service-Einrichtung im Debug-Mode (Remote-Debugging)
-CHANGES.txt | Datei mit den Änderungen
+Datei                                    | Bedeutung
+---------------------------------------- | ---------
+Makefile                                 | Zur Installation
+SolvisSmartHomeServer.jar                | Das eigentliche Programm
+SolvisSmartHomeServer.pdf                | Ein älterer Stand dieser Dokumentation
+base.xml.new                             | Steuerdatei mit den Basis-Daten
+base.xsd                                 | XML Schema hierzu
+SolvisSmartHomeServer.service            | SystemD-Datei für die Service-Einrichtung
+DebugSolvisSmartHomeServer.service       | SystemD-Datei für die Service-Einrichtung im Debug-Mode (Remote-Debugging)
+CHANGES.txt                              | Datei mit den Änderungen
 mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für IoBroker unter Verwendung des MQTT-Client
-73_SolvisClient.pm | FHEM-Modul
+73_SolvisClient.pm                       | FHEM-Modul
 
 ### Anpassung der Datei *base.xml*
 
@@ -198,18 +198,18 @@ Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Da
 
 ### Veränderungen am Linux-System durch die Installation und durch das Programm
 
-* Die Datei “73_SolvisClient.pm” wird in den Ordner “/opt/fhem/FHEM” kopiert
-* Es wird ein Ordner „/opt/SolvisSmartHomeServer“ angelegt
-* In diesen werden die Dateien base.xml, base.xsd und SolvisSmartHomeServer.jar kopiert und mit entsprechenden Rechten versehen
-* In den Ordner „/etc/systemd/system“ wird die Datei „SolvisSmartHomeServer.service“ sowie  „DebugSolvisSmartHomeServer.service“ kopiert
-* Durch den Befehl „systemctl enable SolvisSmartHomeServer“ erstellt das System einen Link zur Datei „/etc/systemd/system/SolvisSmartHomeServer.service“ im Ordner „/etc/systemd/system/multi-user.target.wants“
-* Durch den Befehl „systemctl enable DebugSolvisSmartHomeServer“ erstellt das System einen Link zur Datei „/etc/systemd/system/DebugSolvisSmartHomeServer.service“ im Ordner „/etc/systemd/system/multi-user.target.wants“
+* Die Datei _73_SolvisClient.pm_ wird in den Ordner _/opt/fhem/FHEM_ kopiert
+* Es wird ein Ordner _/opt/SolvisSmartHomeServer_ angelegt
+* In diesen werden die Dateien _base.xml_, _base.xsd_ und _SolvisSmartHomeServer.jar_ kopiert und mit entsprechenden Rechten versehen
+* In den Ordner _/etc/systemd/system_ wird die Datei _SolvisSmartHomeServer.service_ sowie  _DebugSolvisSmartHomeServer.service_ kopiert
+* Durch den Befehl `systemctl enable SolvisSmartHomeServer` erstellt das System einen Link zur Datei _/etc/systemd/system/SolvisSmartHomeServer.service_ im Ordner _/etc/systemd/system/multi-user.target.wants_.
+* Durch den Befehl `systemctl enable DebugSolvisSmartHomeServer` erstellt das System einen Link zur Datei _etc/systemd/system/DebugSolvisSmartHomeServer.service_ im Ordner _/etc/systemd/system/multi-user.target.wants_
 
-Das Programm selber legt in das Verzeichnis &lt;writablePathLinux&gt;/SolvisServerData folgende Dateien an:
+Das Programm selber legt in das Verzeichnis _&lt;writablePathLinux&gt;/SolvisServerData_ folgende Dateien an:
 
-* control.xml, control.xsd, graficData.xml, graficData.xsd, log4j2.xml, measurements.xml, measurements.xsd
-* Die Log-Dateien solvis.log, solvis-tiny.log.*, solvis-error.log
-* Zusätzlich wird in diesem Orner die Ordner _LearnedImages _und _SolvisErrorImages _angelegt, welche Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage beinhalten.
+* _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _measurements.xml_ und _measurements.xsd_
+* Die Log-Dateien _solvis.log_, _solvis-tiny.log.*_, _solvis-error.log_
+* Zusätzlich wird in diesem Orner die Ordner _LearnedImages_ und _SolvisErrorImages_ vorhanden, in welche die Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage abgelegt werden.
 
 # SolvisSmartHome-Server Windows-Installation
 
@@ -220,7 +220,7 @@ Das Installationspaket beinhaltet folgende Dateien:
 Datei                                    | Bedeutung
 ---------------------------------------- | ----------
 SolvisSmartHomeServer setup.exe          | Installationsprogramm
-SolvisSmartHomeServer.pdf                | Diese Dokumentation
+SolvisSmartHomeServer.pdf                | Ein älterer Stand dieser Dokumentation
 mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für IoBroker unter Verwendung des MQTT-Client
 73_SolvisClient.pm                       | FHEM-Modul
 
@@ -249,7 +249,7 @@ unins000.exe              | Deinstallationsprogramm
 
 ### Einträge im Startmenü
 
-Ide Installation hat noch folgende Einträge im Startmenü bereitgestellt:
+Die Installation hat noch folgende Einträge im Startmenü bereitgestellt:
 
 ![Windows Menü](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Windows%20Men%C3%BC2.png) ![Windows Menü](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Windows%20Men%C3%BC1.png)
 
@@ -282,12 +282,16 @@ Sollte er nicht durchlaufen, bitte nochmal versuchen, wenn kein prinzipielles Pr
 
 ### Starten des Servers im DOS-Fenster
 
-Will man die Meldungen des Servers direkt sehen, kann man den Server auch in der im DOS-Fenster mittels des Start-Menüs SolvisSmartHomeServer im DOS-Fenster. Dann werden mögliche Fehlermeldungen direkt angezeigt und man kann das base.xml-File entsprechend korrigieren.
+Will man die Meldungen des Servers direkt sehen, kann man den Server auch mittels des Start-Menüs SolvisSmartHomeServer im DOS-Fenster ausführen. Dann werden mögliche Fehlermeldungen direkt angezeigt und man kann das base.xml-File entsprechend korrigieren.
 Evtl. kommt beim Start auch einen Meldung der Firewall. Der lokale Netztwerkzugriff muss für den SolvisSmartHomeServer erlaubt werden.
+
+#### Empfehlung:
+
+Bei einer neuen Version oder Anlagen-Konfiguration empfiehlt es sich immer erstmal diesen Weg zu gehen, da man Probleme direkt erkennen kann, ohne erst in die Logfiles zu shenen.
 
 ### Anpassungen der Aufgabenplanung
 
-Nach der Installation  und falls die Checkbox selektiert wurde, dass der Server mit Windows oder mit dem Anwender-Login gestartet werden soll, ist in der Aufgabenplanung der Task SolvisSmartHomeServerTask automatisch angelegt worden.
+Nach der Installation  und falls die Checkbox selektiert wurde, dass der Server mit Windows oder mit dem Anwender-Login gestartet werden soll, ist in der Aufgabenplanung der Task _SolvisSmartHomeServerTask_ automatisch angelegt worden.
 Die Start-Optionen können nachträglich über die Aufgabenplanung geändert werden.
 
 #### Wichtig:
@@ -297,34 +301,36 @@ Die Start-Optionen können nachträglich über die Aufgabenplanung geändert wer
 
 Um den Server zu aktualisieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü _Terminate_. Anschließend reicht es das Installationsprogramm SolvisSmartHomeServer setup.exe der neuen Version aufzurufen.
 
-Möglicherweise ist das base.xml noch an die neue Version anzupassen.
+Möglicherweise ist das _base.xml_ noch an die neue Version anzupassen.
+
+#### Empfehlung:
 
 Es empfiehlt sich den Server über den Startmenüeintrag SolvisSmartHomeServer im DOS-Fenster zu starten, damit man mögliche Fehlermeldungen direkt erkennen kann und evtl. die base.xml entsprechend zu erweitertn/ändern.
 
 #### Zu beachten:
-> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Programmsart automatisch der Lern-Vorgang gestartet. In dieser Zeit sind die MQTT- und Client-Schnittstelle noch nicht offen. Das learning dauert ca. 5 Minuten!
+> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Programmsart automatisch der Lern-Vorgang gestartet. In dieser Zeit sind die MQTT- und Client-Schnittstelle noch nicht offen. Das Learning dauert ca. 5 Minuten!
 
 ### Erneutes Anlernen der Grafik
 Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
 
-Wer ihn von Hand anstoßen und beobachten will kann über das Menü *Learn* den Vorgang von Hand anstoßen. Dabei öffnet sich ein DOS-Fenster, in dem man dann die einzelenn Schritte des Vorganges sieht.
+Wer ihn von Hand anstoßen und beobachten will, kann über das Menü *Learn* den Vorgang von Hand anstoßen. Dabei öffnet sich ein DOS-Fenster, in dem man dann die einzelenn Schritte des Vorganges sieht.
 
 
 ### Deinstallation
-Um den Server zu aktualisieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü Terminate.
+Um den Server zu deinstallieren, ist es erforderlich ihn zuerst zu beenden. Das erfolgt über das Startmenü Terminate.
 
-Das Programmpaket kann danach mit den üblichen Windows-Bordmitteln wieder deinstalliert werden. Dabei bleibt das Installationsverzeichnis bestehen, da dort noch die manuell erstellte Datei base.xml liegt. Wenn man wirklich auch später den Server nicht mehr benötigt, kann man den kompletten Installationspfad manuell löschen.
+Das Programmpaket kann danach mit den üblichen Windows-Bordmitteln wieder deinstalliert werden. Dabei bleibt das Installationsverzeichnis bestehen, da dort noch die manuell erstellte Datei _base.xml_ liegt. Wenn man wirklich auch später den Server nicht mehr benötigt, kann man den kompletten Installationspfad manuell löschen.
 
 ### Veränderungen am Windows-System durch die Installation und durch das Programm
 
-* Im Installationsverzeichnis werden die Dateien base.xml, base.xsd und SolvisSmartHomeServer.jar kopiert.
-* Hat man bei der Installation angegeben, dass der Server automatisch gestartet werden soll, wurde in der Aufgabenplanung der task _SolvisSmartHomeServerTask_ erstellt.
+* Im Installationsverzeichnis werden die Dateien _base.xml_, _base.xsd_ und _SolvisSmartHomeServer.jar_ kopiert.
+* Hat man bei der Installation angegeben, dass der Server automatisch gestartet werden soll, wurde in der Aufgabenplanung der Task _SolvisSmartHomeServerTask_ erstellt.
 
-Das Programm selber legt in das Verzeichnis &lt;writablePathWindows&gt;/SolvisServerData folgende Dateien an:
+Das Programm selber legt in das Verzeichnis _&lt;writablePathWindows&gt;/SolvisServerData_ folgende Dateien an:
 
-* control.xml, control.xsd, graficData.xml, graficData.xsd, log4j2.xml, measurements.xml, measurements.xsd
-* Die Log-Dateien solvis.log, solvis-tiny.log.*, solvis-error.log
-* Zusätzlich wird in diesem Orner die Orner LearnedImages und SolvisErrorImages angelegt, welche Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage beinhalten.
+* _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _measurements.xml_ und _measurements.xsd_
+* Die Log-Dateien `solvis.log`, `solvis-tiny.log.*`, `solvis-error.log`
+* Zusätzlich wird in diesem Orner die Orner _LearnedImages_ und _SolvisErrorImages_ vorhanden, in welche die Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage abgelegt werden.
 
 
 
