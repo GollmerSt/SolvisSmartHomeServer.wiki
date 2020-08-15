@@ -131,3 +131,15 @@ updateSolvis          | ei einer neuen Version. Der Service wird dabei gestoppt,
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird 			der Service wieder gestartet
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
+
+Das Makefile geht von folgenden Vorgaben aus:
+
+1. FHEM liegt im Verzeichnis _/opt/fhem_
+1. Der SolvisSmartHomeServer wird im Verzeichnis _/opt/SolvisSmartHomeServer_ installiert
+
+Ist das System etwas anders konfiguriert, ist der Header des Makefiles anzupassen. Im Header des Makefiles finden sich dazu folgende Variablen:
+
+Name      | Bedeutung
+--------- | ---------
+fhemDir   | Installationsverzeichnis von FHEM
+solvisDir | Installationsverzeichnis für den SolvisSmartHomeServer
