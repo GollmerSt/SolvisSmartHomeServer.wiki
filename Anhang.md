@@ -34,7 +34,7 @@
 
 ## Dateien
 
-Folgende Dateien dienen der Konfiguration und der datenablage des Programmes:
+Folgende Dateien dienen der Konfiguration und der Datenablage des Programmes:
 
 Name               | Beschreibung
 ------------------ | --------------
@@ -45,9 +45,9 @@ tinylog.properties | Datei zur Steuerung des Tiny-Loggings.
 graficData.xml     | Eine vom Programm generierte Datei mit den zur Identifikation der Bildschirme notwendigen Bildausschnitten. Diese Datei wird beim Learning generiert.
 measurements.xml   | Datei mit den Messwerten X*.*. Diese Messwerte werden bei einem Beenden des Programms sowie stündlich (veränderbar im control.xml)  gespeichert.
 
-Bis auf die Datei „log4j2.xml“ existiert für jede der XML-Dateien ein XML-Shema. In dieser Datei sind die einzelnen XML-Elemente dokumentiert. Auf eine weitere Dokumentation wird hier daher verzichtet. Wenn jemand die control.xml verändern will, sollte er einen XML-Editor verwenden, der auch mit den XSD-Dateien umgehen kann (z.B. der XML-Editor des Eclipse-Pakets). Auf diese Weise werden die Fehlermöglichkeiten reduziert. In dem Editor kann man sich dann in der Regel zu jedem Attribut/Element auch die dazugehörige Dokumentation ansehen (in Eclipse durch Tool-Tips).
+Bis auf die Datei _log4j2.xml_ existiert für jede der XML-Dateien ein XML-Shema. In dieser Datei sind die einzelnen XML-Elemente dokumentiert. Auf eine weitere Dokumentation wird hier daher verzichtet. Wenn jemand die _control.xml_ verändern will, sollte er einen XML-Editor verwenden, der auch mit den XSD-Dateien umgehen kann (z.B. der XML-Editor des Eclipse-Pakets). Auf diese Weise werden die Fehlermöglichkeiten reduziert. In dem Editor kann man sich dann in der Regel zu jedem Attribut/Element auch die dazugehörige Dokumentation ansehen (in Eclipse durch Tool-Tips). Außerdem stellen solche Editoren Pull-Down-Menüs breit, mit dnen man die Atribute/Tags entsprechend dem XSD-Shema auswählen kann.
 
-### Die Properties-Datei „tinylog.properties“
+### Die Properties-Datei _tinylog.properties_
 Seit Version V01.00.11 zum Loggen nicht mehr Log4j2 verwendet sonder TinyLog. Dadurch ist das Programmpaket um 2 MByte kleiner geworden (nun 1,4 MByte). Der Fileinhalt sieht wie folgt aus:
 
 ```properties
@@ -80,9 +80,9 @@ writer4.backups     = 2
 writingthread       = false  
 autoshutdown        = false  
 ```
-Wenn mehr geloggt werden soll, ist der Wert des Properties „writer2.level“ von „info“ auf „debug“ zu stellen. Dies ist zur Fehleranalyse u. U. notwendig.
+Wenn mehr geloggt werden soll, ist der Wert des Properties _writer2.level_ von _info_ auf _debug_ zu stellen. Dies ist zur Fehleranalyse u. U. notwendig.
 
-### Die XML-Datei „log4j2.xml“
+### Die XML-Datei _log4j2.xml_
 
 Bis zur Version V01.00.10 genutzt.
 
@@ -97,11 +97,11 @@ Für den Anwender ist der letzte Abschnitt dieser Datei interessant:
 	<!-- appender-ref ref="RFC5424" level="info"/ --> <!-- Database logging -->
 </Async>
 ```
-Der erste Appender (Solvis) schreibt in die Datei „solvis.log“. In der obigen Einstellungen werden alle Levels ab „info“ dort reingeschrieben. Zur Fehlersuche ist es sinnvoll „info“ durch „debug“ zu ersetzen. Dann liefert der Log noch mehr Informationen.
+Der erste Appender (Solvis) schreibt in die Datei _solvis.log_. In der obigen Einstellungen werden alle Levels ab _info_ dort reingeschrieben. Zur Fehlersuche ist es sinnvoll _info_ durch _debug_ zu ersetzen. Dann liefert der Log noch mehr Informationen.
 
-Der zweite Appender (Console) bestimmt, was auf die Konsole geschrieben wird. Mit der obigen Definition werden nur die Ausgaben des Lern-Vorgangs sowie Fehlermeldungen ausgegeben. Läuft der Server als Service, kann man die letzten Meldungen mittels „sudo systemctl status“ ausgeben lassen.
+Der zweite Appender (Console) bestimmt, was auf die Konsole geschrieben wird. Mit der obigen Definition werden nur die Ausgaben des Lern-Vorgangs sowie Fehlermeldungen ausgegeben. Läuft der Server als Service, kann man die letzten Meldungen mittels `sudo systemctl status` ausgeben lassen.
 
-Der dritte Appender (Solvis-Error) bewirkt, dass Fehlermeldungen in eine Extra-Datei mit dem Namen „solvis-error.log“ geschrieben werden.
+Der dritte Appender (Solvis-Error) bewirkt, dass Fehlermeldungen in eine Extra-Datei mit dem Namen _solvis-error.log_ geschrieben werden.
 
 Der letzte auskommentierte Appender (RFC5424) wäre für ein Datenbank-Logging notwendig. Der ist aktuell nicht aktiv und die in der log4j2.xml dazu notwendigen Teile habe ich einfach die verwendet, die ich auch in der Arbeit verwende. Das erfordert noch weitere Infrastruktur, daher ist das erst mal auskommentiert.
 
@@ -126,8 +126,8 @@ uninstallFHEM         | Deinstallation des FHEM-Moduls
 uninstallSolvis       | Deinstallation des Servers
 uninstallService      | Server ist nicht mehr ein Service des Systems
 uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Systems.
-update	              | bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
-updateSolvis          | ei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
+update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
+updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird 			der Service wieder gestartet
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
