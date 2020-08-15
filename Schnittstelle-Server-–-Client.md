@@ -64,14 +64,14 @@ Der Connect-Datensatz wird vom Client versendet und  initiiert den Verbindungsau
      {"Id":"Name der Anlage"}
 }
 ```
-Id ist die Id der Unit, welche im base.xml-File definiert ist.
+Der _Name der Anlage_ ist die Id der Unit, welche im _base.xml_-File definiert ist.
 
 ### CONNECTED
 Mit dem CONNECTED-Datensatz teilt der Server dem Client den Erfolg der Verbindung mit (Server existiert und Unit-Id ist im base.xml eingetragen). Er ist wie folgt aufgebaut:
 ```JSON
-{"CONNECTED":{"ClientId":427735588,"ServerVersion":"00.01.00","FormatVersion":"01.02" }}
+{"CONNECTED":{"ClientId":427735588,"ServerVersion":"01.02.01","FormatVersion":"01.02" }}
 ```
-Die _Client-Id_ dient der künftigen Identifikation des Clients, falls die Übertragung zwischen Server und Client unterbrochen und wieder neu aufgebaut wird. Neben der Client-Id werden die aktuelle _ServerVersion_ sowie die _FormatVersion_ der JSON-Übertragung mitgeliefert. Wenn das JSON-Übertragungsformat in künftigen Versionen nicht mehr kompatibel ist, wird diese angepasst. Damit kann erkannt werden, dass der Client veraltet ist.
+Die _Client-Id_ dient der künftigen Identifikation des Clients, falls die Übertragung zwischen Server und Client unterbrochen und wieder neu aufgebaut wird. Neben der _Client-Id_ werden die aktuelle _ServerVersion_ sowie die _FormatVersion_ der JSON-Übertragung mitgeliefert. Wenn das JSON-Übertragungsformat in künftigen Versionen nicht mehr kompatibel ist, wird letztere angepasst. Damit erkennt der Client dass er zu den empfangenen JSON-Paketen nicht mehr kompatibel ist.
 
 Nach dem der Client CONNECTED empfangen hat, ist der Server für Befehle (GET, SET, SERVER-Commands) des Clients empfangsbereit.
 Im Falle einer Verbindungs-Unterbrechung versucht der Client mittels RECONNECT diese wieder aufzubauen:
@@ -81,7 +81,7 @@ Ist die Verbindung unterbrochen worden, kann der Client die Verbindung zum Serve
 ```JSON
 {"RECONNECT":{"Id":Client-Id}}
 ```
-Die _Client-Id_ ist eine 32-Bit-Integer-Zahl (vorzeichenbehaftet), welche der Server im Datenpaket „CONNECTED“ geliefert hatte. Eine Unterscheidung zwischen CONNECT und RECONNECT ist notwendig, da der Client bestimmte Einstellungen im Server durchführen kann (z.B. SCREEN_RESTORE_INHIBIT). Diese Einstellungen sind Client-bezogen, bei einem CONNECT würden diese verloren gehen. Ist die Verbindung zu lange unterbrochen,  werden diese Client-abhängige Einstellungen zurück gesetzt und der Client erhält bei einem Verbindungsversuch über RECONNECT eine Abweisung. Er muss sich dann mittels CONNECT erneut verbinden, die vorherigen Einstellungen sind dann zurück gesetzt. Der Timeout ist im control.xml-File definiert und ist aktuell auf 5 Minuten gesetzt (connectionHoldTime_ms).
+Die _Client-Id_ ist eine 32-Bit-Integer-Zahl (vorzeichenbehaftet), welche der Server im Datenpaket CONNECTED geliefert hatte. Eine Unterscheidung zwischen CONNECT und RECONNECT ist notwendig, da der Client bestimmte Einstellungen im Server durchführen kann (z.B. SCREEN_RESTORE_INHIBIT). Diese Einstellungen sind Client-bezogen, bei einem CONNECT würden diese verloren gehen. Ist die Verbindung zu lange unterbrochen,  werden diese Client-abhängige Einstellungen zurück gesetzt und der Client erhält bei einem Verbindungsversuch über RECONNECT eine Abweisung. Er muss sich dann mittels CONNECT erneut verbinden, die vorherigen Einstellungen sind dann zurück gesetzt. Der Timeout ist im _control.xml_-File definiert und ist aktuell auf 5 Minuten gesetzt (connectionHoldTime_ms).
 
 ### DISCONNECT
 Der Client kann die Verbindung durch senden des DISCONNECT-Pakets abbrechen. Es ist wie folgt aufgebaut:
@@ -93,9 +93,9 @@ Mit dieser Anweisung wird die Verbindung zwischen Server und Client endgültig g
 ### CONNECTION_STATE
 Dieses Paket sendet der Server an den Client. Es ist wie folgt aufgebaut:
 ```JSON
-{"CONNECTION_STATE": {"State": "state", "Message": "message" }
+{"CONNECTION_STATE": {"State": "<state>", "Message": "<message>" }
 ```
-_state_ kann folgende Werte annehmen:
+_&lt;state&gt;_ kann folgende Werte annehmen:
 
 Wert                    | Bedeutung
 ----------------------- | -----------
@@ -107,7 +107,7 @@ USER_ACCESS_DETECTED    | Eine Anwender-Bedienung der Solvis-Anlage erkannt
 SERVICE_ACCESS_DETECTED | Eine Wartungs-Bedienung der Solvis-Anlage erkannt
 HUMAN_ACCESS_FINISHED   | Manuelle Bedienung der Solvis-Anlage beendet
 
-_message_ ist optional und liefert zusätzliche Information für den Log.
+_&lt;message&gt;_ ist optional und liefert zusätzliche Information für den Log.
 
 ### DESCRIPTIONS
 
@@ -156,7 +156,7 @@ Schlüssel | Bedeutung
 --------- | -----------
 Modes     | Array mit den verschieden Mode-Werten
 
-Die meisten Schlüssel sind optional, nur die Schlüssel „Writeable“ und „Type“ müssen immer vorhanden sein. Nur wenn der Wert beschreibbar ist, existiert die Beschreibung der Wertemenge.
+Die meisten Schlüssel sind optional, nur die Schlüssel _Writeable_ und _Type_ müssen immer vorhanden sein. Nur wenn der Wert beschreibbar ist, existiert die Beschreibung der Wertemenge oder der Modes.
 
 Folgende Typen sind aktuell definiert:
 
@@ -165,22 +165,40 @@ Typ           | Bedeutung
 MEASUREMENT   | Messwerte werden über die XML-Schnittstelle ausgelesen
 CALCULATION   | Werte sind berechnet (z.B. Brennerlaufzeit)
 CONTROL       | Werte werden über das GUI bestimmt, meist veränderbar
-ServerCommand | Name ist ein Server-Befehl
+ServerCommand | _Name_ ist ein Server-Befehl
+
+Folgende ServerCommand sind aktuell definiert(Stand 15.08.2020):
+
+Name                         | Bedeutung
+---------------------------- | -----------
+BACKUP                       | Speichert die aktuell berechneten Werte in die Backup-Datei _measurements.xml_.
+RESTART                      | Startet den SolvisSmartHomeServer neu.
+TERMINATE                    | Beendet den SolvisSmartHomeServer (sollte normalerweise nicht verwendet werden).
+COMMAND_OPTIMIZATION_INHIBIT | Normalerweise wird die Reihenfolge der ausgeführten GUI-Befehle so optimiert, dass kein Bildschirm mehrfach angefahren wird. Diese Optimierung schaltet man mit diesem Befehl ab.
+COMMAND_OPTIMIZATION_ENABLE  | Die obige Optimierung wird wieder aktiviert.
+GUI_COMMANDS_DISABLE         | Mit diesem Befehl wird zeitweilig die GUI-Steuerung deaktiviert. Das ist z.B. dann notwendig, wenn der Service an der Anlage arbeitet. Andernfalls kann er durch die GUI-Betätigungen des Servers irritiert werden.
+GUI_COMMANDS_ENABLE          | Der Server kann wieder auf das GUI der SolvisControl zugreifen.
+SCREEN_RESTORE_INHIBIT       | Nach jedem GUI-Zugriff des Servers wird normalerweise auf den ursprünglich vom User selektierte Bildschirm zurück gegangen. Dieses Verhalten kann mit diesem Befehl verhindert werden.
+SCREEN_RESTORE_ENABLE        | Gegenstück zu SCREEN_RESTORE_INHIBIT
+SERVICE_RESET                | Wurde ein Service-Zugriff erkannt (z.B. Schornsteinfeger), führt der Server 2h keinen GUI-Befehle mehr aus. Mit diesem Befehl kann dieses Verhalten vorzeitig aufgehoben werden.
+UPDATE_CHANNELS              | Sämtliche Channels können mit diesem Befehl aktualisiert werden, welche nur über das GUI gelesen werden können wie z.B. Laufzeiten Brenner, Solarpumpe, Vorlauftemperatur Soll.
 
 ### SOLVIS_STATE
 Dieses Paket sendet der Server an den Client und wird bei jeder Status-Änderung der Anlage versendet. Das Paket hat folgenden Aufbau:
 ```JSON
-{"SOLVIS_STATE": {"SolvisState": "state", "Message": "message" }
+{"SOLVIS_STATE": {"SolvisState": "&lt;state&gt;", "Message": "&lt;message&gt;" }
 ```
-state kann folgende Werte annehmen:
+_&lt;state&gt;_ kann folgende Werte annehmen:
 
 Wert                | Bedeutung
 ------------------- | ----------
-POWER_OFF           | Die Anlage ist ausgeschaltet (länger als 2 Minuten keine Verbindung möglich)
+POWER_OFF           | Die Anlage ist ausgeschaltet (länger als 5 Minuten keine Verbindung möglich)
 REMOTE_CONNECTED    | Nur Verbindung zur Solvis-Remote aufgebaut
 SOLVIS_CONNECTED    | Verbindung zur Anlage über die Solvis-Remote aufgebaut
 SOLVIS_DISCONNECTED | Keine Verbindung zur Solvis-Remote und Anlage
 ERROR               | Anlage befindet sich im Fehlerzustand (Fehlermeldung auf dem Bildschirm oder „A14.Entstoerung“ true)
+
+_&lt;message&gt;_ liefert zusätzliche Information im Fehlerfall.
 
 ### MEASUREMENTS
 Die gemessenen Werte sendet der Server bei Veränderungen an den Client in Form des MEASUREMENTS-Pakets. Es besitzt folgenden Aufbau:
@@ -203,3 +221,8 @@ CONTROL-Werte werden nicht periodisch abgefragt, da immer ein Eingriff auf das G
 ```JSON
 {"GET":{"Kanalname":null}} 
 ```
+Der GET-Befehl aktualisiert sämtliche Kanäle, welche sich auf dem gleichen Bildschirm befinden, wie der _Kanalname_. So wird beim Leseen des Kanales _C01.StartsBrenner_ auch die Werte der Kanäle _C02.LaufzeitBrenner_ und _C03.LaufzeitAnforderung2_ aktualisiert.
+
+Die Alternative zu _GET_ ist der ServerCommand _UPDATE_CHANNELS_. Er aktualisiert mit einem Befehl genau die Kanäle, welche nur über das GUI zugänglich sind und welche sich ohne Anwenderzugriff geändert haben können.
+
+Der _GET_-Befehl ist daher nur selten sinnvoll, z.B. dann wenn man im Zusammenhang mit dem ServerCommand _SCREEN_RESTORE_INHIBIT_ genau einen Kanal in kurzen Abständen beobachten will. Denn in diesem Fall wechselt der Bildschirm nicht mehr und der GET-Command liefert schnell das Ergebnis, falls sich der Wert geändert hat (über das MEASUREMENTS-Paket). Im Anschluss darf man nicht vergessen _SCREEN_RESTORE_ENABLE_ zu senden.
