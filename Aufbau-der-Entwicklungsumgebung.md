@@ -1,10 +1,14 @@
 ## Eclipse
+
 Der SolvisSmartHomeServer wurde mittels dem IDE Eclipse unter Windows entwickelt. Nachfolgende Ausführungen basieren auf Eclipse unter Windows.
+
 ## Notwendige Zusatztools
+
 Neben dem IDE Eclipse werden noch folgende Tools benötigt:
+
 <table>
-<tr><td>Java Development Kit (JDK)</td><td>Zur Erzeugung des Windows-Setup-File</td></tr>
-<tr><td>Inno-Setup 6</td><td>Ich verwende wegen aus Lizenzgründen die Version 8.</td></tr></table>
+<tr><td>Java Development Kit (JDK)</td><td>Zur Erzeugung des Windows-Setup-File. Ich verwende aus Lizenzgründen die Version 8.</td></tr>
+<tr><td>Inno-Setup 6</td><td>Zur Erstellung der Windows-Installations-Datei</td></tr></table>
 
 ## Notwendige Environment-Variablen
 Das Ant-File, das die Pakete erstellt, benötigt folgende Umgebungsvariablen:
@@ -12,13 +16,12 @@ Das Ant-File, das die Pakete erstellt, benötigt folgende Umgebungsvariablen:
 Name                              | Bedeutung
 --------------------------------- | ---------
 INNO_SETUP                        | Pfad des Verzeichnisses, in das Inno-Setup installiert wurde.
-JAVA_HOME                         | Pfad zum JDK-Verzeichnis, das zur Erstellung der Pakete verwendet werden soll.
-SOLVIS_SMART_HOME_SERVER_BASE_XML | Umgebungsvariable mit dem Pfad der eigenen base.xml.
+JAVA_HOME                         | Pfad zum JDK-Verzeichnis, das zur Erstellung der Pakete verwendet werden soll. Z.B. `C:\Program Files\Java\jdk1.8.0_261`
+SOLVIS_SMART_HOME_SERVER_BASE_XML | Umgebungsvariable mit dem Pfad der eigenen _base.xml_.
 
 #### Zu beachten:
-Da die base.xml private Daten enthält (u.a. Mailadresse mit Passwort) muss man unbedingt darauf achten, dass man nicht versehentlich die private base.xml in GitHub eincheckt.
+Da die _base.xml_ persönliche Daten enthält (u.a. Mailadresse mit Passwort) muss man unbedingt darauf achten, dass man nicht versehentlich die private _base.xml_ in GitHub eincheckt oder es nicht in den erstellten Installations-Packages enthalten ist. Das wird normalerweise bei Verwendung der obigen Environment-Variablen und der Generierung der Packages mittels des Ant-Files _build-user.xml_ verhindert, das zum Paket gehört.
 
-Daher ist es notwendig, einen eigene base.xml in einem Pfad anzulegen, der nicht Bestandteil des Projektes ist. Den Bezug zu dieser base.xml stellt dann die Environment-Variable SOLVIS_SMART_HOME_SERVER_BASE_XML her.
 
 ## Einrichten von Eclipse
 Folgendes ist in Eclipse einzurichten, um ein Paket bauen zu können:
@@ -32,11 +35,12 @@ Im Ant-File gibt es folgende Targets zur Paket-Erstellung:
 Target | Bedeutung
 ------ | ---------
 clean  | Löscht die durch Ant erstellten Verzeichnisse einschl. den Dateien
-Build for me | Erstellt ein private-Verzeichnis mit dem Paket für eine Linux-Umgebung und mit dem privaten base.xml. Dieses Paket darf nicht veröffenlicht werden, da es eigene Kennungen, Passwörter etc. enthält.
-Build users  | Erstellt neben dem private noch die Verzeichnisse publish Linux und publish Windows, in dem die Einzeldateien der zu veröffentlichten Pakete liegen. Weiter wird das Verzeichnis zip generiert, in dem die zu veröffentlichenden Zip-Dateien liegen.
+Build for me | Erstellt das Verzeichnis _private_ mit dem Paket für eine Linux-Umgebung und mit dem persönlichen _base.xml_. Dieses Paket darf daher nicht veröffenlicht werden, da es eigene Kennungen, Passwörter etc. enthält.
+Build users  | Erstellt neben dem Verzeichniss _private_ noch die Verzeichnisse _publish Linux_ und _publish Windows_, in dem die Einzeldateien der zu veröffentlichten Pakete liegen. Zusätzlich wird das Verzeichnis _zip files_ generiert, in dem die zu veröffentlichenden Zip-Dateien liegen.
 
-Beim Debuggern muss man beachten, dass man immer als Aufruf-Parameter den folgenden mitgibt, damit die private base.xml verwendet wird:
---base-xml=%SOLVIS_SMART_HOME_SERVER_BASE_XML%
+Beim Debuggern muss man beachten, dass man immer als Aufruf-Parameter den folgenden mitgibt, damit die persönöliche _base.xml_ verwendet wird:
+
+    --base-xml=%SOLVIS_SMART_HOME_SERVER_BASE_XML%
 
 Folgende Debugging-Argumente sind sinnvoll:
 <table>
