@@ -34,7 +34,8 @@ base.xsd                                 | XML Schema hierzu
 SolvisSmartHomeServer.service            | SystemD-Datei für die Service-Einrichtung
 DebugSolvisSmartHomeServer.service       | SystemD-Datei für die Service-Einrichtung im Debug-Mode (Remote-Debugging)
 CHANGES.txt                              | Datei mit den Änderungen
-mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für IoBroker unter Verwendung des MQTT-Client
+mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für ioBroker unter Verwendung des MQTT-Client
+solvis_pairing.js                        | JavaSctipt für ioBroker um die publish-/subscribe-Objekte zu je einem Objekt zu "pairen"
 73_SolvisClient.pm                       | FHEM-Modul
 
 ### Anpassung der Datei *base.xml*
@@ -221,7 +222,8 @@ Datei                                    | Bedeutung
 ---------------------------------------- | ----------
 SolvisSmartHomeServer setup.exe          | Installationsprogramm
 SolvisSmartHomeServer.pdf                | Ein älterer Stand dieser Dokumentation
-mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für IoBroker unter Verwendung des MQTT-Client
+mqtt-client.0.SolvisSmartHomeServer.json | JSON-Objekt-Liste für ioBroker unter Verwendung des MQTT-Client
+solvis_pairing.js                        | JavaSctipt für ioBroker um die publish-/subscribe-Objekte zu je einem Objekt zu "pairen"
 73_SolvisClient.pm                       | FHEM-Modul
 
 ### Aufruf des Installationsprogramms
