@@ -318,3 +318,6 @@ C24.LaufzeitSolarpumpe               | r
 C25.LaufzeitSolarpumpe2              | r
 C26.Warmwasserzirkulation_Puls       | rw
 C27.Warmwasserzirkulation_Zeit       | rw
+
+#### Anmerkung:
+> Die Kanäle _C*:*_ werden aus dem GUI der SolvisControl2 ermittelt.
