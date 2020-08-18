@@ -226,3 +226,95 @@ Der GET-Befehl aktualisiert sämtliche Kanäle, welche sich auf dem gleichen Bil
 Die Alternative zu _GET_ ist der ServerCommand _UPDATE_CHANNELS_. Er aktualisiert mit einem Befehl genau die Kanäle, welche nur über das GUI zugänglich sind und welche sich ohne Anwenderzugriff geändert haben können.
 
 Der _GET_-Befehl ist daher nur selten sinnvoll, z.B. dann wenn man im Zusammenhang mit dem ServerCommand _SCREEN_RESTORE_INHIBIT_ genau einen Kanal in kurzen Abständen beobachten will. Denn in diesem Fall wechselt der Bildschirm nicht mehr und der GET-Command liefert schnell das Ergebnis, falls sich der Wert geändert hat (über das MEASUREMENTS-Paket). Im Anschluss darf man nicht vergessen _SCREEN_RESTORE_ENABLE_ zu senden.
+
+### Aktuell definierte Kanalnamen
+
+(Stand 18.08.2020)
+
+Channel-Name                         | Read / Write | Bemerkungen
+------------------------------------ | ------------------- | ---------- 
+I1.Anlagentyp                        | r
+I2.Systemnummer                      | r
+S01.Warmwasserpuffer                 | r
+S02.Warmwassertemperatur             | r
+S03.Speicherreferenztemperatur       | r
+S04.Heizungspuffertemperatur_oben    | r
+S05.Solarvorlauftemperatur           | r
+S06.Solarruecklauftemperatur         | r
+S07.Solardruck                       | r
+S08.Solarkollektortemperatur         | r
+S09.Heizungspuffertemperatur_unten   | r
+S10.Aussentemperatur                 | r
+S11.ZirkulationRuecklauftemperatur   | r
+S12.Vorlauftemperatur_HK1            | r
+S13.Vorlauftemperatur_HK2            | r
+S14                                  | r
+S15                                  | r
+S16                                  | r
+S18.Durchfluss_Warmwasserzirkulation | r
+S17.Durchfluss_Solarpanel            | r
+AIn1                                 | r
+AIn2                                 | r
+AIn3                                 | r
+AOut0                                | r
+AOut1                                | r
+AOut2                                | r
+AOut3                                | r
+RF1.Raumfuehler_HK1                  | r
+RF2.Raumfuehler_HK2                  | r
+RF3.Raumfuehler_HK3                  | r
+A01.Pumpe_Solar                      | r
+A02.Pumpe_Warmwasser                 | r
+A03.Pumpe_HK1                        | r
+A04.Pumpe_HK2                        | r
+A05.Pumpe_Warmwasserzirkulation      | r
+A06.Pumpe_HK3                        | r
+A07                                  | r
+A07.Pumpe_Solar2                     | r
+A08.Mischer_HK1_auf                  | r
+A09.Mischer.HK1_zu                   | r
+A10.Mischer_HK2_auf                  | r
+A11.Mischer.HK2_zu                   | r
+A12.Brenner                          | r
+A13.Brenner_S2                       | r
+A14.Entstoerung                      | r
+SE.Solarertrag_kWh                   | r
+AOut5                                | r
+SL.Solarleistung_kW                  | r
+X01.BrennerStarts                    | r                   | Wird mittels A12.Brenner und C01.StartsBrenner ermittelt
+X02.BrennerLaufzeit_s                | r                   | Wird mittels A12.Brenner und C02.LaufzeitBrenner ermittelt
+X03.BrennerStufe2Starts              | r                   | Wird mittels A13.Brenner_S2 ermittelt (zählt nach Erstinstallation von 0 an)
+X04.BrennerStufe2Laufzeit_s          | r                   | Wird mittels A13.Brenner_S2 und C03.LaufzeitAnforderung2 ermittelt
+X05.BrennerStatus                    | r                   | off, Stufe1, Stufe2
+X06.UhrzeitSolvis                    | r
+X07.MischerPosition0_HK1             | r                   | true. Wenn Mischer auf 0-Stellung
+X08.MischerPosition0_HK2             | r                   | true. Wenn Mischer auf 0-Stellung
+X09.LaufzeitSolarpumpe_s             | r                   | Wird mittels A01.Pumpe_Solar und C24.LaufzeitSolarpumpe ermittelt
+X10.LaufzeitSolarpumpe2_s            | r                   | Wird mittels A07.Pumpe_Solar2 und C25.LaufzeitSolarpumpe2 ermittelt
+C01.StartsBrenner                    | r
+C02.LaufzeitBrenner		     | r	
+C03.LaufzeitAnforderung2             | r
+C04.WarmwasserPumpe                  | rw
+C05.WassertemperaturSoll             | rw
+C06.Anlagenmodus_HK1                 | rw
+C07.Tagestemperatur_HK1              | rw
+C08.Nachttemperatur_HK1              | rw
+C09.TemperaturFeineinstellung_HK1    | rw
+C10.Raumeinfluss_HK1                 | rw
+C11.Vorlauf_Soll_HK1                 | r
+C12.Anlagenmodus_HK2                 | rw
+C13.Tagestemperatur_HK2              | rw
+C14.Nachttemperatur_HK2              | rw
+C15.TemperaturFeineinstellung_HK2    | rw
+C16.Raumeinfluss_HK2                 | rw
+C17.Vorlauf_Soll_HK2                 | r
+C18.Anlagenmodus_HK3                 | rw
+C19.Tagestemperatur_HK3              | rw
+C20.Nachttemperatur_HK3              | rw
+C21.TemperaturFeineinstellung_HK3    | rw
+C22.Raumeinfluss_HK3                 | rw
+C23.Vorlauf_Soll_HK3                 | rw
+C24.LaufzeitSolarpumpe               | r
+C25.LaufzeitSolarpumpe2              | r
+C26.Warmwasserzirkulation_Puls       | rw
+C27.Warmwasserzirkulation_Zeit       | rw
