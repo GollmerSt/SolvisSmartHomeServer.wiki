@@ -81,3 +81,97 @@ Die JSON-Meta-Beschreibung eines Kanalnamens besitzt folgenden Aufbau:
 ```
 
 Nähere Beschreibung hierzu [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#descriptions)
+
+### Aktuell definierte Channels (Stand 18.08.202):
+
+Channel-Name                         | Publish / Subscribe | Bemerkungen
+------------------------------------ | ------------------- | ---------- 
+I1:Anlagentyp                        | p
+I2:Systemnummer                      | p
+S01:Warmwasserpuffer                 | p
+S02:Warmwassertemperatur             | p
+S03:Speicherreferenztemperatur       | p
+S04:Heizungspuffertemperatur_oben    | p
+S05:Solarvorlauftemperatur           | p
+S06:Solarruecklauftemperatur         | p
+S07:Solardruck                       | p
+S08:Solarkollektortemperatur         | p
+S09:Heizungspuffertemperatur_unten   | p
+S10:Aussentemperatur                 | p
+S11:ZirkulationRuecklauftemperatur   | p
+S12:Vorlauftemperatur_HK1            | p
+S13:Vorlauftemperatur_HK2            | p
+S14                                  | p
+S15                                  | p
+S16                                  | p
+S18:Durchfluss_Warmwasserzirkulation | p
+S17:Durchfluss_Solarpanel            | p
+AIn1                                 | p
+AIn2                                 | p
+AIn3                                 | p
+AOut0                                | p
+AOut1                                | p
+AOut2                                | p
+AOut3                                | p
+RF1:Raumfuehler_HK1                  | p
+RF2:Raumfuehler_HK2                  | p
+RF3:Raumfuehler_HK3                  | p
+A01:Pumpe_Solar                      | p
+A02:Pumpe_Warmwasser                 | p
+A03:Pumpe_HK1                        | p
+A04:Pumpe_HK2                        | p
+A05:Pumpe_Warmwasserzirkulation      | p
+A06:Pumpe_HK3                        | p
+A07                                  | p
+A07:Pumpe_Solar2                     | p
+A08:Mischer_HK1_auf                  | p
+A09:Mischer:HK1_zu                   | p
+A10:Mischer_HK2_auf                  | p
+A11:Mischer:HK2_zu                   | p
+A12:Brenner                          | p
+A13:Brenner_S2                       | p
+A14:Entstoerung                      | p
+SE:Solarertrag_kWh                   | p
+AOut5                                | p
+SL:Solarleistung_kW                  | p
+X01:BrennerStarts                    | p                   | Wird mittels A12:Brenner und C01:StartsBrenner ermittelt
+X02:BrennerLaufzeit_s                | p                   | Wird mittels A12:Brenner und C02:LaufzeitBrenner ermittelt
+X03:BrennerStufe2Starts              | p                   | Wird mittels A13:Brenner_S2 ermittelt (zählt nach Erstinstallation von 0 an)
+X04:BrennerStufe2Laufzeit_s          | p                   | Wird mittels A13:Brenner_S2 und C03:LaufzeitAnforderung2 ermittelt
+X05:BrennerStatus                    | p                   | off, Stufe1, Stufe2
+X06:UhrzeitSolvis                    | p
+X07:MischerPosition0_HK1             | p                   | true: Wenn Mischer auf 0-Stellung
+X08:MischerPosition0_HK2             | p                   | true: Wenn Mischer auf 0-Stellung
+X09:LaufzeitSolarpumpe_s             | p                   | Wird mittels A01:Pumpe_Solar und C24:LaufzeitSolarpumpe ermittelt
+X10:LaufzeitSolarpumpe2_s            | p                   | Wird mittels A07:Pumpe_Solar2 und C25:LaufzeitSolarpumpe2 ermittelt
+C01:StartsBrenner                    | p
+C02:LaufzeitBrenner		     | p	
+C03:LaufzeitAnforderung2             | p
+C04:WarmwasserPumpe                  | p/s
+C05:WassertemperaturSoll             | p/s
+C06:Anlagenmodus_HK1                 | p/s
+C07:Tagestemperatur_HK1              | p/s
+C08:Nachttemperatur_HK1              | p/s
+C09:TemperaturFeineinstellung_HK1    | p/s
+C09:TemperaturFeineinstellung_HK1    | p/s
+C10:Raumeinfluss_HK1                 | p/s
+C11:Vorlauf_Soll_HK1                 | p
+C12:Anlagenmodus_HK2                 | p/s
+C13:Tagestemperatur_HK2              | p/s
+C14:Nachttemperatur_HK2              | p/s
+C15:TemperaturFeineinstellung_HK2    | p/s
+C16:Raumeinfluss_HK2                 | p/s
+C17:Vorlauf_Soll_HK2                 | p
+C18:Anlagenmodus_HK3                 | p/s
+C19:Tagestemperatur_HK3              | p/s
+C20:Nachttemperatur_HK3              | p/s
+C21:TemperaturFeineinstellung_HK3    | p/s
+C22:Raumeinfluss_HK3                 | p/s
+C23:Vorlauf_Soll_HK3                 | p/s
+C24:LaufzeitSolarpumpe               | p
+C25:LaufzeitSolarpumpe2              | p
+C26:Warmwasserzirkulation_Puls       | p/s
+C27:Warmwasserzirkulation_Zeit       | p/s
+
+#### Anmerkung:
+> Die Kanäle _C*:*_ werden aus dem GUI der SolvisControl2 ermittelt.
