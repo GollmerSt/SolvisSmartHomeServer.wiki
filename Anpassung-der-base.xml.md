@@ -117,7 +117,7 @@ Die übrigen Parameter können vom User angepasst werden und haben folgende Bede
 
 Wert                                 | Bedeutung
 ------------------------------------ | ---------
-Port                                 | Port des Servers, über den sich der Client mit dem Server verbinden kann
+port                                 | Der für die Server-Client-Verbindung genutzte Port. Es wird auch der Port mit der nächsthöheren Nummer genutzt um sicher zu gehen, dass der Server nicht mehrfach gestartet wird.
 echoInhibitTime_ms                   | Je nach SmartHome-System-Realisierung kann es sein, dass vom Server gesendete Werte als Stellwerte vom SmartHome-System zurückgesendet werden. Der Server ignoriert über diese echoInhibitTime die zurückgesendeten Stellwerte mit dem identischen Wert.
 defaultAverageCount                  | Anzahl der Messwerte, über die der Mittelwert gebildet wird
 measurementHysteresisFactor          | Hysteresis-Faktor für Messungen, über die ein Mittelwert gebildet wird. Bei 0 führt jede Änderung zu einer Messwertausgabe, bei != 0 wird abhängig vom Sensorrauschen die Hysteresis eingestellt.
