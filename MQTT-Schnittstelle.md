@@ -156,7 +156,6 @@ C06:Anlagenmodus_HK1                 | p/s
 C07:Tagestemperatur_HK1              | p/s
 C08:Nachttemperatur_HK1              | p/s
 C09:TemperaturFeineinstellung_HK1    | p/s
-C09:TemperaturFeineinstellung_HK1    | p/s
 C10:Raumeinfluss_HK1                 | p/s
 C11:Vorlauf_Soll_HK1                 | p
 C12:Anlagenmodus_HK2                 | p/s
