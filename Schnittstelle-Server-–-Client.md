@@ -320,4 +320,4 @@ C26.Warmwasserzirkulation_Puls       | rw
 C27.Warmwasserzirkulation_Zeit       | rw
 
 #### Anmerkung:
-> Die Kanäle _C*:*_ werden aus dem GUI der SolvisControl2 ermittelt.
+> Die Kanäle _C*.*_ werden aus dem GUI der SolvisControl2 ermittelt.
