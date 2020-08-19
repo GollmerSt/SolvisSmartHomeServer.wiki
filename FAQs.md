@@ -43,4 +43,4 @@ Besser ist es natürlich, wenn der Anwender seine Ergänzung der Community zur V
 
 # Nach einem Update ist der Zugriff vom Smart-Home-System erst nach ca. 5 Minuten möglich
 
-Bei einer neuen Versioen des SolvisSmartHomeServers wurde meist die zentrale Steuerdatei _control.xml_ verändert. Dadurch ist beim ersten Programmstart mit der neuen Version ein Learning erfolderleich, das seit der Version 1.2.1 automatisch angestoßen wird. Ein Zugriff vom Smart-Home-System ist erst nach dem vollständigen Durchlauf des Learnings möglich. Das dauert ca. 5 Minuten.
+Bei einer neuen Versioen des SolvisSmartHomeServers wurde meist die zentrale Steuerdatei _control.xml_ verändert. Dadurch ist beim ersten Programmstart mit der neuen Version ein Learning erforderlich, das seit der Version 1.2.1 automatisch angestoßen wird. Ein Zugriff vom Smart-Home-System ist erst nach dem vollständigen Durchlauf des Learnings möglich. Das dauert ca. 5 Minuten.
