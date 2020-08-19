@@ -10,7 +10,7 @@ Bei der folgenden Beschreibung beziehe ich mich mehr auf die MQTT-Schnittstelle,
 
 ## Einstellung der Sollwerte
 
-Zur Einstellung der Sollwerte kann man beispielsweise mittels eines Dreh- oder Schieberegler erfolgen. Der Einstellbereich der Regler und die Stufen können den vom Server gesendeten Meta-Daten entnommen werden.
+Zur Einstellung der Sollwerte können beispielsweise mittels eines Dreh- oder Schieberegler erfolgen. Der Einstellbereich der Regler und die Stufen können den vom Server gesendeten Meta-Daten entnommen werden.
 
 ### Auswertung der Meta-Beschreibung
 Unter MQTT existiert dafür folgender Topic, hier für die Warmwasser-Temperatur:
@@ -38,7 +38,7 @@ Entsprechend diesen Angaben kann man dann einen Schieberegler oder Drehknopf def
 
 Werte werden über die MQTT-Schnittstelle immer als String übergeben um Big- bzw. Little-Endian-Probleme zu umgehen.
 
-Unter folgendem Topic kann man den aktuell eingestellten Sollwert auslesen (subscripe):
+Unter folgendem Topic kann man den aktuell eingestellten Sollwert auslesen (subscribe):
 
 `SolvisSmartHomeServer/mySolvis/C05:WassertemperaturSoll/data`
 
@@ -56,4 +56,10 @@ Bei der ioBroker-Objektliste ist der publish-Topic als folgendes Objekt abgebild
 
 Mit dem gelesenen Sollwert stellt man dann denn Wert den aktuellen Wert des Dreh-/Schiebereglers ein. 
 
-Verstellt der Anwender den Dreh-/Schieberegler, muss 
+In manchen SmartHomeSystem - wie auch dem ioBroker - sind die Bedienungselemente so definiert, dass das zu schreibende Objekt identisch mit dem zu lesenden Objekt sein müsste. Das ist jedoch bei der MQTT-Schnittstelle nicht sinnvoll bzw. kann - je nach MQTT-Client - zu Rückkoppelungen führen.
+
+Der MQTT-Broker würde in diesem Fall den gesetzten Wert direkt an den Sender wieder zurück senden. Im ungünstigsten Fall sendet das Schaltelement den vom MQTT-Broker zurückgesendeten Wert wieder an den Broker zurück, man hätte eine Rückkoppelung. Aus diesem Grund wurd auf der Server-Seite daher diese Topics **nicht** zusammengefasst.
+
+Um dieses Problem zu lösen, sollte man das _cmnd_- und _data_-Objekt in einem neuen zusammenfassen. Das macht die dem Projekt beiliegenden ioBroker-spezifischen _solvis_pairing.js_-Datei. Dann hat man ganz unabhängig von den genutzten Elementen dei Kontrolle und kann so Rückkoppelungen vermeiden.
+
+Der Server selber schickt die nach der Auführung die eingestellten Werte zurück, das kann recht lange dauern. So dauert es im ungünstigsten Fall rund 2,5 Minuten, bis der Sollwert der Heizwasserttemperatur von 10°C auf 65° gestellt wurde (sicher ein Extremfall). Der Server selber ist darauf vorbereitet, dass ein "Echo" für dieses Wertes an ihn zurückgesendet wird.
