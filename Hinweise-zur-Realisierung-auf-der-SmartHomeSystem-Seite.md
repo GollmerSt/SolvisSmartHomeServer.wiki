@@ -4,7 +4,7 @@
 
 Die folgenden Hinweise gelten allgemein für alle SmartHomeSystem, welche entweder mittels der Server-Client- oder der MQTT-Schnittstelle angebunden sind.
 
-Die eigentliche Realisierung ist natürlich sehr System-abhängig, hier können daher nur allgemeine Hinweise gegeben werden.
+Die eigentliche Realisierung ist natürlich sehr SmartHomeSystem-abhängig, hier können daher nur allgemeine Hinweise gegeben werden.
 
 Bei der folgenden Beschreibung beziehe ich mich mehr auf die MQTT-Schnittstelle, für die Server-Client-Schnittstelle gilt entsprechendes.
 
@@ -33,6 +33,9 @@ Dieses Topic liefert folgende JSON-Struktur:
 
 Dieser JSON-Ausdruck gibt an, dass die Einheit °C ist, der kleinste Wert somit 10,0°C, der größte 65°C und die Schrittbreite 1°C beträgt.
 Entsprechend diesen Angaben kann man dann einen Schieberegler oder Drehknopf definieren.
+
+Bei der FHEM-Server-Client-Lösung sind diese Einstellbereiche nur indirekt zu erkennen und zwar über das dort zur Verfügung gestellte Modul.
+Die möglichen Einstellungen sind dort über die Pull-Down-Menüs der verschiedenen SET-Befehle sichtbar. Die Einheit wird in der FHEM-Umgebung bei dem Datenbank-Log verwendet. In diese werden die Werte mit Einheit geschrieben. Entsprechend stellt das Modul die dafür erforderliche Methode zur Verfügung.
 
 ### Lese- und Schreibwerte
 
