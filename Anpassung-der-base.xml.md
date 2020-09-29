@@ -25,14 +25,17 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			delayAfterSwitchingOnEnable="true"
 			ignoredFrameThicknesScreenSaver="3">
 			<tns:Features>
-				<tns:ClockTuning>false</tns:ClockTuning>
-				<tns:EquipmentTimeSynchronisation>false</tns:EquipmentTimeSynchronisation>
-				<tns:UpdateAfterUserAccess>false</tns:UpdateAfterUserAccess>
-				<tns:DetectServiceAccess>false</tns:DetectServiceAccess>
-				<tns:PowerOffIsServiceAccess>false</tns:PowerOffIsServiceAccess>
-				<tns:SendMailOnError>false</tns:SendMailOnError>
-				<tns:ClearErrorMessageAfterMail>false</tns:ClearErrorMessageAfterMail>
-				<tns:OnlyMeasurements>true</tns:OnlyMeasurements>
+				<tns:Feature id="OnlyMeasurements" value="true"/>	<!-- true: GUI controlling disabled -->
+				<tns:Feature id="ClockTuning" value="false"/>
+				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
+				<tns:Feature id="UpdateAfterUserAccess" value="false"/>
+				<tns:Feature id="DetectServiceAccess" value="false"/>
+				<tns:Feature id="PowerOffIsServiceAccess" value="false"/>
+				<tns:Feature id="SendMailOnError" value="false"/>
+				<tns:Feature id="ClearErrorMessageAfterMail" value="false"/>
+				<tns:Feature id="Admin" false="true"/>				
+				<tns:Feature id="Min_Vorlauf_Temp" value="false"/>				
+				<tns:Feature id="BetriebsartVT_HK" value="false"/>				
 			</tns:Features>
 		</tns:Unit>
 	</tns:Units>
@@ -76,14 +79,19 @@ account                      | Account der Solvis-Anlage
 passwordCrypt                | Password der Solvis-Anlage AES-256 verschlüsselt 
 password                     | Passwort der Solvis-Anlage  (depricated)
 url                          | Url der Solvis-Anlage
+Features:                    |
+Admin                        | true:    Es sind Zugriffe auf den Installatuerbereich möglich (z.B. Minimale Vorlauf-Temperatur-Einstellung)
+OnlyMeasurements             | true:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht
 ClockTuning                  | true:	Die Uhr wird automatisch eingestellt, Genauigkeit ± 31s
 EquipmentTimeSynchronisation | true:	Synchronisation der sekundengenauen Laufzeiten von bestimmten Geräten (z.B. Brenner, Pumpen) der Anlage mit den stündlichen der SolvisControl
 UpdateAfterUserAccess        | true:	Nach jedem Anwenderzugriff werden automatisch die Anlagenparameter abgefragt
 DetectServiceAccess          | true:	Es werden die Service-Screens "Schornsteinfeger", "Nutzerauswahl", "Nutzerauswahl-Code" besonders behandlt, werden diese erkannt, sind sämtliche Gui-Actionen für 1h 	deaktiviert. Jeder Anwender-Eingriff in dieser Zeit triggert die Stunde erneut.
 PowerOffIsServiceAccess	     | true:	Wird ein Power-Off der Anlage erkannt, wird der wie ein Zugriff auf die Service-Screens behandelt (siehe vorheriges Element)
 SendMailOnError	True         | Wird das Fehlerfenster oder der Fehler-Button erkannt, wird einen Mail versendet
-ClearErrorMessageAfterMail   |   true:	Im Fehlerfall der Solvis-Anlage erscheint eine Message-Box auf dem Bildschirm. Wenn die Mail eingerichtet ist wird eine Hardcopy dieser Messagebox per Mail versendet. Ist das erfolgt  wird mit der „<“-Taste die MessageBox verlassen und die GUI-Steuerung bleibt erhalten. Im anderen Fall ist die GUI-Steuerung unterdrückt.
-OnlyMeasurements             | true:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht
+ClearErrorMessageAfterMail   | true:	Im Fehlerfall der Solvis-Anlage erscheint eine Message-Box auf dem Bildschirm. Wenn die Mail eingerichtet ist wird eine Hardcopy dieser Messagebox per Mail versendet. Ist das erfolgt  wird mit der „<“-Taste die MessageBox verlassen und die GUI-Steuerung bleibt erhalten. Im anderen Fall ist die GUI-Steuerung unterdrückt.
+Min_Vorlauf_Temp             | true:    Das Auslesen und Einstellen der minimalen Vorlauftemperatur eines Heizkreises ist möglich
+BetriebsartVT_HK             | true:    Das Auslesen und Einstellen der Betriebsart der Vorlauftemperatur (Kurve/Fix) samp deren Parameter wird ermöglicht.
+
 
 ### Werte der configOrMask
 Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können
