@@ -25,7 +25,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			delayAfterSwitchingOnEnable="true"
 			ignoredFrameThicknesScreenSaver="3">
 			<tns:Features>
-				<tns:Feature id="OnlyMeasurements" value="true"/>	<!-- true: GUI controlling disabled -->
+				<tns:Feature id="OnlyMeasurements" value="true"/> <!-- true: GUI controlling disabled -->
 				<tns:Feature id="ClockTuning" value="false"/>
 				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
 				<tns:Feature id="UpdateAfterUserAccess" value="false"/>
