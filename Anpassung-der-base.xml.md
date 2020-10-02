@@ -33,7 +33,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:Feature id="PowerOffIsServiceAccess" value="false"/>
 				<tns:Feature id="SendMailOnError" value="false"/>
 				<tns:Feature id="ClearErrorMessageAfterMail" value="false"/>
-				<tns:Feature id="Admin" false="true"/>				
+				<tns:Feature id="Admin" value="false" />
 				<tns:Feature id="Min_Vorlauf_Temp" value="false"/>				
 				<tns:Feature id="BetriebsartVT_HK" value="false"/>				
 				<tns:Feature id="WW_Pumpe_Min_Laufzeit" value="false"/>
