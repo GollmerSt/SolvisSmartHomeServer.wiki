@@ -102,7 +102,9 @@ Wert | Bedeutung
 ---- | ---------
 0x00 | Standard (default)
 0x10 | Solaranlage mit externem Plattenwärmetauscher und zwei Pumpen A01 und A07
-
+0x20 | Externer Brennkessel mit Temperaturfühler an S14
+0x40 | Wärmepumpe mit Vorlauf-/Rücklauftemp. an S14/S15
+0x80 | Solar Ost + West, Kollektor West an S16
 
 Zu beachten:
 Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand” bis hin zum möglichen Absturz der SolvisControl beim  Feature „ClockFineTuning”). Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
