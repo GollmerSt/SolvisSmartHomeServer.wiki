@@ -36,6 +36,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:Feature id="Admin" false="true"/>				
 				<tns:Feature id="Min_Vorlauf_Temp" value="false"/>				
 				<tns:Feature id="BetriebsartVT_HK" value="false"/>				
+				<tns:Feature id="WW_Pumpe_Min_Laufzeit" value="false"/>
 			</tns:Features>
 		</tns:Unit>
 	</tns:Units>
@@ -91,6 +92,7 @@ SendMailOnError	True         | Wird das Fehlerfenster oder der Fehler-Button erk
 ClearErrorMessageAfterMail   | true:	Im Fehlerfall der Solvis-Anlage erscheint eine Message-Box auf dem Bildschirm. Wenn die Mail eingerichtet ist wird eine Hardcopy dieser Messagebox per Mail versendet. Ist das erfolgt  wird mit der „<“-Taste die MessageBox verlassen und die GUI-Steuerung bleibt erhalten. Im anderen Fall ist die GUI-Steuerung unterdrückt.
 Min_Vorlauf_Temp             | true:    Das Auslesen und Einstellen der minimalen Vorlauftemperatur eines Heizkreises ist möglich
 BetriebsartVT_HK             | true:    Das Auslesen und Einstellen der Betriebsart der Vorlauftemperatur (Kurve/Fix) samp deren Parameter wird ermöglicht.
+WW_Pumpe_Min_Laufzeit        | true:    Die minimale Laufzeit der Zirkulationspumpe des Heißwasserkreislaufes kann ausgelesen und modifiziert werden
 
 
 ### Werte der configOrMask
