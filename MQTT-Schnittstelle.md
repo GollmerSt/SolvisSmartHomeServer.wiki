@@ -152,19 +152,19 @@ C02:LaufzeitBrenner		     | p                   |    h    |
 C03:LaufzeitAnforderung2             | p                   |    h    |
 C04:WarmwasserPumpe                  | p/s                 |    -    | an, aus, auto
 C05:WassertemperaturSoll             | p/s                 |   °C    |
-C06:Anlagenmodus_HK1                 | p/s                 |    -    | Tag, Nacht, Standby, Timmer
+C06:Anlagenmodus_HK1                 | p/s                 |    -    | Tag, Nacht, Standby, Timer
 C07:Tagestemperatur_HK1              | p/s                 |   °C    |
 C08:Nachttemperatur_HK1              | p/s                 |   °C    |
 C09:TemperaturFeineinstellung_HK1    | p/s                 |    -    |
 C10:Raumeinfluss_HK1                 | p/s                 |    %    |
 C11:Vorlauf_Soll_HK1                 | p                   |   °C    |
-C12:Anlagenmodus_HK2                 | p/s                 |    -    | Tag, Nacht, Standby, Timmer
+C12:Anlagenmodus_HK2                 | p/s                 |    -    | Tag, Nacht, Standby, Timer
 C13:Tagestemperatur_HK2              | p/s                 |   °C    |
 C14:Nachttemperatur_HK2              | p/s                 |   °C    |
 C15:TemperaturFeineinstellung_HK2    | p/s                 |    -    |
 C16:Raumeinfluss_HK2                 | p/s                 |    %    |
 C17:Vorlauf_Soll_HK2                 | p                   |   °C    |
-C18:Anlagenmodus_HK3                 | p/s                 |    -    | Tag, Nacht, Standby, Timmer
+C18:Anlagenmodus_HK3                 | p/s                 |    -    | Tag, Nacht, Standby, Timer
 C19:Tagestemperatur_HK3              | p/s                 |   °C    |
 C20:Nachttemperatur_HK3              | p/s                 |   °C    |
 C21:TemperaturFeineinstellung_HK3    | p/s                 |    -    |
