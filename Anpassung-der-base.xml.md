@@ -53,7 +53,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				type="TO" />
 		</tns:Recipients>
 	</tns:ExceptionMail>
-	<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>
+	<!--<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>-->
 </tns:BaseData>
 ```
 ## Verschlüsselung der Passwörter
