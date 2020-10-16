@@ -53,6 +53,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				type="TO" />
 		</tns:Recipients>
 	</tns:ExceptionMail>
+	<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>
 </tns:BaseData>
 ```
 ## Verschlüsselung der Passwörter
@@ -156,3 +157,12 @@ provider      | Url des Providers, z.B. securesmtp.t-online.de
 from          | Mailadresse, z.B. Mailadresse1@t-online.de
 address       | Empfängeradresse, z.B. Mailadresse2@gmail.com
 type          | Art (TO, CC oder BCC)
+
+Ist SMTP nur über einen Proxy zugänglich, so kann man noch den Proxy-Tag mit folgenden Attributen definierendefinieren:
+
+Wert         | Bedeutung
+------------- | ---------
+host          | Url des Proxys
+port          | Portnummer
+user          | Username (optional)
+passwordCrypt | Passwort AES-256 verschlüsselt (optional)
