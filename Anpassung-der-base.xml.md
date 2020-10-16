@@ -158,7 +158,7 @@ from          | Mailadresse, z.B. Mailadresse1@t-online.de
 address       | Empfängeradresse, z.B. Mailadresse2@gmail.com
 type          | Art (TO, CC oder BCC)
 
-Ist SMTP nur über einen Proxy zugänglich, so kann man noch den Proxy-Tag mit folgenden Attributen definierendefinieren:
+Ist SMTP nur über einen Proxy zugänglich, so kann man noch den Proxy-Tag mit folgenden Attributen definieren:
 
 Wert         | Bedeutung
 ------------- | ---------
