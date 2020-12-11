@@ -17,6 +17,7 @@ MEASUREMENTS         | Paket mit den Messwerten                          | Serve
 SET                  | Ändert einen Anlagenparameter                     | Client -> Server
 GET                  | Stößt das Auslesen eines Anlagenparameters an     | Client -> Server
 SERVER_COMMAND       | Befehl für den Server (z.B. Backup der Messdaten) | Client -> Server
+SELECT_SCREEN        | Befehl zur Definition eines Default-Screens       | Client -> Server
 
 ### Ablauf Verbindungsaufbau
 
@@ -166,6 +167,7 @@ MEASUREMENT   | Messwerte werden über die XML-Schnittstelle ausgelesen
 CALCULATION   | Werte sind berechnet (z.B. Brennerlaufzeit)
 CONTROL       | Werte werden über das GUI bestimmt, meist veränderbar
 ServerCommand | _Name_ ist ein Server-Befehl
+SelectScreen  | _Name_ ist ein Screen-Name der SolvisControl, der fest angewählt wird
 
 Folgende ServerCommand sind aktuell definiert(Stand 15.08.2020):
 
