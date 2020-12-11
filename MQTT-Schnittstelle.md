@@ -46,13 +46,19 @@ Folgende Topics sind Anlagen-abhängige den Server-Einstellungen/-Status:
 
 Topic                          | Richtung (Server-bezogen) | Bedeutung / Werte
 ------------------------------ | ------------------------- | ------------------
-prefix/unit/server/meta        | publish                   | JSON-Meta-Beschreibung der Anlage-spezifischen Befehle
+prefix/unit/server/meta        | publish                   | JSON-Meta-Beschreibung der Anlage-spezifischen Befehle (JSON-Array).
 prefix/client/unit/server/cmnd | subscribe                 | Befehle:<br/>SCREEN_RESTORE_INHIBIT, SCREEN_RESTORE_ENABLE, COMMAND_OPTIMIZATION_INHIBIT, COMMAND_OPTIMIZATION_ENABLE, GUI_COMMANDS_ENABLE, GUI_COMMANDS_DISABLE, SERVICE_RESET, UPDATE_CHANNELS
+prefix/unit/screen/meta        | publish                   | JSON-Meta-Beschreibung der möglichen Screen-Namen der Solvis-Control (JSON-Array).
+prefix/client/unit/screen/cmnd | subscribe                 | Der als Wert übergebene Screen-Name der Solvis-Control wird als Default-Bildschirm ausgewählt, d.h. dieser Bildschirm wird immer im Ruhezustand (kein Anwender-/Service- oder Server-Zugriff auf die SolvisControl) angefahren.
 
 Die JSON-Beschreibung der Anlage-spezifischen Befehle sieht folgendermaßen aus:
 ``` JSON
 ["SCREEN_RESTORE_INHIBIT","SCREEN_RESTORE_ENABLE","COMMAND_OPTIMIZATION_INHIBIT","COMMAND_OPTIMIZATION_ENABLE","GUI_COMMANDS_ENABLE",
 "GUI_COMMANDS_DISABLE","SERVICE_RESET","UPDATE_CHANNELS"]
+```
+Die JSON-Beschreibung der Screen-Namen sieht folgendermaßen aus (bei einem Heizkreis):
+``` JSON
+["Heizkreis1-4_11","Wasser-Bereitschaft","Zeiteinstellung","NachttemperaturSelected_HK1","Schornsteinfeger","Anlagenstatus-HK","Heizkreis1-1_11","Uhrzeit/Datum","Anlagenstatus-WW","Heizkreise","Installateur-Menue","Brenner-Stufe-2","Sonstiges_Nutzerauswahl","Heizkreis1-2_5","Tagestemperatur_HK1","Wasser-Installateur","Heizkreis1-4_5","Wasser-Anforderung-2/2","Nutzerauswahl","TagestemperaturSelected_HK1","Heizung-Anforderung","Heizung-Installateur","Zirkulation","Home","Sonstiges-3","Heizkreis1-3_11","Sonstiges-2","Solar","Sonstiges-1","Zaehlfunktion","Heizkreis1-3_5","Warmwasser","Heizkreis1-1_5","Heizkreis1-5_5","Heizkreis1-2_11","Wasser-Anforderung-1/2","Nachttemperatur_HK1"]
 ```
 ### Unit-spezifische Topics
 Folgende Unit-spezifische Topics existieren:
