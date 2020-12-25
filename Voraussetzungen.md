@@ -12,6 +12,6 @@ Zusätzlich ist natürlich ein SmartHome-System mit einem entsprechenden Client 
 Aktuell existiert nur für das SmartHome-System FHEM ein entsprechendes Modul für diese Schnittstelle.
 
 Neben der Server-Client-Schnittstelle besitzt der SolvisSmartHomeServer noch die Möglichkeit der Nutzung der MQTT-Schnittstelle. Da viele SmartHome-System einen entsprechenden Client oder gar Broker (Server) beinhalten, ist der Betrieb auch ohne einen speziellen Client möglich.
-Für den MQTT-Client des IoBrokers liegt noch eine Objektliste bei.
+Für den MQTT-Client des IoBrokers liegt noch eine Objektliste sowie ein JavaScript bei bei.
 
 Auf dem Computer auf dem der Server läuft, kann natürlich ebenfalls das SmartHome-System laufen.
