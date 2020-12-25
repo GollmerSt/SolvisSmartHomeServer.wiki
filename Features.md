@@ -8,5 +8,5 @@ Das gleiche erfolgt auch nach einem Einschalten der Anlage.
 * Anbindung über eine Client-Server-Verbindung, dadurch leichte Anpassung an andere Smarthome-System
   * Daten zwischen Server-Client werden im JSON-Format ausgetauscht
   * Es können sich max. 50 Clients mit dem Server verbinden
-* Leichte Anpassungsmöglichkeit an vorhandene Anlage über XML-Files. Die XML Schema sind mit enthalten, so dass Anpassung mittels XML-Editor (z.B. integriert in Eclipse) stark vereinfacht wird
+* Leichte Anpassungsmöglichkeit an vorhandene Anlage über XML-Files. Die XML-Schema-Dateien sind mit enthalten, so dass Anpassung mittels XML-Editor (z.B. integriert in Eclipse) stark vereinfacht wird
 * Erkennen eines Fehlerzustandes der Anlage. Im Fehlerfall kann auch optional einen Mail versendet werden. Wird der Fehler als Fehlerscreen von der Anlage angezeigt, wird an die Mail die Hardcopy des Bildschirmes angehängt. Diese Fehlerscreens werden auch in einem Ordner gesammelt (bis zu 100).
