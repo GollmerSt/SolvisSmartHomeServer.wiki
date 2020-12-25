@@ -48,7 +48,7 @@ Zur Installation dient das beiliegende Makefile.
 
 Es wird wie folgt aufgerufen:
 
-> `sudo make Installationsart`
+> `sudo make <Installationsart>`
 
 Die Aufrufmöglichkeiten werden im Anhang unter [Makefile-Aufrufsarten](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#das-makefile) näher aufgeführt, hier werden nur die wichtigsten genannt, welche zur Erstinstallation und später zum Update notwendig sind.
 
@@ -58,12 +58,12 @@ Bei der Erstinstallation ist das Makefile wie folgt starten:
 
 Nur wenn der SolvisSmartHome-Server nicht auf dem gleichen System wie Fhem läuft oder ein anderes Smart-Home-System verwendet werden soll, sind die anderen Installationsarten interessant.
 
-`> sudo make installSolvis`
+> `sudo make installSolvis`
 
 installiert nur den SolvisSmartHomeServer.
 
 ###	Generieren der AES-Schlüssel für das Solvis-Zugriffspasswort sowie für die Mail
-Ab Version 1.00.02 sind die Passworte AES-256-Verschlüsselt in die base.xml einzutragen. Nur das Passwort der Solvis-Anlage kann – wegen der Abwärtskompatibilität - NOCH im Klartext eingetragen werden. Auf längere Sicht sollte jedoch auch bei der Solvis-Anlage auf das verschlüsselte Password übergegangen werden. Um die verschlüsselten Passworte zu erhalten, ist das Makefile wie folgt aufzurufen:
+Ab Version 1.00.02 sind die Passworte AES-256-Verschlüsselt in die *base.xml* einzutragen. Nur das Passwort der Solvis-Anlage kann – wegen der Abwärtskompatibilität - NOCH im Klartext eingetragen werden. Auf längere Sicht sollte jedoch auch bei der Solvis-Anlage auf das verschlüsselte Password übergegangen werden. Um die verschlüsselten Passworte zu erhalten, ist das Makefile wie folgt aufzurufen:
 
 > `sudo make crypt`
 
@@ -75,18 +75,14 @@ Um die Funktionalität der Mail zu testen, kann das Makefile wie folgt gestartet
 
 > `sudo make testmail`
 
-Anschließend wird mit den Daten der base.xml-Datei eine Testmail verschickt. Diese Make-Funktion arbeitet lokal in dem Verzeichnis, in dem das Makefile liegt und berücksichtigt die dort liegende base.xml.
+Anschließend wird mit den Daten der *base.xml*-Datei eine Testmail verschickt. Diese Make-Funktion arbeitet lokal in dem Verzeichnis, in dem das Makefile liegt und berücksichtigt die dort liegende *base.xml*.
 
-Sollte man beim Austesten des Mail-Versands die base.xml geändert haben, ist anschließend noch ein `sudo make update` notwendig.
+Sollte man beim Austesten des Mail-Versands die *base.xml* geändert haben, ist anschließend noch ein `sudo make update` notwendig.
 
 ### Anlernen der Grafiken (gilt nur bis Version 1.02.00)
 Nach `sudo make install` oder `sudo make installSolvis` kann der Server auf dem System ausgeführt werden.
 
 Wie [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms) erwähnt wird, muss als Erstes der Server die Grafiken der Solvis-Anlage lernen.
-
-Dazu ist erst die Solvis-Anlage wie folgt einzurichten: (Ab Version 1.02.00 nicht mehr nötig)
-
-* Unter „Sonstig./Anlagenstatus“ ist der Bildschirm des Warmwasser-Heizkreises auszuwählen
 
 Nun kann der Learn-Modus mittels des Makefiles wie folgt gestartet werden:
 
@@ -100,6 +96,8 @@ Sollte er nicht durchlaufen, bitte nochmal versuchen, wenn kein prinzipielles Pr
 
 > Während des Anlernens sollte niemand unter der Dusche stehen, da kurz die Warmwasser-Pumpe ein- /ausgeschaltet wird um die Grafik einer eingeschalteten Pumpe zu lernen (ca. 4s). Je nach Kesseltemperatur kann das zu Überraschungen führen.
 
+> Der Lernvorgang wird seit der Version 1.2.1 automatisch angestoßen, wenn er erforderlich ist. `sudo make  learn` ist daher nur noch dann auszuführen, wenn der Server ein ungewohntes Verhalten zeigt. Das zeigt sich dadurch, dass im Log Fehlermeldungen erscheinen, dass bestimmte Fenster nicht gefunden werden konnten und es dabei zu endgültigen Abbrüchen gekommen ist. Der Anlernvorgang kann nicht 100%ig sicher sein, da die Solvis-Anlage manchmal Touchs nicht registriert, was der Anlernvorgang meist berücksichtigt. Der Anlernvorgangist ist mittlerweile so ausgereift, dass ich seit der Version 1.2.1 keine Anlern-Probleme beobachtet habe, so dass ein manuell angestoßender Anlernvorgang meistens nicht mehr notwendig ist.
+
 ### Starten des Servers auf der Console
 Will man die Meldungen des Servers direkt sehen, kann man den Server auch in der Console mittels folgenden Make-Aufrufs starten:
 
@@ -108,7 +106,7 @@ Will man die Meldungen des Servers direkt sehen, kann man den Server auch in der
 Das empfiehlt sich auch für die ersten Beobachtungen nach einer Neuinstallation oder Updates.
 
 Ab Version 1.2.1 kann man dabei auch den Anlernvorgang verfolgen, wenn sich die Steuerdatei geändert hat. Die beim Anlernvorgang
-ausgewerteten Scrweenshots werden in den Orner _LearnedImages_ abgelegt.
+ausgewerteten Scrweenshots werden in den Ordner _LearnedImages_ abgelegt.
 
 ### Einrichten des Servers als Service
 Ist der Lernvorgang erfolgreich, ist der Server als Service einzurichten. Das erfolgt mit folgendem Makefile-Aufruf:
@@ -168,14 +166,19 @@ Bei einem System ohne FHEM ist stattdessen folgender Make-Aufruf zu verwenden:
 
 > `sudo make updateSolvis`
 
-Falls der Fhem-Client „73_SolvisClient.pm“ upgedatet worden sein sollte, sicherheitshalber Fhem mittels
+Falls der Fhem-Client „73_SolvisClient.pm“ upgedatet worden sein sollte, sicherheitshalber Fhem (unter Fhem selber) mittels
 
 > `shutdown restart`
 
-neu starten.
+neu starten. Alternativ kann natürlich der Fhem-Service direkt unter Linux mit folgendem Befehl neu gestartet werden:
+
+> `sudo systemctl restart fhem`
+
+
+
 
 #### Zu beachten:
-> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Starten des Servers (ab Version 1.2.1) automatisch ein Learning gestartet. Erst nach dem Learning werden die Client-/MQTT-Schnittstellen geöffnet. In diesem Fall kann es ca. 5 Minuten dauern, bis der Zugriff des Smart-Home-Systems möglich ist. Bei späteren Serverstarts erfolgt dieser Lernvorgang nicht mehr.
+> Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Starten des Servers (ab Version 1.2.1) automatisch ein Learning gestartet. Erst nach dem Learning werden die Client-/MQTT-Schnittstellen geöffnet. In diesem Fall kann es ca. 5-10 Minuten (Je nach Anlagen-Konfiguration) dauern, bis der Zugriff des Smart-Home-Systems möglich ist. Bei späteren Serverstarts erfolgt dieser Lernvorgang nicht mehr.
 
 ### Erneutes Anlernen der Grafik
 Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
@@ -201,7 +204,7 @@ Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Da
 
 * Die Datei _73_SolvisClient.pm_ wird in den Ordner _/opt/fhem/FHEM_ kopiert
 * Es wird ein Ordner _/opt/SolvisSmartHomeServer_ angelegt
-* In diesen werden die Dateien _base.xml_, _base.xsd_ und _SolvisSmartHomeServer.jar_ kopiert und mit entsprechenden Rechten versehen
+* In diesen werden die Dateien *base.xml*, _base.xsd_ und _SolvisSmartHomeServer.jar_ kopiert und mit entsprechenden Rechten versehen
 * In den Ordner _/etc/systemd/system_ wird die Datei _SolvisSmartHomeServer.service_ sowie  _DebugSolvisSmartHomeServer.service_ kopiert
 * Durch den Befehl `systemctl enable SolvisSmartHomeServer` erstellt das System einen Link zur Datei _/etc/systemd/system/SolvisSmartHomeServer.service_ im Ordner _/etc/systemd/system/multi-user.target.wants_.
 * Durch den Befehl `systemctl enable DebugSolvisSmartHomeServer` erstellt das System einen Link zur Datei _etc/systemd/system/DebugSolvisSmartHomeServer.service_ im Ordner _/etc/systemd/system/multi-user.target.wants_
@@ -281,6 +284,7 @@ Sollte er nicht durchlaufen, bitte nochmal versuchen, wenn kein prinzipielles Pr
 #### Zu beachten:
 
 > Während des Anlernens sollte niemand unter der Dusche stehen, da kurz die Warmwasser-Pumpe ein- /ausgeschaltet wird um die Grafik einer eingeschalteten Pumpe zu lernen (ca. 4s). Je nach Kesseltemperatur kann das zu Überraschungen führen.
+
 
 ### Starten des Servers im DOS-Fenster
 
