@@ -320,6 +320,18 @@ C24.LaufzeitSolarpumpe               | r
 C25.LaufzeitSolarpumpe2              | r
 C26.Warmwasserzirkulation_Puls       | rw
 C27.Warmwasserzirkulation_Zeit       | rw
+C28.WW_Pumpe_Min_Laufzeit            | rw
+C29.BetriebsartVT_HK1                | rw
+C30.Steilheit_HK1                    | rw
+C31.Fix_Vorlauf_Tag_HK1              | rw
+C32.Fix_Vorlauf_Absenk_HK1           | rw
+C33.Min_Vorlauf_Temp_HK1             | rw
+C34.BetriebsartVT_HK2                | rw
+C35.Steilheit_HK2                    | rw
+C36.Fix_Vorlauf_Tag_HK2              | rw
+C37.Fix_Vorlauf_Absenk_HK2           | rw
+C38.Min_Vorlauf_Temp_HK2             | rw
+
 
 #### Anmerkung:
 > Die Kanäle _C*.*_ werden aus dem GUI der SolvisControl2 ermittelt.
