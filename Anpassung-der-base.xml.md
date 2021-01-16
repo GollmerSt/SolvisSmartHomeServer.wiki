@@ -75,7 +75,7 @@ writablePathLinux            | Pfad (für Linux), in dem der Server seine Dateie
 writeablePathWindows         | Pfad (für Windows), in dem der Server seine Dateien ablegt
 id                           | ID der Solvis-Anlage, entspricht in FHEM dem Gerätenamen
 fwLth2_21_02A                | Die Solvis-RemoteControl-Firmwares vor der Version 2.21.02A haben einen Bug, der durch Setzen dieses Attributes auf „true“ umgangen wird. Da bei der Umgehung dieses Bugs eine Fehlermeldung ignoriert wird, sollte man auf eine neuere Firmware updaten.
-Type                         | Typ der Anlage, aktuell nur „SolvisMax“ oder „SolvisBen“ möglich
+Type                         | Typ der Anlage, aktuell sind `SolvisMax`,`SolvisMax6`,`SolvisMax7` oder `SolvisBen` möglich. `SolvisMax` ist wegen der Abwärtskompatibilität noch vorhanden, er entspricht `SolvisMax6`.
 configOrMask                 | Dient dazu, die Konfiguration der Solvis-Anlage noch genauer zu bestimmen, soweit sie nicht automatisiert ermittelt werden können. 
 account                      | Account der Solvis-Anlage
 passwordCrypt                | Password der Solvis-Anlage AES-256 verschlüsselt 
