@@ -25,7 +25,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			delayAfterSwitchingOnEnable="true"
 			ignoredFrameThicknesScreenSaver="3">
 			<tns:Features>
-				<tns:Feature id="OnlyMeasurements" value="true"/> <!-- true: GUI controlling disabled -->
+				<tns:Feature id="InteractiveGUIAccess" value="false"/> <!-- false: GUI controlling disabled -->
 				<tns:Feature id="ClockTuning" value="false"/>
 				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
 				<tns:Feature id="UpdateAfterUserAccess" value="false"/>
@@ -83,7 +83,8 @@ password                     | Passwort der Solvis-Anlage  (depricated)
 url                          | Url der Solvis-Anlage
 Features:                    |
 Admin                        | true:    Es sind Zugriffe auf den Installatuerbereich möglich (z.B. Minimale Vorlauf-Temperatur-Einstellung)
-OnlyMeasurements             | true:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht
+InteractiveGUIAccess         | false:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht.
+OnlyMeasurements (**obsolet**)   | true:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht. Obsolet ab Version 01.02.10.
 ClockTuning                  | true:	Die Uhr wird automatisch eingestellt, Genauigkeit ± 31s
 EquipmentTimeSynchronisation | true:	Synchronisation der sekundengenauen Laufzeiten von bestimmten Geräten (z.B. Brenner, Pumpen) der Anlage mit den stündlichen der SolvisControl
 UpdateAfterUserAccess        | true:	Nach jedem Anwenderzugriff werden automatisch die Anlagenparameter abgefragt
