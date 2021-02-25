@@ -38,7 +38,14 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:Feature id="BetriebsartVT_HK" value="false"/>				
 				<tns:Feature id="WW_Pumpe_Min_Laufzeit" value="false"/>
 			</tns:Features>
-		</tns:Unit>
+			<tns:IgnoredChannels>
+				<!-- Example -->
+				<!-- Inhibit sending of channel by regular expressions
+				<tns:RegEx>AIn.*</tns:RegEx>
+				<tns:RegEx>AOut.*</tns:RegEx>
+			-->
+			</tns:IgnoredChannels>
+	</tns:Unit>
 	</tns:Units>
 	<tns:Mqtt enable="false" brokerUrl="192.168.0.71" port="1883"
 		subscribeQoS="1" publishQoS="1" idPrefix="SolvisSmartHomeServer"
@@ -96,6 +103,17 @@ Min_Vorlauf_Temp             | true:    Das Auslesen und Einstellen der minimale
 BetriebsartVT_HK             | true:    Das Auslesen und Einstellen der Betriebsart der Vorlauftemperatur (Kurve/Fix) samp deren Parameter wird ermöglicht.
 WW_Pumpe_Min_Laufzeit        | true:    Die minimale Laufzeit der Zirkulationspumpe des Heißwasserkreislaufes kann ausgelesen und modifiziert werden
 
+### IgnoredChannels
+Durch diese Sektion kann man mittels Regular Expressions die Sendung von Werten bestimmter Kanäle an den MQTT-Broker oder FHEM-Client unterdrücken.
+
+In dieser Sektion wird für jeden regulären Ausdruck folgender Tag definiert:
+
+`<tns:RegEx>_regular expression_</tns:RegEx>`
+
+Die Änderungen der Kanalnamen, welche durche den regulären Ausdruck erfasst werden, werden nicht gesendet. Werden mehrer dieser Tags angegeben, reicht ein einziger zutreffender Tag aus, dass Änderungen des Kanals nicht mehr gesendet werden.
+
+Wichtig:
+> Die Namen der Kanäle sind in der Schreibweise wie [hier definiert](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#aktuell-definierte-kanalnamen) zu verwenden.
 
 ### Werte der configOrMask
 Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können
