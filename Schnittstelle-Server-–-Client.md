@@ -117,15 +117,17 @@ Nach dem Aufbau der Verbindung über CONNECT liefert der Server das Descriptions
 ```JSON
 {"DESCRIPTIONS": {
 	"Name 1": {
-		"Writeable":	boolean,
-		"Type":		"type",
-		"Unit":		"unit",
-		"Accuracy":	float,
-		"IsBoolean":	boolean,
-		"Upper":	float,
-		"Lower":	float,
-		"Step":		float,
-		"Modes": 	["mode1","mode2", …, "moden"]
+		"Writeable":		boolean,
+		"Type":			"type",
+		"Unit":			"unit",
+		"Accuracy":		float,
+		"IsBoolean":		boolean,
+		"Upper":		float,
+		"Lower":		float,
+		"Step":			float,
+		"IncrementChange":	float,
+		"ChangedIncrement":	float,
+		"Modes": 		["mode1","mode2", …, "moden"]
 		},
 	"Name 2":…………………………
 	}
@@ -145,11 +147,13 @@ IsBoolean | Wenn Kanal einen boolscher Wert darstellt
 
 Zur Beschreibung einer Wertemenge von Zahlen dienen folgende Schlüssel:
 
-Schlüssel | Bedeutung
---------- | -----------
-Upper	  | Höchster Wert
-Lower     | Niedrigster Wert
-Step      | Differenz zwischen den Einzelwerten
+Schlüssel        | Bedeutung
+---------------- | -----------
+Upper	         | Höchster Wert
+Lower            | Niedrigster Wert
+Step             | Differenz zwischen den Einzelwerten
+IncrementChange  | Wert, von dem an sich die Differenz der Einzelwerte ändert
+ChangedIncrement | Differenz zwischen den Einzelwerten ab dem Wert _IncrementChange_
 
 Bei einer Beschreibung eines Modes (z.B. WW-Pumpe, Anlagenmodus) gibt es dann noch folgenden Schlüssel:
 
@@ -231,7 +235,7 @@ Der _GET_-Befehl ist daher nur selten sinnvoll, z.B. dann wenn man im Zusammenha
 
 ### Aktuell definierte Kanalnamen
 
-(Stand 18.08.2020)
+(Stand 25.02.2021)
 
 Channel-Name                         | Read / Write | Bemerkungen
 ------------------------------------ | ------------------- | ---------- 
@@ -251,10 +255,15 @@ S11.ZirkulationRuecklauftemperatur   | r
 S12.Vorlauftemperatur_HK1            | r
 S13.Vorlauftemperatur_HK2            | r
 S14                                  | r
+S14.ErdwaermequelleVL                | r
+S14.Kesselfuehler                    | r
 S15                                  | r
+S15.ErdwaermequelleRL                | r
 S16                                  | r
-S18.Durchfluss_Warmwasserzirkulation | r
 S17.Durchfluss_Solarpanel            | r
+S18.Durchfluss_Warmwasserzirkulation | r
+SE.Solarertrag_kWh                   | r
+SL.Solarleistung_kW                  | r
 AIn1                                 | r
 AIn2                                 | r
 AIn3                                 | r
@@ -262,6 +271,7 @@ AOut0                                | r
 AOut1                                | r
 AOut2                                | r
 AOut3                                | r
+AOut5                                | r
 RF1.Raumfuehler_HK1                  | r
 RF2.Raumfuehler_HK2                  | r
 RF3.Raumfuehler_HK3                  | r
@@ -280,9 +290,6 @@ A11.Mischer.HK2_zu                   | r
 A12.Brenner                          | r
 A13.Brenner_S2                       | r
 A14.Entstoerung                      | r
-SE.Solarertrag_kWh                   | r
-AOut5                                | r
-SL.Solarleistung_kW                  | r
 X01.BrennerStarts                    | r                   | Wird mittels A12.Brenner und C01.StartsBrenner ermittelt
 X02.BrennerLaufzeit_s                | r                   | Wird mittels A12.Brenner und C02.LaufzeitBrenner ermittelt
 X03.BrennerStufe2Starts              | r                   | Wird mittels A13.Brenner_S2 ermittelt (zählt nach Erstinstallation von 0 an)
