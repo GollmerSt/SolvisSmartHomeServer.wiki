@@ -74,15 +74,17 @@ prefix/client/unit/channel/update | subscribe                 | Kanal aktualisie
 Die JSON-Meta-Beschreibung eines Kanalnamens besitzt folgenden Aufbau:
 ```JSON
 {
-	"Writeable":	boolean,
-	"Type":		"type",
-	"Unit":		"unit",
-	"Accuracy":	float,
-	"IsBoolean":	boolean,
-	"Upper":	float,
-	"Lower":	float,
-	"Step":		float,
-	"Modes": 	["mode1","mode2", …, "moden"]
+	"Writeable":		boolean,
+	"Type":			"type",
+	"Unit":			"unit",
+	"Accuracy":		float,
+	"IsBoolean":		boolean,
+	"Upper":		float,
+	"Lower":		float,
+	"Step":			float,
+	"IncrementChange":	float,
+	"ChangedIncrement":	float,
+	"Modes": 		["mode1","mode2", …, "moden"]
 }
 ```
 
