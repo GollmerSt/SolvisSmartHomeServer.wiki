@@ -1,5 +1,7 @@
 Die Kommunikation zwischen Server und Client basiert auf JSON.
 
+Stand: 12.03.2021, Format-Version: 02.00
+
 ## Strukturen und Abläufe der Server-Client-Schnittstelle
 
 ### Die Schnittstelle basiert aktuell auf folgende Strukturen, welche im JSON-Format übertragen werden:
@@ -104,9 +106,13 @@ CLIENT_UNKNOW           | Reconnect mit unbekannterClient-Id wurde versucht.
 CONNECTION_NOT_POSSIBLE | Verbindung zur Solvis-Anlage nicht möglich.
 COMMAND_ERROR           | Vom Client wurde ein unbekannter Befehl gesendet.
 ALIVE                   | Zur Alive-Überwachung, sendet der Server, wenn er 2 min lang keine Daten gesendet hat. 
-USER_ACCESS_DETECTED    | Eine Anwender-Bedienung der Solvis-Anlage erkannt
-SERVICE_ACCESS_DETECTED | Eine Wartungs-Bedienung der Solvis-Anlage erkannt
-HUMAN_ACCESS_FINISHED   | Manuelle Bedienung der Solvis-Anlage beendet
+USER_ACCESS_DETECTED    | Eine Anwender-Bedienung der Solvis-Anlage erkannt, **nur bis Version 01.02.10, Format 1.xx**
+SERVICE_ACCESS_DETECTED | Eine Wartungs-Bedienung der Solvis-Anlage erkannt, **nur bis Version 01.02.10, Format 1.xx**
+HUMAN_ACCESS_FINISHED   | Manuelle Bedienung der Solvis-Anlage beendet, **nur bis Version 01.02.10, Format 1.xx**
+
+Die Status USER_ACCESS_DETECTED, SERVICE_ACCESS_DETECTED und HUMAN_ACCESS_FINISHED sind ab Version 01.02.11 (ab Format-Version 2.00) 
+im SOLVIS_STATE zu finden. CONNECTION_STATE soll nur etwas über die Verbindung zwischen Server und Client etwas aussagen. Daher war einen Bereinigung notwendig.
+
 
 _&lt;message&gt;_ ist optional und liefert zusätzliche Information für den Log.
 
@@ -196,13 +202,16 @@ Dieses Paket sendet der Server an den Client und wird bei jeder Status-Änderung
 ```
 _&lt;state&gt;_ kann folgende Werte annehmen:
 
-Wert                | Bedeutung
-------------------- | ----------
-POWER_OFF           | Die Anlage ist ausgeschaltet (länger als 5 Minuten keine Verbindung möglich)
-REMOTE_CONNECTED    | Nur Verbindung zur Solvis-Remote aufgebaut
-SOLVIS_CONNECTED    | Verbindung zur Anlage über die Solvis-Remote aufgebaut
-SOLVIS_DISCONNECTED | Keine Verbindung zur Solvis-Remote und Anlage
-ERROR               | Anlage befindet sich im Fehlerzustand (Fehlermeldung auf dem Bildschirm oder „A14.Entstoerung“ true)
+Wert                    | Bedeutung
+----------------------- | ----------
+POWER_OFF               | Die Anlage ist ausgeschaltet (länger als 5 Minuten keine Verbindung möglich)
+REMOTE_CONNECTED        | Nur Verbindung zur Solvis-Remote aufgebaut
+SOLVIS_CONNECTED        | Verbindung zur Anlage über die Solvis-Remote aufgebaut
+SOLVIS_DISCONNECTED     | Keine Verbindung zur Solvis-Remote und Anlage
+USER_ACCESS_DETECTED    | Eine Anwender-Bedienung der Solvis-Anlage erkannt, **erst ab Version 01.02.11**
+SERVICE_ACCESS_DETECTED | Eine Wartungs-Bedienung der Solvis-Anlage erkannt, **erst ab Version 01.02.11**
+HUMAN_ACCESS_FINISHED   | Manuelle Bedienung der Solvis-Anlage beendet, erst ab Version 01.02.11
+ERROR                   | Anlage befindet sich im Fehlerzustand (Fehlermeldung auf dem Bildschirm oder „A14.Entstoerung“ true)
 
 _&lt;message&gt;_ liefert zusätzliche Information im Fehlerfall.
 
