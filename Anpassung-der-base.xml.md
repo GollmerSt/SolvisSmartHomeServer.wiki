@@ -14,12 +14,17 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 		echoInhibitTime_ms="2000" />
 	<tns:Units>
 		<tns:Unit id="mySolvis" type="SolvisMax" configOrMask="0x00"
-			fwLth2_21_02A="true" account="account" passwordCrypt="AES-coded"
-			url="aaa.bbb.ccc.ddd" defaultAverageCount="12"
+			fwLth2_21_02A="true"
+                        account="account" passwordCrypt="AES-coded" url="aaa.bbb.ccc.ddd"
+                        defaultAverageCount="12"
 			measurementHysteresisFactor="4"
-			defaultReadMeasurementsInterval_ms="10000"
-			forcedUpdateInterval_ms="3600000" doubleUpdateInterval_ms="10000"
-			bufferedInterval_ms="60000" watchDogTime_ms="30000"
+			measurementHysteresisFactor="4"
+			measurementsInterval_s="10"
+			measurementsIntervalFast_s="10"
+			forcedUpdateInterval_ms="3600000"
+                        doubleUpdateInterval_ms="10000"
+			bufferedInterval_ms="60000"
+                        watchDogTime_ms="30000"
 			releaseBlockingAfterUserAccess_ms="300000"
 			releaseBlockingAfterServiceAccess_ms="3600000"
 			delayAfterSwitchingOnEnable="true"
@@ -28,7 +33,8 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:Feature id="InteractiveGUIAccess" value="false"/> <!-- false: GUI controlling disabled -->
 				<tns:Feature id="ClockTuning" value="false"/>
 				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
-				<tns:Feature id="UpdateAfterUserAccess" value="false"/>
+				<tns:Feature id="EquipmentTimeCorrection" value="false" />
+			        <tns:Feature id="UpdateAfterUserAccess" value="false"/>
 				<tns:Feature id="DetectServiceAccess" value="false"/>
 				<tns:Feature id="PowerOffIsServiceAccess" value="false"/>
 				<tns:Feature id="SendMailOnError" value="false"/>
@@ -159,7 +165,9 @@ bufferedInterval_ms                  | Bei bestimmten Messwerten kann hiermit di
 releaseBlockingAfterUserAccess_ms    | Zeit, in der die GUI-Steuerung des Servers nach Erkennung eines User-Eingriffs deaktiviert ist (default: 5 Minuten)
 releaseBlockingAfterServiceAccess_ms | Zeit, in der die GUI-Steuerung des Servers nach Erkennung eines Service-Eingriffs deaktiviert ist (default: 2 Stunden)
 delayAfterSwitchingOnEnable          | Bestimmte Sensoren benötigen bei meiner Anlage nach dem Einschalten relativ viel Zeit, bis sie stabile Werte anzeigen (Der Raumfühler benötigt 25 min). Mit diesem Parameter kann dieses Verhalten deaktiviert werden.
-defaultReadMeasurementsInterval_ms   | Gibt die Zeit vor, in welchem Abstand die Messwerte der Solvis-Anlage gelesen werden.
+defaultReadMeasurementsInterval_ms   | Obsolet (durch die beiden nächsten Attribute ersetzt): Gibt die Zeit vor, in welchem Abstand die Messwerte der Solvis-Anlage gelesen werden.
+measurementsInterval_s               | Gibt die Zeit vor, in welchem Abstand die meisten Messwerte der Solvis-Anlage gelesen werden.
+measurementsIntervalFast_s           | Gibt die Zeit vor, in welchem Abstand die Ax-Messwerte der Solvis-Anlage gelesen werden.
 ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bildschirms Fragmente zu sehen sind, muss der Rand-Bereich zur Bildschirmschoner-Erkennung ausgeblendet werden. Die Breite dieses Bereichs wird durch diesen Parameter bestimmt (Default: 3 Pixel).
 
 ## Anpassungen für eine Anlagen-Störungs-Mail
