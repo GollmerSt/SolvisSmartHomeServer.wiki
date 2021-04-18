@@ -165,7 +165,7 @@ bufferedInterval_ms                  | Bei bestimmten Messwerten kann hiermit di
 releaseBlockingAfterUserAccess_ms    | Zeit, in der die GUI-Steuerung des Servers nach Erkennung eines User-Eingriffs deaktiviert ist (default: 5 Minuten)
 releaseBlockingAfterServiceAccess_ms | Zeit, in der die GUI-Steuerung des Servers nach Erkennung eines Service-Eingriffs deaktiviert ist (default: 2 Stunden)
 delayAfterSwitchingOnEnable          | Bestimmte Sensoren benötigen bei meiner Anlage nach dem Einschalten relativ viel Zeit, bis sie stabile Werte anzeigen (Der Raumfühler benötigt 25 min). Mit diesem Parameter kann dieses Verhalten deaktiviert werden.
-defaultReadMeasurementsInterval_ms   | Obsolet (durch die beiden nächsten Attribute ersetzt): Gibt die Zeit vor, in welchem Abstand die Messwerte der Solvis-Anlage gelesen werden.
+defaultReadMeasurementsInterval_ms   | Ab V01.02.11 obsolet (durch die beiden nächsten Attribute ersetzt): Gibt die Zeit vor, in welchem Abstand die Messwerte der Solvis-Anlage gelesen werden.
 measurementsInterval_s               | Gibt die Zeit vor, in welchem Abstand die meisten Messwerte der Solvis-Anlage gelesen werden.
 measurementsIntervalFast_s           | Gibt die Zeit vor, in welchem Abstand die Ax-Messwerte der Solvis-Anlage gelesen werden.
 ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bildschirms Fragmente zu sehen sind, muss der Rand-Bereich zur Bildschirmschoner-Erkennung ausgeblendet werden. Die Breite dieses Bereichs wird durch diesen Parameter bestimmt (Default: 3 Pixel).
