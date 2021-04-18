@@ -124,13 +124,15 @@ Wichtig:
 ### Werte der configOrMask
 Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können
 Aktuell sind folgende Werte möglich:
-Wert | Bedeutung
----- | ---------
-0x00 | Standard (default)
-0x10 | Solaranlage mit externem Plattenwärmetauscher und zwei Pumpen A01 und A07
-0x20 | Externer Brennkessel mit Temperaturfühler an S14
-0x40 | Wärmepumpe mit Vorlauf-/Rücklauftemp. an S14/S15
-0x80 | Solar Ost + West, Kollektor West an S16
+Wert   | Bedeutung
+------ | ---------
+0x0000 | Standard (default)
+0x0010 | Solaranlage mit externem Plattenwärmetauscher und zwei Pumpen A01 und A07
+0x0020 | Externer Brennkessel mit Temperaturfühler an S14
+0x0040 | Wärmepumpe mit Vorlauf-/Rücklauftemp. an S14/S15
+0x0080 | Solar Ost + West, Kollektor West an S16
+0x0100 | Zählfunktion besitzt 2 Screens (SolvisMax 7)
+
 
 Zu beachten:
 Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand” bis hin zum möglichen Absturz der SolvisControl beim  Feature „ClockFineTuning”). Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
