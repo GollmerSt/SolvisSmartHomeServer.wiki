@@ -15,16 +15,17 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 	<tns:Units>
 		<tns:Unit id="mySolvis" type="SolvisMax" configOrMask="0x00"
 			fwLth2_21_02A="true"
-                        account="account" passwordCrypt="AES-coded" url="aaa.bbb.ccc.ddd"
-                        defaultAverageCount="12"
+			account="account" passwordCrypt="AES-coded" url="aaa.bbb.ccc.ddd"
+			defaultAverageCount="12"
 			measurementHysteresisFactor="4"
 			measurementHysteresisFactor="4"
 			measurementsInterval_s="10"
 			measurementsIntervalFast_s="10"
+			forceUpdateAfterFastChangingIntervals="3"
 			forcedUpdateInterval_ms="3600000"
-                        doubleUpdateInterval_ms="10000"
+			doubleUpdateInterval_ms="10000"
 			bufferedInterval_ms="60000"
-                        watchDogTime_ms="30000"
+			watchDogTime_ms="30000"
 			releaseBlockingAfterUserAccess_ms="300000"
 			releaseBlockingAfterServiceAccess_ms="3600000"
 			delayAfterSwitchingOnEnable="true"
@@ -161,6 +162,7 @@ port                                 | Der für die Server-Client-Verbindung gen
 echoInhibitTime_ms                   | Je nach SmartHome-System-Realisierung kann es sein, dass vom Server gesendete Werte als Stellwerte vom SmartHome-System zurückgesendet werden. Der Server ignoriert über diese echoInhibitTime die zurückgesendeten Stellwerte mit dem identischen Wert.
 defaultAverageCount                  | Anzahl der Messwerte, über die der Mittelwert gebildet wird
 measurementHysteresisFactor          | Hysteresis-Faktor für Messungen, über die ein Mittelwert gebildet wird. Bei 0 führt jede Änderung zu einer Messwertausgabe, bei != 0 wird abhängig vom Sensorrauschen die Hysteresis eingestellt.
+forceUpdateAfterFastChangingIntervals| Intervall, nachdem ein erkannte rasche Änderung frühzeitig gesendet wird.
 forcedUpdateInterval_ms              | Nach Ablauf dieser Zeit werden sämtliche Messwerte zum Client gesendet. Zum Disablen ist hier 0 einzutragen.
 doubleUpdateInterval_ms              | Symmetrisch um den Zeitpunkt, der durch forcedUpdateInterval_ms vorgegeben ist, erfolgen Updates sämtlicher Messwerte. Dadurch füllen die Messkurven sauber das FHEM-Diagramm von links nach rechts, ohne Anfangs- und Endlücken.
 bufferedInterval_ms                  | Bei bestimmten Messwerten kann hiermit die minimale Zeit zwischen der Ausgabe von 2 Messwerten bestimmt werden. Zum Disablen ist hier 0 einzutragen.
