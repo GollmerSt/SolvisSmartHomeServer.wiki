@@ -29,6 +29,16 @@
         Die Syntax ist folgende:<br/>
         -- create-task-xml =Pfad des base.xml-Files</td>
 </tr>
+   <td>--channels</td>
+   <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten der aktuellen Konfiguration auf StdOut aus. 
+       <br/>Zu beachten:<br/>Die Ausgabe erfolgt erst nach einem vollständigen Learn-Vorgang, da ein Teil der Konfiguration aus
+                       dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
+</tr>
+</tr>
+   <td>--channels_of_all_configurations</td>
+   <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten sämtlicher Konfigurationen auf StdOut aus (aktuell 324 Konfigurationen).
+       (Ab 01.03.00)</td><tr>
+</tr>
 <tr><td>--onBoot</td><td>Im Zusammenhang mit --create-task-xml zu verwenden. Der erstellte Windows-Task startet des SolvisSmartHomeServer nach jedem Boot-Vorgang, andernfalls erst mit der User-Anmeldung.</td></tr>
 </table>
 
