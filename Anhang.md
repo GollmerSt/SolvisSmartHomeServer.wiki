@@ -138,7 +138,8 @@ uninstallService      | Server ist nicht mehr ein Service des Systems
 uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Systems.
 update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
 updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
-learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird 			der Service wieder gestartet
+learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird der Service wieder gestartet
+channelDocumentation  | Gibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format aud StdOut aus.
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
 
