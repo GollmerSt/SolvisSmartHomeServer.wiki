@@ -31,8 +31,8 @@
 </tr>
    <td>--channels</td>
    <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten der aktuellen Konfiguration auf StdOut aus. 
-       <br/>Zu beachten:<br/>Die Ausgabe erfolgt erst nach einem vollständigen Learn-Vorgang, da ein Teil der Konfiguration aus
-                       dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
+       <br/>Zu beachten:<br/>Der Aufreuf mittels dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde,
+                            da ein Teil der Konfiguration aus dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
 </tr>
 </tr>
    <td>--channels_of_all_configurations</td>
