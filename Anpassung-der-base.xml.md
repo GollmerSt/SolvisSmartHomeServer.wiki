@@ -21,7 +21,6 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			account="account" passwordCrypt="AES-coded" url="aaa.bbb.ccc.ddd"
 			defaultAverageCount="12"
 			measurementHysteresisFactor="4"
-			measurementHysteresisFactor="4"
 			measurementsInterval_s="10"
 			measurementsIntervalFast_s="10"
 			forceUpdateAfterFastChangingIntervals="3"
