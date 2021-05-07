@@ -139,7 +139,7 @@ uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Sy
 update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
 updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird der Service wieder gestartet
-channelDocumentation  | Gibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format aud StdOut aus.
+channelDocumentation  | Gibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format auf StdOut aus. Vor Aufruf des Makefiles mittels                         dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einig Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
 
