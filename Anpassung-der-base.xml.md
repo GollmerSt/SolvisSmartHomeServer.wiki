@@ -13,7 +13,10 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 		writeablePathWindows="C:\JavaPgms\SolvisSmartHomeServer\log"
 		echoInhibitTime_ms="2000" />
 	<tns:Units>
-		<tns:Unit id="mySolvis" type="SolvisMax" configOrMask="0x00"
+		<tns:Unit id="mySolvis"
+			type="SolvisMax"
+			mainHeating="OelBW"
+			heatingCircuits="1"
 			fwLth2_21_02A="true"
 			account="account" passwordCrypt="AES-coded" url="aaa.bbb.ccc.ddd"
 			defaultAverageCount="12"
@@ -30,7 +33,12 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			releaseBlockingAfterServiceAccess_ms="3600000"
 			delayAfterSwitchingOnEnable="true"
 			ignoredFrameThicknesScreenSaver="3">
-			<tns:Features>
+			<tns:Extensions>
+				<!-- <tns:Extension id="Festbrennstoff" /> -->
+				<!-- <tns:Extension id="SolarOstWest"/> -->
+				<!-- <tns:Extension id="Zaehlfunktion2Screens"/> -->
+			</tns:Extensions>
+		<tns:Features>
 				<tns:Feature id="InteractiveGUIAccess" value="false"/> <!-- false: GUI controlling disabled -->
 				<tns:Feature id="ClockTuning" value="false"/>
 				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
@@ -89,8 +97,10 @@ writablePathLinux            | Pfad (für Linux), in dem der Server seine Dateie
 writeablePathWindows         | Pfad (für Windows), in dem der Server seine Dateien ablegt
 id                           | ID der Solvis-Anlage, entspricht in FHEM dem Gerätenamen
 fwLth2_21_02A                | Die Solvis-RemoteControl-Firmwares vor der Version 2.21.02A haben einen Bug, der durch Setzen dieses Attributes auf „true“ umgangen wird. Da bei der Umgehung dieses Bugs eine Fehlermeldung ignoriert wird, sollte man auf eine neuere Firmware updaten.
-Type                         | Typ der Anlage, aktuell sind `SolvisMax`,`SolvisMax6`,`SolvisMax7` oder `SolvisBen` möglich. `SolvisMax` ist wegen der Abwärtskompatibilität noch vorhanden, er entspricht `SolvisMax6`.
-configOrMask                 | Dient dazu, die Konfiguration der Solvis-Anlage noch genauer zu bestimmen, soweit sie nicht automatisiert ermittelt werden können. 
+type                         | Typ der Anlage, aktuell sind `SolvisMax6`,`SolvisMax6PurSolo` oder `SolvisMax7` möglich. (Ab 01.03.00 geändert)
+mainHeating                  | Hauptheizungs-Art, aktuell sind die Typen `OelBW` (Öl-Brennwert), `OelNT` (Öl-Niedertemperatur), `Gas`, `Fern`, `WaermeP` (Wärmepumpe) und `Extern` (z.B. Pellet) möglich. (Ab 01.03.00)
+heatingCircuits              | Anzahl der der Heizkreise, aktuel 1-3 möglich. (Ab 01.03.00)
+configOrMask                 | Dient dazu, die Konfiguration der Solvis-Anlage noch genauer zu bestimmen, soweit sie nicht automatisiert ermittelt werden können (nur bis Version 01.02.xx).
 account                      | Account der Solvis-Anlage
 passwordCrypt                | Password der Solvis-Anlage AES-256 verschlüsselt 
 password                     | Passwort der Solvis-Anlage  (depricated)
@@ -110,20 +120,23 @@ Min_Vorlauf_Temp             | true:    Das Auslesen und Einstellen der minimale
 BetriebsartVT_HK             | true:    Das Auslesen und Einstellen der Betriebsart der Vorlauftemperatur (Kurve/Fix) samp deren Parameter wird ermöglicht.
 WW_Pumpe_Min_Laufzeit        | true:    Die minimale Laufzeit der Zirkulationspumpe des Heißwasserkreislaufes kann ausgelesen und modifiziert werden
 
-### IgnoredChannels
-Durch diese Sektion kann man mittels Regular Expressions die Sendung von Werten bestimmter Kanäle an den MQTT-Broker oder FHEM-Client unterdrücken.
+**Zu beachten:**
+Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand”. Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
 
-In dieser Sektion wird für jeden regulären Ausdruck folgender Tag definiert:
+### Extensions  (ab 01.03.00)
+Durch diese Sektion wird dem Server die weiteren Anlagenoptionen bekannt gegeben. Diese können auch in Kombinationen genutzt werden solange sie die Anlage zulässt.
 
-`<tns:RegEx>_regular expression_</tns:RegEx>`
+Für jede dieser Anlagenoption ist ein `Extension`-Tag mit der entsprechenden id aus folgender Tabelle zu definieren:
 
-Die Änderungen der Kanalnamen, welche durche den regulären Ausdruck erfasst werden, werden nicht gesendet. Werden mehrer dieser Tags angegeben, reicht ein einziger zutreffender Tag aus, dass Änderungen des Kanals nicht mehr gesendet werden.
+Id                    | Wert
+--------------------- | -------------------------------------------------------------------------
+Festbrennstoff        | Zusätzlicher Festbrennstoff-Offen, z.B. Kamin an der Anlage angeschlossen
+SolarOstWest          | Anlage besitzt 2 Kollektoren, (je nach Ost und West ausgerichtet)
+Zaehlfunktion2Screens | Die Zählfunktionen der SolvisControl sind auf zwei Bildschirmene verteilt
 
-Wichtig:
-> Die Namen der Kanäle sind in der Schreibweise wie [hier definiert](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#aktuell-definierte-kanalnamen) zu verwenden.
 
-### Werte der configOrMask
-Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können
+### Werte der configOrMask (nur bis Version 01.02.xx)
+Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können.
 Aktuell sind folgende Werte möglich:
 Wert   | Bedeutung
 ------ | ---------
@@ -134,9 +147,8 @@ Wert   | Bedeutung
 0x0080 | Solar Ost + West, Kollektor West an S16
 0x0100 | Zählfunktion besitzt 2 Screens (SolvisMax 7)
 
+Zu beachten: Ab Version 01.03.00 ist diese maske durch die Attribute type, mainHeating, heatingCircuits und den Extensions ersetzt worden
 
-Zu beachten:
-Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand” bis hin zum möglichen Absturz der SolvisControl beim  Feature „ClockFineTuning”). Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
 
 ## Anpassungen bei der Nutzung der MQTT-Schnittstelle
 
@@ -173,6 +185,24 @@ defaultReadMeasurementsInterval_ms   | Ab V01.02.11 obsolet (durch die beiden n�
 measurementsInterval_s               | Gibt die Zeit vor, in welchem Abstand die meisten Messwerte der Solvis-Anlage gelesen werden.
 measurementsIntervalFast_s           | Gibt die Zeit vor, in welchem Abstand die Ax-Messwerte der Solvis-Anlage gelesen werden.
 ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bildschirms Fragmente zu sehen sind, muss der Rand-Bereich zur Bildschirmschoner-Erkennung ausgeblendet werden. Die Breite dieses Bereichs wird durch diesen Parameter bestimmt (Default: 3 Pixel).
+
+
+
+
+
+### IgnoredChannels
+Durch diese Sektion kann man mittels Regular Expressions die Sendung von Werten bestimmter Kanäle an den MQTT-Broker oder FHEM-Client unterdrücken.
+
+In dieser Sektion wird für jeden regulären Ausdruck folgender Tag definiert:
+
+`<tns:RegEx>_regular expression_</tns:RegEx>`
+
+Die Änderungen der Kanalnamen, welche durche den regulären Ausdruck erfasst werden, werden nicht gesendet. Werden mehrer dieser Tags angegeben, reicht ein einziger zutreffender Tag aus, dass Änderungen des Kanals nicht mehr gesendet werden.
+
+Wichtig:
+> Die Namen der Kanäle sind in der Schreibweise wie [hier definiert](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#aktuell-definierte-kanalnamen) zu verwenden.
+
+
 
 ## Anpassungen für eine Anlagen-Störungs-Mail
 
