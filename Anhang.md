@@ -39,6 +39,10 @@
    <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten sämtlicher Konfigurationen auf StdOut aus (aktuell 324 Konfigurationen).
        (Ab 01.03.00)</td><tr>
 </tr>
+</tr>
+   <td>--csvSemicolon</td>
+   <td>Das Separier-Zeichen der Csv-Ausgeben ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
+</tr>
 <tr><td>--onBoot</td><td>Im Zusammenhang mit --create-task-xml zu verwenden. Der erstellte Windows-Task startet des SolvisSmartHomeServer nach jedem Boot-Vorgang, andernfalls erst mit der User-Anmeldung.</td></tr>
 </table>
 
