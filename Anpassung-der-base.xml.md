@@ -32,12 +32,14 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			releaseBlockingAfterServiceAccess_ms="3600000"
 			delayAfterSwitchingOnEnable="true"
 			ignoredFrameThicknesScreenSaver="3">
+
 			<tns:Extensions>
 				<!-- <tns:Extension id="Festbrennstoff" /> -->
 				<!-- <tns:Extension id="SolarOstWest"/> -->
 				<!-- <tns:Extension id="Zaehlfunktion2Screens"/> -->
 			</tns:Extensions>
-		<tns:Features>
+
+			<tns:Features>
 				<tns:Feature id="InteractiveGUIAccess" value="false"/> <!-- false: GUI controlling disabled -->
 				<tns:Feature id="ClockTuning" value="false"/>
 				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
@@ -52,6 +54,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:Feature id="BetriebsartVT_HK" value="false"/>				
 				<tns:Feature id="WW_Pumpe_Min_Laufzeit" value="false"/>
 			</tns:Features>
+
 			<tns:IgnoredChannels>
 				<!-- Example -->
 				<!-- Inhibit sending of channel by regular expressions
@@ -59,11 +62,17 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:RegEx>AOut.*</tns:RegEx>
 			-->
 			</tns:IgnoredChannels>
-	</tns:Unit>
+
+			<tns:ChannelAssignments>
+				<!-- tns:Assignment id="A03" name="A03.Another_Name" unit="%"/ -->
+			</tns:ChannelAssignments>
+		</tns:Unit>
 	</tns:Units>
+
 	<tns:Mqtt enable="false" brokerUrl="192.168.0.71" port="1883"
 		subscribeQoS="1" publishQoS="1" idPrefix="SolvisSmartHomeServer"
 		topicPrefix="SolvisSmartHomeServer" />
+
 	<tns:ExceptionMail port="5870"
 		passwordCrypt="AES-coded" name="Vorname Nachname" securityType="TLS"
 		provider="securesmtp.t-online.de" from="Mailadresse@t-online.de">
@@ -74,6 +83,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				type="TO" />
 		</tns:Recipients>
 	</tns:ExceptionMail>
+
 	<!--<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>-->
 </tns:BaseData>
 ```
@@ -122,7 +132,7 @@ WW_Pumpe_Min_Laufzeit        | true:    Die minimale Laufzeit der Zirkulationspu
 **Zu beachten:**
 Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand”. Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
 
-### Extensions  (ab 01.03.00)
+### Extensions (ab 01.03.00)
 Durch diese Sektion wird dem Server die weiteren Anlagenoptionen bekannt gegeben. Diese können auch in Kombinationen genutzt werden solange sie die Anlage zulässt.
 
 Für jede dieser Anlagenoption ist ein `Extension`-Tag mit der entsprechenden id aus folgender Tabelle zu definieren:
@@ -186,15 +196,12 @@ measurementsIntervalFast_s           | Gibt die Zeit vor, in welchem Abstand die
 ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bildschirms Fragmente zu sehen sind, muss der Rand-Bereich zur Bildschirmschoner-Erkennung ausgeblendet werden. Die Breite dieses Bereichs wird durch diesen Parameter bestimmt (Default: 3 Pixel).
 
 
-
-
-
 ### IgnoredChannels
 Durch diese Sektion kann man mittels Regular Expressions die Sendung von Werten bestimmter Kanäle an den MQTT-Broker oder FHEM-Client unterdrücken.
 
 In dieser Sektion wird für jeden regulären Ausdruck folgender Tag definiert:
 
-`<tns:RegEx>_regular expression_</tns:RegEx>`
+`<tns:RegEx>`_regular expression_`</tns:RegEx>`
 
 Die Änderungen der Kanalnamen, welche durche den regulären Ausdruck erfasst werden, werden nicht gesendet. Werden mehrer dieser Tags angegeben, reicht ein einziger zutreffender Tag aus, dass Änderungen des Kanals nicht mehr gesendet werden.
 
@@ -202,6 +209,12 @@ Wichtig:
 > Die Namen der Kanäle sind in der Schreibweise wie [hier definiert](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#aktuell-definierte-kanalnamen) zu verwenden.
 
 
+### ChannelAssignments (ab 01.03.00)
+Durch diese Sektion können noch die Kanalnamen und optional deren Einheiten den eigenen Wünschen angepasst werden. Für jeden zu ändernden Kanal ist ein Assignment-Tag mit folgendem Aufbau zu definieren:
+
+`<tns:Assignment id="`_Id_`" name="`_Kanalname_`" unit="`_Unit_`">`
+
+Hierbei ist die _Id_ der Präfix des zu ändernden Kanalnamens, z.B. A01, S01 etc., _Kanalname_ der neue Name des Kanals und _Unit_ die Einheit. Das Attribut _unit_ ist optional.
 
 ## Anpassungen für eine Anlagen-Störungs-Mail
 
