@@ -21,14 +21,6 @@
         Beispiel:<br/>
           --base-xml=%SOLVIS_SMART_HOME_SERVER_BASE_XML%</td>
 </tr>
-<tr>
-    <td>--create-task-xml</td>
-    <td>Erstellt während der Windows-Installation die notwendige Task.xml. Ist eine Quick-And-Dirty-Lösung, da ich nicht geschafft habe,
-        mittels InnoSetup eine entsprechende Datei zu generieren (UTF-16LE mit Byte Order Mark). Andere Formate, welche die
-        Aufgabenverwaltung annimmt, habe ich nicht gefunden. Warum Windows dort so restriktiv ist, ist mir ein Rätsel.
-        Die Syntax ist folgende:<br/>
-        -- create-task-xml =Pfad des base.xml-Files</td>
-</tr>
    <td>--channels</td>
    <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten der aktuellen Konfiguration auf StdOut aus. 
        <br/>Zu beachten:<br/>Der Aufreuf mittels dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde,
@@ -43,7 +35,17 @@
    <td>--csvSemicolon</td>
    <td>Das Separier-Zeichen der Csv-Ausgeben ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
 </tr>
-<tr><td>--onBoot</td><td>Im Zusammenhang mit --create-task-xml zu verwenden. Der erstellte Windows-Task startet des SolvisSmartHomeServer nach jedem Boot-Vorgang, andernfalls erst mit der User-Anmeldung.</td></tr>
+<tr>
+    <td>--create-task-xml</td>
+    <td>Erstellt während der Windows-Installation die notwendige Task.xml. Ist eine Quick-And-Dirty-Lösung, da ich nicht geschafft habe,
+        mittels InnoSetup eine entsprechende Datei zu generieren (UTF-16LE mit Byte Order Mark). Andere Formate, welche die
+        Aufgabenverwaltung annimmt, habe ich nicht gefunden. Warum Windows dort so restriktiv ist, ist mir ein Rätsel.
+        Die Syntax ist folgende:<br/>
+        -- create-task-xml =Pfad des base.xml-Files</td>
+</tr>
+<tr>
+    <td>--onBoot</td>
+    <td>Im Zusammenhang mit --create-task-xml zu verwenden. Der erstellte Windows-Task startet des SolvisSmartHomeServer nach jedem Boot-Vorgang, andernfalls erst mit der User-Anmeldung.</td></tr>
 </table>
 
 ## Dateien
