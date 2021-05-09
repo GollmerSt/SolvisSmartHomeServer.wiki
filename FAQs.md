@@ -44,3 +44,12 @@ Besser ist es natürlich, wenn der Anwender seine Ergänzung der Community zur V
 # Nach einem Update ist der Zugriff vom Smart-Home-System erst nach ca. 5 Minuten möglich
 
 Bei einer neuen Versioen des SolvisSmartHomeServers wurde meist die zentrale Steuerdatei _control.xml_ verändert. Dadurch ist beim ersten Programmstart mit der neuen Version ein Learning erforderlich, das seit der Version 1.2.1 automatisch angestoßen wird. Ein Zugriff vom Smart-Home-System ist erst nach dem vollständigen Durchlauf des Learnings möglich. Das dauert ca. 5 Minuten.
+
+# Die in der Wiki beschriebene Kanalbelegung stimmt nicht mit meiner überein
+
+Ab Programm-Version Version 01.03.00 erfolgt die Kanalbelegung konfigurationsspezifisch. Eine Dokumentation über die Kanalbelegung kann man durch das Programm selber erstellen lassen.
+
+Unter Windows erfolgt das durch den Startmenü-Eintrag _CreateCsv_ (die Datei _SolvisChannels.csv_ liegt anschließend im User-Verzeichnis).
+Unter Linux startet man das Makefile mittels `sudo make channelDocumentation` (die Dokumentation wird auf StdOut geschrieben und muss evtl. umgeleitet werden).
+
+Dabei ist zu beachten, dass vorher derLeraning-Vorgang einmal fehlerfrei ausgeführt worden sein muss. Einiges der Konfiguration wird dabei direkt vom Bildschirm abgelesen.
