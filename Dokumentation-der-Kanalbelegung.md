@@ -1,6 +1,6 @@
-Mit Version 1.03.00 sind die Kanalbelgungen teilweise konfigurationsabhängig. Dies wurde erforderlich, da sich die Anlagen SolvisMax6 und SolvisMax7 stärker unterscheiden und bestimmte Auswertungen so bei der SolvisMax 7 fehlerhaft erfolgten.
+Mit Version 1.03.00 sind die Kanalbelungen teilweise konfigurationsabhängig. Dies wurde erforderlich, da sich die Anlagen SolvisMax6 und SolvisMax7 stärker unterscheiden und bestimmte Auswertungen so bei der SolvisMax 7 fehlerhaft erfolgten.
 
-Aus diesem Grund wird die Kanalbelegung auch nicht mehr in der Wiki aktualisiert, die der Wiki-Anagben gelten nur bis zur Version 1.02.xx.
+Aus diesem Grund wird die Kanalbelegung auch nicht mehr in der Wiki aktualisiert, die der Wiki-Angaben (z.B. [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle#aktuell-definierte-channels)) gelten nur bis zur Version 1.02.xx.
 
 ## Erstellung einer Dokumentation
 
