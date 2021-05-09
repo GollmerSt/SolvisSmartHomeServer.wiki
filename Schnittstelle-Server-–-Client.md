@@ -179,7 +179,7 @@ CONTROL       | Werte werden über das GUI bestimmt, meist veränderbar
 ServerCommand | _Name_ ist ein Server-Befehl
 SelectScreen  | _Name_ ist ein Screen-Name der SolvisControl, der fest angewählt wird
 
-Folgende ServerCommand sind aktuell definiert(Stand 15.08.2020):
+Folgende ServerCommand sind aktuell definiert (Stand 9.05.2021):
 
 Name                         | Bedeutung
 ---------------------------- | -----------
