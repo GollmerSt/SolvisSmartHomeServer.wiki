@@ -2,7 +2,7 @@ Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen un
 Die Datei „base.xml“ enthält die wesentlichen Daten, welche vom Anwender anzupassen sind.
 Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 
-## Aufbau der XML-Datei:
+# Aufbau der XML-Datei:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <tns:BaseData xmlns:tns="http://www.example.org/control"
@@ -87,7 +87,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 	<!--<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>-->
 </tns:BaseData>
 ```
-## Verschlüsselung der Passwörter
+# Verschlüsselung der Passwörter
 Von der Version 1.00.02 an sind die Passwörter in diese Datei AES-256-verschlüsselt einzutragen. Nur für die Solvis-Anlage kann noch das Password im Klartext drin stehen.
 
 Um diese Werte unter Linux zu generieren, ist der  makefile-Aufruf `sudo make crypt`zu nutzen.
@@ -96,7 +96,7 @@ Unter Windows ist hierzu nach der Installation im Startmenü der Eintrag `Solvis
 	
 Es wird anschließend nach dem zu verschlüsselnden Wort gefragt. Im Anschluss erfolgt die Ausgabe des verschlüsselten Wortes.
 
-## Notwendige Anpassungen
+# Notwendige Anpassungen
 
 Folgende Werte des obigen XML-Files müssen entsprechend der beim Anwender vorliegenden Voraussetzungen angepasst werden.:
 
@@ -114,7 +114,22 @@ account                      | Account der Solvis-Anlage
 passwordCrypt                | Password der Solvis-Anlage AES-256 verschlüsselt 
 password                     | Passwort der Solvis-Anlage  (depricated)
 url                          | Url der Solvis-Anlage
-Features:                    |
+
+### Extensions (ab 01.03.00)
+Durch diese Sektion wird dem Server die weiteren Anlagenoptionen bekannt gegeben. Diese können auch in Kombinationen genutzt werden solange sie die Anlage zulässt.
+
+Für jede dieser Anlagenoption ist ein `Extension`-Tag mit der entsprechenden id aus folgender Tabelle zu definieren:
+
+Id                    | Wert
+--------------------- | -------------------------------------------------------------------------
+Festbrennstoff        | Zusätzlicher Festbrennstoff-Offen, z.B. Kamin an der Anlage angeschlossen
+SolarOstWest          | Anlage besitzt 2 Kollektoren, (je nach Ost und West ausgerichtet)
+Zaehlfunktion2Screens | Die Zählfunktionen der SolvisControl sind auf zwei Bildschirmene verteilt
+
+### Features
+
+Feature                      | Bedeutung
+---------------------------- | ----------------------------------------------------
 Admin                        | true:    Es sind Zugriffe auf den Installatuerbereich möglich (z.B. Minimale Vorlauf-Temperatur-Einstellung)
 InteractiveGUIAccess         | false:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht.
 OnlyMeasurements (**obsolet**)   | true:	Es werden sämtliche Gui-Aktivitäten verhindert. Das Modul verhält sich so wie das bisherige, ein aktiver Eingriff vom Server auf die SolvisControl erfolgt nicht. Obsolet ab Version 01.02.10.
@@ -132,18 +147,6 @@ WW_Pumpe_Min_Laufzeit        | true:    Die minimale Laufzeit der Zirkulationspu
 **Zu beachten:**
 Mit der Version ausgelieferten base.xml sind sämtliche neuen Features des Servers (bezogen auf die alte reine Fhem-Lösung) deaktiviert, da die einzelnen Features überraschende Effekte haben können (u. U. unerwartete Reaktionen der SolvisControl “wie von Geisterhand”. Die Features müssen im Features-Element einzeln freigeschaltet werden. Bitte dabei nochmals den Kommentar im XML-File beachten.
 
-### Extensions (ab 01.03.00)
-Durch diese Sektion wird dem Server die weiteren Anlagenoptionen bekannt gegeben. Diese können auch in Kombinationen genutzt werden solange sie die Anlage zulässt.
-
-Für jede dieser Anlagenoption ist ein `Extension`-Tag mit der entsprechenden id aus folgender Tabelle zu definieren:
-
-Id                    | Wert
---------------------- | -------------------------------------------------------------------------
-Festbrennstoff        | Zusätzlicher Festbrennstoff-Offen, z.B. Kamin an der Anlage angeschlossen
-SolarOstWest          | Anlage besitzt 2 Kollektoren, (je nach Ost und West ausgerichtet)
-Zaehlfunktion2Screens | Die Zählfunktionen der SolvisControl sind auf zwei Bildschirmene verteilt
-
-
 ### Werte der configOrMask (nur bis Version 01.02.xx)
 Mit der ConfigOrMask werden bestimmte Optionen der Anlage bestimmt, welche nicht automatsch aus dem GUI oder Sensordaten bestimmt werden können.
 Aktuell sind folgende Werte möglich:
@@ -156,10 +159,10 @@ Wert   | Bedeutung
 0x0080 | Solar Ost + West, Kollektor West an S16
 0x0100 | Zählfunktion besitzt 2 Screens (SolvisMax 7)
 
-Zu beachten: Ab Version 01.03.00 ist diese maske durch die Attribute type, mainHeating, heatingCircuits und den Extensions ersetzt worden
+Zu beachten: Ab Version 01.03.00 ist diese Maske durch die Attribute type, mainHeating, heatingCircuits und den Extensions ersetzt worden
 
 
-## Anpassungen bei der Nutzung der MQTT-Schnittstelle
+### Anpassungen bei der Nutzung der MQTT-Schnittstelle
 
 Will man die MQTT-Schnittstelle nutzen, muss man im Mqtt-Tag noch folgende Parameter anpassen:
 
@@ -173,13 +176,13 @@ publishQoS   | Quality of service zum Sendeng (0 … 2)
 idPrefix     | Prefix der Mqtt-Id des Servers (wird mit einer eindeutigen Zufallsnummer ergänzt)
 topicPrefix  | Prefix der MQTT-Topics
 
-## Weitere Anpassungsmöglichkeiten
+# Weitere Anpassungsmöglichkeiten
 
 Die übrigen Parameter können vom User angepasst werden und haben folgende Bedeutung:
 
 Wert                                 | Bedeutung
 ------------------------------------ | ---------
-port                                 | Der für die Server-Client-Verbindung genutzte Port. Es wird auch der Port mit der nächsthöheren Nummer genutzt um sicher zu gehen, dass der Server nicht mehrfach gestartet wird.
+port                                 | Der für die Server-Client-Verbindung genutzte Port. **Es wird zusätzlich der Port mit der nächsthöheren Nummer genutzt**, um sicher zu gehen, dass der Server nicht mehrfach gestartet wird.
 echoInhibitTime_ms                   | Je nach SmartHome-System-Realisierung kann es sein, dass vom Server gesendete Werte als Stellwerte vom SmartHome-System zurückgesendet werden. Der Server ignoriert über diese echoInhibitTime die zurückgesendeten Stellwerte mit dem identischen Wert.
 defaultAverageCount                  | Anzahl der Messwerte, über die der Mittelwert gebildet wird
 measurementHysteresisFactor          | Hysteresis-Faktor für Messungen, über die ein Mittelwert gebildet wird. Bei 0 führt jede Änderung zu einer Messwertausgabe, bei != 0 wird abhängig vom Sensorrauschen die Hysteresis eingestellt.
@@ -216,7 +219,7 @@ Durch diese Sektion können noch die Kanalnamen und optional deren Einheiten den
 
 Hierbei ist die _Id_ der Präfix des zu ändernden Kanalnamens, z.B. A01, S01 etc., _Kanalname_ der neue Name des Kanals und _Unit_ die Einheit. Das Attribut _unit_ ist optional.
 
-## Anpassungen für eine Anlagen-Störungs-Mail
+### Anpassungen für eine Anlagen-Störungs-Mail
 
 Zusätzlich gibt es noch das ExceptionMail-Element, mit dem man die Zugangsdaten des Mail-Providers definiert, sowie die zu benachrichtigenden Adressen.
 
