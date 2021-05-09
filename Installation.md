@@ -256,12 +256,14 @@ unins000.exe              | Deinstallationsprogramm
 
 Die Installation hat noch folgende Einträge im Startmenü bereitgestellt:
 
-![Windows Menü](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Windows%20Men%C3%BC2.png) ![Windows Menü](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Windows%20Men%C3%BC1.png)
+![Windows Menü](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Windows%20Men%C3%BC2.png)
+![Windows Menü](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Windows%20Men%C3%BC1.png)
 
 Die Einträge im Start-Menü haben folgende Bedeutung:
 
 Eintrag                             | Bedeutung
 ----------------------------------- | -------------------------------------------
+CreateCsv                           | Erstellt im Userverzeichnis eine CSV-formatierte Dokum,entationsdatei mit den Kanälen der aktuellen Dokumentation. **Zu beachten:** Vorher muss ein Learning-Vorgang fehklerfrei ausgeführt worden sein.
 Crypt                               | Aufruf zum Verschlüsseln der Passwörter
 Learn                               | Aufruf zum Anlernen der Solvis-Grafik
 Send testmail                       | Sendet eine Testmail
