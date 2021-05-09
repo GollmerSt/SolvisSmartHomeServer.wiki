@@ -52,6 +52,17 @@ Alias             | Werte für Berechnungen müssen - je nach Konfiguartion - vo
 
 Die Spalte Startegy gibt an, welche programminterne Strategy zur Auswerung und Beschreiben des Kanals notwendig ist. Folgende Startegien sind aktuell definiert:
 
-Strategie | Bedeutung
---------- | -------------------------
+Strategie      | Bedeutung
+-------------- | -------------------------
+Date           | Interpretiert bestimmte Hex-Zeichen im XML-String der Anlage als Datum
+Unsigned       | Interpretiert bestimmte Hex-Zeichen im XML-String der Anlage als vorzeichenlosen Wert
+Signed         | Interpretiert bestimmte Hex-Zeichen im XML-String der Anlage als vorzeichenbehafteten Wert
+Boolean        | Interpretiert bestimmte Hex-Zeichen im XML-String der Anlage als Boolean
+               |
+RunTime        | Bestimmt die Laufzeit eines Gerätes (z.B. Pumpe, Brenner).
+Starts         | Bestimmte die Zeit der Einschaltvorgänge eines Gerätes (z.B. Brenner).
+BurnerStatus   | Bestimmt den Status des Brenners Aus, Stufe 1, Stufe 2 (bei ÖlBW).
+MixerPosition0 | Ermittelt, ob der Mischwer auf in der Nullstellung ist.
+               |
+Read           | Wertet einen 
 
