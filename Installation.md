@@ -211,7 +211,7 @@ Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Da
 
 Das Programm selber legt in das Verzeichnis _&lt;writablePathLinux&gt;/SolvisServerData_ folgende Dateien an:
 
-* _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _measurements.xml_ und _measurements.xsd_
+* _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _tinylog.properties_, _measurements.xml_ und _measurements.xsd_
 * Die Log-Dateien _solvis.log_, _solvis-tiny.log.*_, _solvis-error.log_
 * Zusätzlich wird in diesem Orner die Ordner _LearnedImages_ und _SolvisErrorImages_ vorhanden, in welche die Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage abgelegt werden.
 
@@ -336,7 +336,7 @@ Das Programmpaket kann danach mit den üblichen Windows-Bordmitteln wieder deins
 
 Das Programm selber legt in das Verzeichnis _&lt;writablePathWindows&gt;/SolvisServerData_ folgende Dateien an:
 
-* _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _measurements.xml_ und _measurements.xsd_
+* _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _tinylog.properties_, _measurements.xml_ und _measurements.xsd_
 * Die Log-Dateien `solvis.log`, `solvis-tiny.log.*`, `solvis-error.log`
 * Zusätzlich wird in diesem Orner die Orner _LearnedImages_ und _SolvisErrorImages_ vorhanden, in welche die Screenschots des Lernvorganges und Fehlerscreens der Solvis-Anlage abgelegt werden.
 
