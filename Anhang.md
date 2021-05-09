@@ -33,7 +33,7 @@
 </tr>
 </tr>
    <td>--csvSemicolon</td>
-   <td>Das Separier-Zeichen der Csv-Ausgeben ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
+   <td>Das Separier-Zeichen der Csv-Ausgaben (--channels/--channels_of_all_configurations) ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
 </tr>
 <tr>
     <td>--create-task-xml</td>
@@ -145,7 +145,7 @@ uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Sy
 update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
 updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird der Service wieder gestartet
-channelDocumentation  | Gibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format auf StdOut aus. Vor Aufruf des Makefiles mittels                         dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einig Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
+channelDocumentation  | Gibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format auf StdOut aus (Semikolon-separiert). Vor Aufruf des Makefiles mittels                         dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einig Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
 
