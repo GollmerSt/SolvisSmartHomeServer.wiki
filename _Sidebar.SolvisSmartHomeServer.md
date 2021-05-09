@@ -17,7 +17,7 @@
 
 * [Ablauf des Programmes](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms)
 
-* [Kanalbelegung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung)
+* [Dokumentation der Kanalbelegung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung)
 
 * [Entwicklungsumgebung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Aufbau-der-Entwicklungsumgebung)
 
