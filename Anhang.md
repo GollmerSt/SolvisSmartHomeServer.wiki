@@ -22,13 +22,13 @@
           --base-xml=%SOLVIS_SMART_HOME_SERVER_BASE_XML%</td>
 </tr>
    <td>--channels</td>
-   <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten der aktuellen Konfiguration auf StdOut aus. 
-       <br/>Zu beachten:<br/>Der Aufreuf mittels dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde,
+   <td>Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei <i>Appendix\SolvisChannels.csv</i> in das im <i>base.xml</i> angegeben beschreibbare Verzeichnis. 
+       <br/>Zu beachten:<br/>Der Aufruf dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde,
                             da ein Teil der Konfiguration aus dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
 </tr>
 </tr>
    <td>--channels_of_all_configurations</td>
-   <td>Gibt eine CSV-formatierte Tabelle mit den Kanälen samt Meta-Daten sämtlicher Konfigurationen auf StdOut aus (aktuell 324 Konfigurationen).
+   <td>Schreibt die aktuellen Kanaldefinitionen sämtlicher aktuell möglicher Konfigurationen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei <i>Appendix\SolvisAllChannels.csv</i> in das im <i>base.xml</i> angegeben beschreibbare Verzeichnis (aktuell 324 Konfigurationen).
        (Ab 01.03.00)</td><tr>
 </tr>
 </tr>
@@ -145,7 +145,7 @@ uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Sy
 update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
 updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird der Service wieder gestartet
-channelDocumentation  | Gibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format auf StdOut aus (Semikolon-separiert). Vor Aufruf des Makefiles mittels                         dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einig Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
+channelDocumentation  | Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei _Appendix\SolvisChannels.csv_ in das im _base.xml_ angegeben beschreibbare Verzeichnis. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einig Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
 
