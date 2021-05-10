@@ -12,13 +12,12 @@ Die Dokumentation der Kanalbelegung erfolgt unter Linux mit Hilfe des Makefiles.
 
 > `sudo make channelDocumentation`
 
-Dabei wird die Dokumentation im CSV-Format auf StdOut geschrieben. Will man sie in eine Datei schreiben, muss die Ausgabe umgeleitet werden. Z.B. mittels folgender Befehlzzeile:
+Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix/SolvisChannels.csv_ in den in _base.xml_ definierten beschreibbaren Pfad geschrieben.
 
-> `sudo make channelDocumentation > SolvisChannels.csv`
 
 ### unter Windows
 
-Die Dokumentation der Kanalbelegung erfolgt unter Windows über den Startmenüpunkt _CreateCsv_. Die Datei _SolvisChannels.csv_ liegt anschließend im Userverzeichnis (C:\Users\\_UserName_).
+Die Dokumentation der Kanalbelegung erfolgt unter Windows über den Startmenüpunkt _CreateCsv_. Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix\SolvisChannels.csv_ in den in _base.xml_ definierten beschreibbaren Pfad geschrieben.
 
 ## Bedeutung der Spalten der CSV-Dokumentation:
 
