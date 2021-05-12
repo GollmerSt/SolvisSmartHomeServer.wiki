@@ -32,6 +32,14 @@
        (Ab 01.03.00)</td><tr>
 </tr>
 </tr>
+   <td>--iobroker</td>
+   <td>Schreibt eine Objektliste und ein Pairing-Skript in den <i>Appendix</i>-Ordner des im <i>base.xml</i> angegebene beschreibbaren
+       Verzeichnisses.
+       <br/>Zu beachten:<br/>
+       Der Aufruf dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde, da ein Teil der dafür notwendigen Konfiguration aus dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
+</tr>
+</tr>
+</tr>
    <td>--csvSemicolon</td>
    <td>Das Separier-Zeichen der Csv-Ausgaben (--channels/--channels_of_all_configurations) ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
 </tr>
@@ -145,7 +153,8 @@ uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Sy
 update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
 updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird der Service wieder gestartet
-channelDocumentation  | Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei _Appendix\SolvisChannels.csv_ in das im _base.xml_ angegeben beschreibbare Verzeichnis. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einig Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
+channelDocumentation  | Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei _Appendix\SolvisChannels.csv_ in das im _base.xml_ angegeben beschreibbare Verzeichnis. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einige Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
+iobroker              | Schreibt die Objektliste und ein Pairing-Skript-Datei in den Ordner _Appendix_ in das im _base.xml_ angegebe beschreibbare Verzeichnis. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einige notwendigeKonfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
 
