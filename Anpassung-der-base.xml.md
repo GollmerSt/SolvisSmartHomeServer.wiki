@@ -246,7 +246,7 @@ port          | Portnummer
 user          | Username (optional)
 passwordCrypt | Passwort AES-256 verschlüsselt (optional)
 
-### Anpassungen für den _iobroker_
+### Anpassungen für den _iobroker_ (ab 01.03.00)
 
 Mit dem Server können auch die Objektliste und ein Pairing-Skript für den _iobroker_ erstellt werden. Um dies generierten Objekte individuell an die _iobroker_-Realisierung anzupassen, können folgende Attribute in der Iobroker-Sektion definiert werden:
 
