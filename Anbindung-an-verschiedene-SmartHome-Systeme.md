@@ -36,19 +36,36 @@ Hierbei ist
 
 Im Installationspaket befindet sich die Datei _mqtt.0.SolvisSmartHomeServer.json_ mit der Objektliste für die Heizungsanlage.
 
-Neben der Obkjektliste befindet sich noch die JavaScript-Datei _solvis_pairing.js_. Diese dient dazu, die bei den beschreibbaren Objekten die _cmnd_- und _data_-Objekte zu "pairen". Ich habe mich dabei von diesem [ioBroker-Forums-Beitrag](https://forum.iobroker.net/topic/13639/solved-wie-werden-widgets-genutzt-wenn-ein-aktor-getrennte-objekte-f%C3%BCr-status-und-aktion-hat/15) inspirieren lassen. Auch sie kann entsprechend angepasst werden. Der Hintergrund für das Pairing ist der, dass die meisten ioBroker-Elemente wie z.B. Schieberegeler für Objekte gedacht sind, welche sowohl eine Lese- als auch Schreibmöglichkeit besitzen.
+### Erstellung Der Objektliste und eines Pairing-Skripts für _iobroker_
 
-Sowohl die Objektliste als auch das Skript sind für die Maximalkonfiguration gedacht (3 Heizkreise, Solar, 2 Solarpumpen). Entsprechend der Anlage kann man die Objekte reduzieren. Auch kann man die Namen der Objekte noch den eigenen Wünschen/Umgebung anpassen.
+Der Server kann über eine Command-Line-Option eine zu der aktuellen Anlagenkonfiguration passende Objektliste mit einem Pairing-Skript generieren.
+
+Dazu ist in der _base.xml_ die Iobroker-Sektion entsprechend der aktuellen iobroker-Konfiguration anzupassen. Dabei handelt es sich um folgende Attribute:
+
+Attribut            | Bedeutung
+------------------- | ---------
+iobrokerName        | Name, unter dem sich der _iobroker_ beim Server identifiziert (default: IoBroker).
+mqttInterface       | Name des Mqtt-Interface auf der _iobroker_-Seite. Dieser wird der Prefix des Objektnamens (default: mqtt-client.0).
+javascriptInterface | Prefix der generierten Pairing-Objekte (default: javascript.0).
+
+Den Server kann man mit den entsprechenden CLI-Optionen dann entweder unter Linux mittels dem Makefile mit folgendem Befehl generieren
+
+`sudo make iobroker`
+
+oder man nutzt unter Windiows den Startmenüpunkt _SolvisSmarthomeServer\CreateIobroker_.
+
+**Wichtig:**
+Vorher muss einmal das Learning fehlerfrei durchgelaufen sein, da ein Teil der Anlagen-Konfiguration während des Learnings ermittelt wird.
+
+Unter dem im _base.xml_ beschreibaren Pfad liegen dann folgende Dateien:
+
+Name                                              | Bedeutung
+------------------------------------------------- | ---------
+Appendix/mqtt-client.0.SolvisSmartHomeServer.json | Json-Datei mit den Iobroker-Objekten passen zur Anlage
+Appendix/solvis_pairing.js                        | Der dazugehörige Pairing-Skript
 
 Die Beschreibung der MQTT-Topics findet sich im Anhang unter der [MQTT-Schnittstelle](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle).
 Die Dateien _mqtt.0.SolvisSmartHomeServer.json_ sowie solvis_pairing.js basierwn auf folgenden Werten:
-
-Name   | Wert
------- | ----
-prefix | SolvisSmartHomeServer
-client | IoBroker
-unit   | mySolvis
-
 
 Zu jedem Kanal gibt es folgende Objekte:
 
@@ -57,10 +74,14 @@ Objekt | Bedeutung
 data   | Daten des Kanals vom letzten Auslesen
 meta   | Die Beschreibung des Kanals
 cmnd   | Objekt über das man beschreibbare Werte ändern kann
+update | Objekt, mit dem man einen Update eines nur von dem Gui der SolvisControl lesbaren Kanals anstoßen kann. (Beliebigen Wert in dieses Objekt schreiben).
 
 Das Objekt _cmnd_ existiert nur für beschreibbare Känale, wie Solltemperaturen, Pumpensteuerung etc.
+Das Object _update_ existiert nur für Känale, welche nur über das Gui der SolvisControl gelesen werden können.
 
-Durch den Script _solvis_pairing.js_ werden noch die sowohl les- als auch beschreibbaren Objekte erstellt. Es sind folgende Objekte:
+Der Pairing-Skript dient dazu, die bei den beschreibbaren Kanälen vorhandenen _cmnd_- und _data_-Objekte zu "pairen". Ich habe mich dabei von diesem [ioBroker-Forums-Beitrag](https://forum.iobroker.net/topic/13639/solved-wie-werden-widgets-genutzt-wenn-ein-aktor-getrennte-objekte-f%C3%BCr-status-und-aktion-hat/15) inspirieren lassen. Auch sie kann entsprechend angepasst werden. Der Hintergrund für das Pairing ist der, dass die meisten ioBroker-Elemente wie z.B. Schieberegeler für Objekte gedacht sind, welche sowohl eine Lese- als auch Schreibmöglichkeit besitzen.
+
+Durch den Script _solvis_pairing.js_ werden noch die sowohl les- als auch beschreibbaren _.rw_-Objekte erstellt. Es sind folgende Objekte:
 
     javascript.0.mySolvis.C04:WarmwasserPumpe.rw  
     javascript.0.mySolvis.C05:WassertemperaturSoll.rw  
