@@ -82,9 +82,12 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			<tns:Recipient address="Mailadresse@gmail.com"
 				type="TO" />
 		</tns:Recipients>
-	</tns:ExceptionMail>
+		<!--<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>-->	</tns:ExceptionMail>
+	<tns:Iobroker iobrokerName="IoBroker"
+		mqttInterface="mqtt-client.0"
+		javascriptInterface="javascript.0" />
 
-	<!--<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>-->
+
 </tns:BaseData>
 ```
 # Verschlüsselung der Passwörter
@@ -236,9 +239,19 @@ type          | Art (TO, CC oder BCC)
 
 Ist SMTP nur über einen Proxy zugänglich, so kann man noch den Proxy-Tag mit folgenden Attributen definieren:
 
-Wert         | Bedeutung
+Wert          | Bedeutung
 ------------- | ---------
 host          | Url des Proxys
 port          | Portnummer
 user          | Username (optional)
 passwordCrypt | Passwort AES-256 verschlüsselt (optional)
+
+### Anpassungen für den _iobroker_
+
+Mit dem Server können auch die Objektliste und ein Pairing-Skript für den _iobroker_ erstellt werden. Um dies generierten Objekte individuell an die _iobroker_-Realisierung anzupassen, können folgende Attribute in der Iobroker-Sektion definiert werden:
+
+Wert                | Bedeutung
+------------------- | ---------
+iobrokerName        | Name, unter dem sich der _iobroker_ beim Server identifiziert (default: IoBroker).
+mqttInterface       | Name des Mqtt-Interface auf der _iobroker_-Seite. Dieser wird der Prefix des Objektnamens (default: mqtt-client.0).
+javascriptInterface | Prefix der generierten Pairing-Objekte (default: javascript.0).
