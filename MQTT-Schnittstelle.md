@@ -90,10 +90,9 @@ Die JSON-Meta-Beschreibung eines Kanalnamens besitzt folgenden Aufbau:
 
 Nähere Beschreibung hierzu [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#descriptions)
 
-### Aktuell definierte Channels
+### Aktuell definierte Channels (Stand 18.08.2020)
 
-(Stand 18.08.2020)
-
+Mit Version 1.03.00 kann man mittels des Servers die Liste vom Programm selber erstellen lassen. Diese ist immer aktuell und an die durch das _base.xml_ vorgebene Anlagenkonfiguration angepasst. Die Erstellung dieser Liste und die Bedeutung der Spalten ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung) beschrieben.
 
 Channel-Name                         | Publish / Subscribe | Einheit | Bemerkungen
 ------------------------------------ | ------------------- | ------- | ----------- 
