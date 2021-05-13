@@ -81,25 +81,54 @@ Das Object _update_ existiert nur für Känale, welche nur über das Gui der Sol
 
 Der Pairing-Skript dient dazu, die bei den beschreibbaren Kanälen vorhandenen _cmnd_- und _data_-Objekte zu "pairen". Ich habe mich dabei von diesem [ioBroker-Forums-Beitrag](https://forum.iobroker.net/topic/13639/solved-wie-werden-widgets-genutzt-wenn-ein-aktor-getrennte-objekte-f%C3%BCr-status-und-aktion-hat/15) inspirieren lassen. Auch sie kann entsprechend angepasst werden. Der Hintergrund für das Pairing ist der, dass die meisten ioBroker-Elemente wie z.B. Schieberegeler für Objekte gedacht sind, welche sowohl eine Lese- als auch Schreibmöglichkeit besitzen.
 
-Durch den Script _solvis_pairing.js_ werden noch die sowohl les- als auch beschreibbaren _.rw_-Objekte erstellt. Es sind folgende Objekte:
+Durch den Script _solvis_pairing.js_ werden noch die sowohl les- als auch beschreibbaren _.rw_-Objekte erstellt. Es sind folgende Objekte (im Maximal-"Ausbau"):
 
-    javascript.0.mySolvis.C04:WarmwasserPumpe.rw  
-    javascript.0.mySolvis.C05:WassertemperaturSoll.rw  
-    javascript.0.mySolvis.C06:Anlagenmodus_HK1.rw  
-    javascript.0.mySolvis.C07:Tagestemperatur_HK1.rw  
-    javascript.0.mySolvis.C08:Nachttemperatur_HK1.rw  
-    javascript.0.mySolvis.C09:TemperaturFeineinstellung_HK1.rw  
-    javascript.0.mySolvis.C10:Raumeinfluss_HK1.rw  
-    javascript.0.mySolvis.C12:Anlagenmodus_HK2.rw  
-    javascript.0.mySolvis.C13:Tagestemperatur_HK2.rw  
-    javascript.0.mySolvis.C14:Nachttemperatur_HK2.rw  
-    javascript.0.mySolvis.C15:TemperaturFeineinstellung_HK2.rw  
-    javascript.0.mySolvis.C16:Raumeinfluss_HK2.rw  
-    javascript.0.mySolvis.C18:Anlagenmodus_HK3.rw  
-    javascript.0.mySolvis.C19:Tagestemperatur_HK3.rw  
-    javascript.0.mySolvis.C20:Nachttemperatur_HK3.rw  
-    javascript.0.mySolvis.C21:TemperaturFeineinstellung_HK3.rw  
-    javascript.0.mySolvis.C22:Raumeinfluss_HK3.rw  
-    javascript.0.mySolvis.C26:Warmwasserzirkulation_Puls.rw  
-    javascript.0.mySolvis.C27:Warmwasserzirkulation_Zeit.rw  
+Objekt-Name|
+-----|
+_javascriptInterface_._id_.C01:StartsBrenner.rw|
+_javascriptInterface_._id_.C02:LaufzeitBrenner.rw|
+_javascriptInterface_._id_.C03:LaufzeitAnforderung2.rw|
+_javascriptInterface_._id_.C04:WarmwasserPumpe.rw|
+_javascriptInterface_._id_.C05:WassertemperaturSoll.rw|
+_javascriptInterface_._id_.C06:Anlagenmodus_HK1.rw|
+_javascriptInterface_._id_.C07:Tagestemperatur_HK1.rw|
+_javascriptInterface_._id_.C08:Nachttemperatur_HK1.rw|
+_javascriptInterface_._id_.C09:TemperaturFeineinstellung_HK1.rw|
+_javascriptInterface_._id_.C10:Raumeinfluss_HK1.rw|
+_javascriptInterface_._id_.C11:Vorlauf_Soll_HK1.rw|
+_javascriptInterface_._id_.C12:Anlagenmodus_HK2.rw|
+_javascriptInterface_._id_.C13:Tagestemperatur_HK2.rw|
+_javascriptInterface_._id_.C14:Nachttemperatur_HK2.rw|
+_javascriptInterface_._id_.C15:TemperaturFeineinstellung_HK2.rw|
+_javascriptInterface_._id_.C16:Raumeinfluss_HK2.rw|
+_javascriptInterface_._id_.C17:Vorlauf_Soll_HK2.rw|
+_javascriptInterface_._id_.C18:Anlagenmodus_HK3.rw|
+_javascriptInterface_._id_.C19:Tagestemperatur_HK3.rw|
+_javascriptInterface_._id_.C20:Nachttemperatur_HK3.rw|
+_javascriptInterface_._id_.C21:TemperaturFeineinstellung_HK3.rw|
+_javascriptInterface_._id_.C22:Raumeinfluss_HK3.rw|
+_javascriptInterface_._id_.C23:Vorlauf_Soll_HK3.rw|
+_javascriptInterface_._id_.C24:LaufzeitSolarpumpe.rw|
+_javascriptInterface_._id_.C25:LaufzeitSolarpumpe2.rw|
+_javascriptInterface_._id_.C26:Warmwasserzirkulation_Puls.rw|
+_javascriptInterface_._id_.C27:Warmwasserzirkulation_Zeit.rw|
+_javascriptInterface_._id_.C28:WW_Pumpe_Min_Laufzeit.rw|
+_javascriptInterface_._id_.C29:WaermemengeWW.rw|
+_javascriptInterface_._id_.C30:WaermemengeSolar.rw|
+_javascriptInterface_._id_.C31:BetriebsartVT_HK1.rw|
+_javascriptInterface_._id_.C32:Steilheit_HK1.rw|
+_javascriptInterface_._id_.C33:Fix_Vorlauf_Tag_HK1.rw|
+_javascriptInterface_._id_.C34:Fix_Vorlauf_Absenk_HK1.rw|
+_javascriptInterface_._id_.C35:Min_Vorlauf_Temp_HK1.rw|
+_javascriptInterface_._id_.C36:BetriebsartVT_HK2.rw|
+_javascriptInterface_._id_.C37:Steilheit_HK2.rw|
+_javascriptInterface_._id_.C38:Fix_Vorlauf_Tag_HK2.rw|
+_javascriptInterface_._id_.C39:Fix_Vorlauf_Absenk_HK2.rw|
+_javascriptInterface_._id_.C40:Min_Vorlauf_Temp_HK2.rw|
+_javascriptInterface_._id_.C41:BetriebsartVT_HK3.rw|
+_javascriptInterface_._id_.C42:Steilheit_HK3.rw|
+_javascriptInterface_._id_.C43:Fix_Vorlauf_Tag_HK3.rw|
+_javascriptInterface_._id_.C44:Fix_Vorlauf_Absenk_HK3.rw|
+_javascriptInterface_._id_.C45:Min_Vorlauf_Temp_HK3.rw|
 
+Je nach Konfiguration gibt es nur ein Subset der gepairten Objekte. 
