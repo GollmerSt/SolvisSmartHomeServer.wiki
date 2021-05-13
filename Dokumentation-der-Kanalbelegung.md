@@ -29,7 +29,7 @@ Id                | Interne Id des Kanals, z.B. A02, S01 ...
 Name              | Name des Kanals (auf SmartHome-Seite), z.B. A02.Pumpe_Warmwasser
 Unit              | Einheit des Messwertes, z.B. °C
 Write             | "true", wen der Kanal auch beschreibbar ist (z.B. bei C05.WassertemperaturSoll)
-MQTT suffix       | Suffix des MQTT-Topics des Kanals. Es handelt es sich dabei um den Topic für das Lesen. Bei einem beschreibbaren Kanal, muss für das Schreiben _data_ durch _cmnd_ erstet werden.
+MQTT suffix       | Suffix des MQTT-Topics des Kanals. Er muss noch durch _.data_ für das Lesen und _.cmnd_ für das Schreiben ergänzt werden.
 Channel type      | Es gibt 3 unterschiedliche Kanaltype, _Measurement_ wird aus dem XML-String regelmäßig gelesen, _Control_ erfordert einen Zugriff auf das Gui der SolvisControl und _Calculation_ sind berechnete Werte, welche teilweise auch mit den _Control_-Werten synchronisiert werden (z.B. Brenner-Laufzeit).
 Buffered          | Bei _false_ werden Werteänderungen des Kanals direkt zum SmartHome-System gesendet, andernfalls gebündelt in einem bestimmten Raster (durch _bufferedInterval_ms_ im _base.xml_ vorgegeben).
 Glitch inhibit    | Da berechnete Werte von mehreren Messwerten abhängig sind und eine ungünstige zeitliche Abfrage zu fehlerhafte Events führen können, ist hier eine Zeit definiert, für die das Signal stabil sein muss, ehe ein Event ausgelöst wird.
