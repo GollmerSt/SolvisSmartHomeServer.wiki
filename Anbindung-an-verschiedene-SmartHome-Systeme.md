@@ -131,4 +131,5 @@ _javascriptInterface_._id_.C43:Fix_Vorlauf_Tag_HK3.rw|
 _javascriptInterface_._id_.C44:Fix_Vorlauf_Absenk_HK3.rw|
 _javascriptInterface_._id_.C45:Min_Vorlauf_Temp_HK3.rw|
 
-Je nach Konfiguration gibt es nur ein Subset der gepairten Objekte. 
+Hierbei ist _javascriptInterface_ das Attribut _javascriptInterface_ aus der Sektion _Iobroker_ und _id_ das Attribut _id_ der Sektion _Unit_ aus der _base.xml_.
+Je nach Konfiguration gibt es nur eine teilmenge der gepairten Objekte.
