@@ -66,3 +66,13 @@ ReadWrite      | Wertet einen Integer-Wert auf dem Gui der SolvisControl per OCR
 Button         | Wertet den Zustand eines Buttons aus (gedrückt/nicht gedrückt). Beim Schreibvorgang wird der Button gedrückt, falls er noch nicht in dem richtigen Zustand ist (z.B. Warmwasserzirkulation-Puls).
 Mode           | Der Mode wird grafisch ermittelt. Im Schreibvorgang wird abhängig zum einzustellenden Mode ein bestimmter Button gedrückt (z.B. Anlagenmodus).
 
+### Die Id der Kanäle 
+
+Die Id der kanalnamen sind durch die Kanäle der Solvis-Anlage vorgegeben. Zusätzlich gibt es noch folgende von SolvisSmarthomeServer selber vorgegeben Ids:
+
+Id  | Bedeutung
+--- | --------------
+Cxx | Aus dem Gui der SolvisControl ermittelte Werte. Teilweise lassen sie sich beschreiben
+Xxx | Aus anderen Kanälen berechnete Werte wie Laufzeiten, Mischerposition0 etc.
+
+
