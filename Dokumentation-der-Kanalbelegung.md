@@ -68,7 +68,7 @@ Mode           | Der Mode wird grafisch ermittelt. Im Schreibvorgang wird abhän
 
 ### Die Id der Kanäle 
 
-Die Id der kanalnamen sind durch die Kanäle der Solvis-Anlage vorgegeben. Zusätzlich gibt es noch folgende von SolvisSmarthomeServer selber vorgegeben Ids:
+Die Id der Kanalnamen sind durch die Solvis-Anlage vorgegeben. Zusätzlich gibt es noch folgende von SolvisSmarthomeServer selber vorgegeben Ids:
 
 Id  | Bedeutung
 --- | --------------
