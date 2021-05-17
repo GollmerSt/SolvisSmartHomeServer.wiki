@@ -21,8 +21,8 @@
         Beispiel:<br/>
           --base-xml=%SOLVIS_SMART_HOME_SERVER_BASE_XML%</td>
 </tr>
-   <td>--channels</td>
-   <td>Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei <i>Appendix\SolvisChannels.csv</i> in das im <i>base.xml</i> angegeben beschreibbare Verzeichnis. 
+   <td>--documentation</td>
+   <td>Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei <i>Appendix\SolvisChannels.csv</i> in das im <i>base.xml</i> angegeben beschreibbare Verzeichnis. Zusätzlich werden die Screen-Ids dokumentiert, welche mit dem Server-Befehl _SelectScreen_ genutzt werden können.
        <br/>Zu beachten:<br/>Der Aufruf dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde,
                             da ein Teil der Konfiguration aus dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
 </tr>
