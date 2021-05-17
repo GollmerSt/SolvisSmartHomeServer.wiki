@@ -52,4 +52,10 @@ Ab Programm-Version Version 01.03.00 erfolgt die Kanalbelegung konfigurationsspe
 Unter Windows erfolgt das durch den Startmenü-Eintrag _CreateCsv_ (die Datei _SolvisChannels.csv_ liegt anschließend im User-Verzeichnis).
 Unter Linux startet man das Makefile mittels `sudo make channelDocumentation` (die Dokumentation wird auf StdOut geschrieben und muss evtl. umgeleitet werden).
 
-Dabei ist zu beachten, dass vorher derLeraning-Vorgang einmal fehlerfrei ausgeführt worden sein muss. Einiges der Konfiguration wird dabei direkt vom Bildschirm abgelesen.
+Dabei ist zu beachten, dass vorher der Learning-Vorgang einmal fehlerfrei ausgeführt worden sein muss. Einiges der Konfiguration wird dabei direkt vom Bildschirm abgelesen.
+
+# Können die Zeiten der GUI-Bedienung an meine Anlage angepasst werden?
+
+Aktuell sind die Zeiten der Gui-Bedienung so eingestellt, dass sie bei den verschiednen Anlagenkonfigurationen sicher funktionieren sollten. Sie sind daher eher zu lang eingestellt, man könnte hier anlagenspezifisch sicher noch optimieren.Es könnte auch sein, dass die Zeiten für bestimmte Anlagen doch zu knapp eingestellt sind.
+
+Man kann die vorgegeben Zeiten Anlagen-spezifisch ändern. Dies erfolgt durch die Sektion _Durations_ in der _base.xml_. Die Beschreibung der verschiedneen Zeiten ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml#anpassung-programm-interner-zeiten-ab-010300) zu finden.
