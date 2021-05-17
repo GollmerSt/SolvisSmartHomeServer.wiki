@@ -2,6 +2,8 @@ Mit Version 1.03.00 sind die Kanalbelungen teilweise konfigurationsabhängig. Di
 
 Aus diesem Grund wird die Kanalbelegung auch nicht mehr in der Wiki aktualisiert, die der Wiki-Angaben (z.B. [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle#aktuell-definierte-channels)) gelten nur bis zur Version 1.02.xx.
 
+Neben der Kanalbelegung wird in der Dokumentation auch die möglichen Screen-Ids aufgelistet, welche mit dem Server-Command _SelectScreen_ angefahren werden können.
+
 ## Erstellung einer Dokumentation
 
 Vor der Erstellung der Dokumentation muss der Server den Learning-Vorgang vollständig abgeschlossen haben, da einige Konfigurationen aus dem GUI der SolvisControl 2 direkt ermittelt werden.
@@ -10,14 +12,14 @@ Vor der Erstellung der Dokumentation muss der Server den Learning-Vorgang vollst
 
 Die Dokumentation der Kanalbelegung erfolgt unter Linux mit Hilfe des Makefiles. Folgender Befehl ist einzugeben:
 
-> `sudo make channelDocumentation`
+> `sudo make documentation`
 
 Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix/SolvisChannels.csv_ in den in _base.xml_ definierten beschreibbaren Pfad geschrieben.
 
 
 ### unter Windows
 
-Die Dokumentation der Kanalbelegung erfolgt unter Windows über den Startmenüpunkt _CreateCsv_. Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix\SolvisChannels.csv_ in den in _base.xml_ definierten beschreibbaren Pfad geschrieben.
+Die Dokumentation der Kanalbelegung erfolgt unter Windows über den Startmenüpunkt _CreateCsv_. Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix\SolvisDocumentation.csv_ in den in _base.xml_ definierten beschreibbaren Pfad geschrieben.
 
 ## Bedeutung der Spalten der CSV-Dokumentation:
 
