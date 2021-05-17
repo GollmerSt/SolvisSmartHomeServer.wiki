@@ -22,7 +22,7 @@
           --base-xml=%SOLVIS_SMART_HOME_SERVER_BASE_XML%</td>
 </tr>
    <td>--documentation</td>
-   <td>Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei <i>Appendix\SolvisChannels.csv</i> in das im <i>base.xml</i> angegeben beschreibbare Verzeichnis. Zusätzlich werden die Screen-Ids dokumentiert, welche mit dem Server-Befehl _SelectScreen_ genutzt werden können.
+   <td>Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei <i>Appendix\SolvisDocumentation.csv</i> in das im <i>base.xml</i> angegeben beschreibbare Verzeichnis. Zusätzlich werden die Screen-Ids dokumentiert, welche mit dem Server-Befehl <i>SelectScreen</i> genutzt werden können.
        <br/>Zu beachten:<br/>Der Aufruf dieser Option ist erst dann möglich, wenn der Learning-Vorgang fehlerfrei abgeschossen wurde,
                             da ein Teil der Konfiguration aus dem GUI ermittelt wird. (Ab 01.03.00)</td><tr>
 </tr>
@@ -41,7 +41,7 @@
 </tr>
 </tr>
    <td>--csvSemicolon</td>
-   <td>Das Separier-Zeichen der Csv-Ausgaben (--channels/--channels_of_all_configurations) ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
+   <td>Das Separier-Zeichen der Csv-Ausgaben (--documentation/--channels_of_all_configurations) ist das Semikolon (Standard: Komma). (Ab 01.03.00) </td><tr>
 </tr>
 <tr>
     <td>--create-task-xml</td>
@@ -153,7 +153,7 @@ uninstallDebugService | Server (im Debug-Mode) ist nicht mehr ein Service des Sy
 update	              | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (auch der FHEM-Client) werden ausgetauscht und der Server wird wieder gestartet
 updateSolvis          | Bei einer neuen Version. Der Service wird dabei gestoppt, die Dateien (**ohne** den FHEM-Clienten) werden ausgetauscht und der Server wird wieder gestartet
 learn                 | Lernmodus des Servers starten. Im Anschluss wird der Service wird der Service wieder gestartet
-channelDocumentation  | Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei _Appendix\SolvisChannels.csv_ in das im _base.xml_ angegeben beschreibbare Verzeichnis. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einige Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
+documentation         | Schreibt die aktuellen Kanaldefinitionen samt Meta-Beschreibung im Csv-Format (Semikolon-separiert) in die Datei _Appendix\SolvisDocumentation.csv_ in das im _base.xml_ angegeben beschreibbare Verzeichnis. Zusätzlich werden die ScreenIds in dieses Csv-File geschrieben, welche vom Server-Befehl _SelectScreen_ genutzt wer4den können. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einige Konfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
 iobroker              | Schreibt die Objektliste und ein Pairing-Skript-Datei in den Ordner _Appendix_ in das im _base.xml_ angegebe beschreibbare Verzeichnis. Vor Aufruf des Makefiles mittels dieser Rule muss ein Learning-Vorgang durchgelaufen sein, da einige notwendigeKonfigurationseinstellungen aus dem GUI der SolvisControl gelesen werden. (Ab 01.03.00)
 foreground            | Server im Vordergrund (nicht als Service) starten
 debug                 | Der Server wird gestartet, wobei die VM mit einer agentlib-Option (Port 10736) gestartet wird. Damit ist Remote-	Debugging des Servers möglich
