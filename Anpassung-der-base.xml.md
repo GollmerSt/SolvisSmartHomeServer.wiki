@@ -43,7 +43,6 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				<tns:Feature id="InteractiveGUIAccess" value="false"/> <!-- false: GUI controlling disabled -->
 				<tns:Feature id="ClockTuning" value="false"/>
 				<tns:Feature id="EquipmentTimeSynchronisation" value="false"/>
-				<tns:Feature id="EquipmentTimeCorrection" value="false" />
 			        <tns:Feature id="UpdateAfterUserAccess" value="false"/>
 				<tns:Feature id="DetectServiceAccess" value="false"/>
 				<tns:Feature id="PowerOffIsServiceAccess" value="false"/>
@@ -66,6 +65,11 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			<tns:ChannelAssignments>
 				<!-- tns:Assignment id="A03" name="A03.Another_Name" unit="%"/ -->
 			</tns:ChannelAssignments>
+
+			<tns:Durations>
+				<!-- <tns:Duration id="ModeChange" time_ms="3500" /> -->
+			</tns:Durations>
+
 		</tns:Unit>
 	</tns:Units>
 
@@ -213,6 +217,30 @@ Die Änderungen der Kanalnamen, welche durche den regulären Ausdruck erfasst we
 
 Wichtig:
 > Die Namen der Kanäle sind in der Schreibweise wie [hier definiert](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Schnittstelle-Server-%E2%80%93-Client#aktuell-definierte-kanalnamen) zu verwenden.
+
+### Anpassung Programm-interner Zeiten (ab 01.03.00)
+
+Die Steuerung der SolvisControl über des Gui erfolgt über die Simulation der Touchs auf dem Bildschirm. Dazu sind bestimmte Zeiten für die Länge des Touches selbst und der Länge der Zeit, wo kein Druck erfolgt in den Steuerfile definiert. Diese sind abhängig von der Art der Bedienung. Diese Zeiten lassen sich über die _base.xml_ in der Sektion _Durartions_ noch modifizieren, wenn man diese an die eigene Anlage noch optimieren will oder manche Zeiten bei einer bestimmten Anlagenkonfiguration möglicherweise nicht ausreichen.
+
+Außerdem lassen sich noch weitere Werte modifizieren.
+
+Für die zu modifizierende Zeit ist ein Duration-Tag mit folgendem Aufbau nötig:
+
+`<tns:Duration id="`_id_`" time_ms="`_time_`" />`
+
+Folgende Tabelle gibt die möglichen Zeiten wieder:
+
+id                  | Default-Zeit [ms] | Bedeutung
+------------------- | ------------ | ----------------------------------
+Standard            | 400          | Die Standard-Zeit für einen Touch.
+Lang                | 5000         | Definiert die Zeit eines langen Touchs, welche die Modifikation einiger Einstellungen (z.B. Tagestemperatur) benötigen.
+ValueChange         | 2000         | Werteänderungen erfolgen in der Regel mit 2 Buttons (aufwärts/abwärts). Nach der  Betätigung (Release), wird diese Zeit bis zum nächsten Touch gewartet.
+ModeChange          | 3000         | Nach einem Mode-Change (Tag/Nacht/WW-Pumpe ein/aus o.ä.) wird diese Zeit bis zum nächsten Touch gewartet.
+WindowChange        | 3500         | Wird durch die Menüs gegangen, ändert sich immer der Fensterinhalt komplett. Dazu wird bis zum nächsten Touch diese Zeit gewartet.
+WindowChangeService | 4500         | In den Installateur-Menüs ist eine längere Wartezeit bis zum nächsten Touch nötig.
+                    |              |
+checkCalculation    | 86400000     | Bestimmte Werte (z.B. Brennerlaufzeiten) werden aus dem Gui ermittelt und dannn genauer weiter gezählt. Bei aktiviertem Feature _EquipmentTimeSynchronisation_ gibt diese Zeit das Intervall vor, wo eine Überprüfung mit dem Wert im Gui erfolgt. Eien bessere Genauigkeit 
+ 
 
 
 ### ChannelAssignments (ab 01.03.00)
