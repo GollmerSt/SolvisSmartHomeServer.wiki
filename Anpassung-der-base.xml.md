@@ -233,7 +233,7 @@ Folgende Tabelle gibt die möglichen Zeiten wieder:
 id                  | Default-Zeit [ms] | Bedeutung
 ------------------- | ------------ | ----------------------------------
 Standard            | 400          | Die Standard-Zeit für einen Touch.
-Lang                | 5000         | Definiert die Zeit eines langen Touchs, welche die Modifikation einiger Einstellungen (z.B. Tagestemperatur) benötigen.
+Long                | 5000         | Definiert die Zeit eines langen Touchs, welche die Modifikation einiger Einstellungen (z.B. Tagestemperatur) benötigen.
 ValueChange         | 2000         | Werteänderungen erfolgen in der Regel mit 2 Buttons (aufwärts/abwärts). Nach der  Betätigung (Release), wird diese Zeit bis zum nächsten Touch gewartet.
 ModeChange          | 3000         | Nach einem Mode-Change (Tag/Nacht/WW-Pumpe ein/aus o.ä.) wird diese Zeit bis zum nächsten Touch gewartet.
 WindowChange        | 3500         | Wird durch die Menüs gegangen, ändert sich immer der Fensterinhalt komplett. Dazu wird bis zum nächsten Touch diese Zeit gewartet.
