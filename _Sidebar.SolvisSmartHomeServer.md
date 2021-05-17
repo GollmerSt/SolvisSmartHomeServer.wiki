@@ -17,7 +17,7 @@
 
 * [Ablauf des Programmes](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms)
 
-* [Dokumentation der Kanalbelegung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung)
+* [Dokumentationsfunktionen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung)
 
 * [Besonderheiten](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten)
   * [Aktualisierung der Gui-Kanäle](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#aktualisierung-der-%C3%BCber-das-gui-der-solviscontrol-gelesenen-kan%C3%A4le)
