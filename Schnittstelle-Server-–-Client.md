@@ -179,21 +179,7 @@ CONTROL       | Werte werden über das GUI bestimmt, meist veränderbar
 ServerCommand | _Name_ ist ein Server-Befehl
 SelectScreen  | _Name_ ist ein Screen-Name der SolvisControl, der fest angewählt wird
 
-Folgende ServerCommand sind aktuell definiert (Stand 9.05.2021):
 
-Name                         | Bedeutung
----------------------------- | -----------
-BACKUP                       | Speichert die aktuell berechneten Werte in die Backup-Datei _measurements.xml_.
-RESTART                      | Startet den SolvisSmartHomeServer neu.
-TERMINATE                    | Beendet den SolvisSmartHomeServer (sollte normalerweise nicht verwendet werden).
-COMMAND_OPTIMIZATION_INHIBIT | Normalerweise wird die Reihenfolge der ausgeführten GUI-Befehle so optimiert, dass kein Bildschirm mehrfach angefahren wird. Diese Optimierung schaltet man mit diesem Befehl ab.
-COMMAND_OPTIMIZATION_ENABLE  | Die obige Optimierung wird wieder aktiviert.
-GUI_COMMANDS_DISABLE         | Mit diesem Befehl wird zeitweilig die GUI-Steuerung deaktiviert. Das ist z.B. dann notwendig, wenn der Service an der Anlage arbeitet. Andernfalls kann er durch die GUI-Betätigungen des Servers irritiert werden.
-GUI_COMMANDS_ENABLE          | Der Server kann wieder auf das GUI der SolvisControl zugreifen.
-SCREEN_RESTORE_INHIBIT       | Nach jedem GUI-Zugriff des Servers wird normalerweise auf den ursprünglich vom User selektierte Bildschirm zurück gegangen. Dieses Verhalten kann mit diesem Befehl verhindert werden.
-SCREEN_RESTORE_ENABLE        | Gegenstück zu SCREEN_RESTORE_INHIBIT
-SERVICE_RESET                | Wurde ein Service-Zugriff erkannt (z.B. Schornsteinfeger), führt der Server 2h keinen GUI-Befehle mehr aus. Mit diesem Befehl kann dieses Verhalten vorzeitig aufgehoben werden.
-UPDATE_CHANNELS              | Sämtliche Channels können mit diesem Befehl aktualisiert werden, welche nur über das GUI gelesen werden können wie z.B. Laufzeiten Brenner, Solarpumpe, Vorlauftemperatur Soll.
 
 ### SOLVIS_STATE
 Dieses Paket sendet der Server an den Client und wird bei jeder Status-Änderung der Anlage versendet. Das Paket hat folgenden Aufbau:
@@ -351,3 +337,40 @@ C38.Min_Vorlauf_Temp_HK2             | rw
 
 #### Anmerkung:
 > Die Kanäle _C*.*_ werden aus dem GUI der SolvisControl2 ermittelt.
+
+### SERVER_COMMAND
+
+Das Smarthome-System kann noch verschiedne Befehle an den Server senden. Sie haben Einfluss auf den weiteren Ablauf. Das vom Client zu sendende JSON-Paket besitzt folgenden Aufbau:
+
+```JSON
+{"SERVER_COMMAND":{"Command": "String"}}
+```
+
+_String_ ist der eigentliche Server-Befehl. Folgende sind aktuell definiert (Stand 17.05.2021):
+
+Name                         | Bedeutung
+---------------------------- | -----------
+BACKUP                       | Speichert die aktuell berechneten Werte in die Backup-Datei _measurements.xml_.
+RESTART                      | Startet den SolvisSmartHomeServer neu.
+TERMINATE                    | Beendet den SolvisSmartHomeServer (sollte normalerweise nicht verwendet werden).
+COMMAND_OPTIMIZATION_INHIBIT | Normalerweise wird die Reihenfolge der ausgeführten GUI-Befehle so optimiert, dass kein Bildschirm mehrfach angefahren wird. Diese Optimierung schaltet man mit diesem Befehl ab.
+COMMAND_OPTIMIZATION_ENABLE  | Die obige Optimierung wird wieder aktiviert.
+GUI_COMMANDS_DISABLE         | Mit diesem Befehl wird zeitweilig die GUI-Steuerung deaktiviert. Das ist z.B. dann notwendig, wenn der Service an der Anlage arbeitet. Andernfalls kann er durch die GUI-Betätigungen des Servers irritiert werden.
+GUI_COMMANDS_ENABLE          | Der Server kann wieder auf das GUI der SolvisControl zugreifen.
+SCREEN_RESTORE_INHIBIT       | Nach jedem GUI-Zugriff des Servers wird normalerweise auf den ursprünglich vom User selektierte Bildschirm zurück gegangen. Dieses Verhalten kann mit diesem Befehl verhindert werden.
+SCREEN_RESTORE_ENABLE        | Gegenstück zu SCREEN_RESTORE_INHIBIT
+SERVICE_RESET                | Wurde ein Service-Zugriff erkannt (z.B. Schornsteinfeger), führt der Server 2h keinen GUI-Befehle mehr aus. Mit diesem Befehl kann dieses Verhalten vorzeitig aufgehoben werden.
+UPDATE_CHANNELS              | Sämtliche Channels können mit diesem Befehl aktualisiert werden, welche nur über das GUI gelesen werden können wie z.B. Laufzeiten Brenner, Solarpumpe, Vorlauftemperatur Soll.
+
+### SELECT_SCREEN
+
+Normalerweise wird vor Ausführung eines Gui-Befehls der aktuell auf der SolvisControl 2 dargestellte Bildschirm bestimmt und gemerkt. Nach Ausführung des Gui-Befehls wird zu diesem dann wieder zurückgegangen. Will man dieses Verhalten nicht haben, kann man es entweder mit dem Server-Command _SCREEN_RESTORE_INHIBIT_ deaktivieren oder man bestimmt einen bestimmten Bildschirm, welcher entweder nach einem Gui-Befehl oder nach einem Anwenderzugriff angefahren werden soll. Letztres erfolgt durch den Befehl _SELECT_SCREEN_. Das vom Client zu sendende JSON-Paket besitzt folgenden Aufbau:
+
+```JSON
+
+{"SELECT_SCREEN":{"Screen": "String"}}
+```
+
+_String_ ist der dann Bildschirm im Ruhezustand immer angefahren wird.
+
+Wird als _String_ der Wert _NONE_ gesendet, wird dieses Verhalten wieder deaktiviert.
