@@ -64,6 +64,7 @@ Die JSON-Beschreibung der Screen-Namen sieht folgendermaßen aus (bei einem Heiz
 Folgende Unit-spezifische Topics existieren:
 
 Topic                             | Richtung (Server-bezogen) | Bedeutung / Werte
+--------------------------------- | ------------------------- | --------------------------------
 prefix/unit/status                | publish                   | Status der Unit (POWER_OFF, REMOTE_CONNECTED, SOLVIS_CONNECTED, SOLVIS_DISCONNECTED, ERROR)
 prefix/unit/human_access          | publish                   | none, user, service
 prefix/unit/channel/meta          | publish                   | JSON-Meta-Beschreibung des Kanals
