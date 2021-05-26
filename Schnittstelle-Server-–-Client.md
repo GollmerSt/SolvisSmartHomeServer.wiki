@@ -133,7 +133,11 @@ Nach dem Aufbau der Verbindung über CONNECT liefert der Server das Descriptions
 		"Step":			float,
 		"IncrementChange":	float,
 		"ChangedIncrement":	float,
-		"Modes": 		["mode1","mode2", …, "moden"]
+		"Modes": 		[
+                                           {"Name":"mode1", "Handling": "handling"},
+                                           {"Name":"mode2", "Handling": "handling"},
+                                             …
+                                        ]
 		},
 	"Name 2":…………………………
 	}
@@ -165,9 +169,16 @@ Bei einer Beschreibung eines Modes (z.B. WW-Pumpe, Anlagenmodus) gibt es dann no
 
 Schlüssel | Bedeutung
 --------- | -----------
-Modes     | Array mit den verschieden Mode-Werten
+Modes     | Array mit den verschieden Mode-Objecten
 
-Die meisten Schlüssel sind optional, nur die Schlüssel _Writeable_ und _Type_ müssen immer vorhanden sein. Nur wenn der Wert beschreibbar ist, existiert die Beschreibung der Wertemenge oder der Modes.
+Ein Mode-Object besitz folgende Schlüssel:
+
+Schlüssel | Bedeutung
+--------- | -----------
+Name      | Name des Modes
+Handling  | Kann die Werte READ, WRITE und BOTH annehmen und bestimmt, ob der Mode nur gelesen, nur geschrieben oder sowohl geschrieben als auch gelesen werden kann.
+
+Die meisten Schlüssel sind optional, nur die Schlüssel _Writeable_ und _Type_ müssen immer vorhanden sein. Nur wenn der Wert beschreibbar ist, existiert die Beschreibung der Wertemenge.
 
 Folgende Typen sind aktuell definiert:
 
