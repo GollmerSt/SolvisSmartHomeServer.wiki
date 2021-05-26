@@ -1,6 +1,6 @@
 Die Kommunikation zwischen Server und Client basiert auf JSON.
 
-Stand: 12.03.2021, Format-Version: 02.00
+Stand: 26.05.2021, Format-Version: 03.00
 
 ## Strukturen und Abläufe der Server-Client-Schnittstelle
 
