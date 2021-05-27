@@ -176,7 +176,7 @@ Ein Mode-Object besitz folgende Schlüssel:
 Schlüssel | Bedeutung
 --------- | -----------
 Name      | Name des Modes
-Handling  | Kann die Werte READ, WRITE und BOTH annehmen und bestimmt, ob der Mode nur gelesen, nur geschrieben oder sowohl geschrieben als auch gelesen werden kann.
+Handling  | Kann die Werte RO, WO und RW annehmen und bestimmt, ob der Mode nur gelesen, nur geschrieben oder sowohl geschrieben als auch gelesen werden kann.
 
 Die meisten Schlüssel sind optional, nur die Schlüssel _Writeable_ und _Type_ müssen immer vorhanden sein. Nur wenn der Wert beschreibbar ist, existiert die Beschreibung der Wertemenge.
 
