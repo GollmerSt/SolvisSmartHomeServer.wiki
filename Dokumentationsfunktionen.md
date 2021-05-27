@@ -46,7 +46,7 @@ Least             | Dieser Wert definiert den Minimalwert in dem Gui der SolvisC
 Most              | Dieser Wert definiert den Maximalwert in dem Gui der SolvisControl im Schreibfall für den Kanal.
 Increment change  | Bei bestimmten Kanälen ändert sich die Schrittweite im Gui der SolvisControl von einem bestimmten Wert an. _Increment change_ gibt in diesen Fällen den Wert vor, an dem die Schrittweite gewechselt wird.
 Changed increment | Schrittweite oberhalb des durch _Increment change_ vorgegeben Wertes im Gui der SolvisControl.
-Modes             | Mögliche Modes des Kanals, jeweils getrennt durch \|.
+Modes             | Mögliche Modes des Kanals, jeweils getrennt durch "\|". Zu jedem Modewert wird in Klammern die Art der Verwendung dokumentiert. Bei werden welche nur gelesen werden können (GET/subscribe), stehtdahinter "(ro)". Bei Werten, welche nur geschrieben werden könne (SET/publish), steht dahinter "(wo)". Bei denen, welche sowohl gelesen als auch geschrieben werden können, steht dort "(rw)". "subscribe" und "publish" bezieht sich auf die Seite des Smarthome-Systems.
 Alias             | Werte für Berechnungen müssen - je nach Konfiguartion - von unterschiedlichen Kanälen gelesen werden. Die Zuordnung erfolgt dabei über einen Alias-Namen.
 
 ### Spalte _Strategy_
