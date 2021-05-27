@@ -62,7 +62,7 @@ Man kann die vorgegeben Zeiten Anlagen-spezifisch ändern. Dies erfolgt durch di
 
 # Die Anlage geht selbständig in den Installateur-Mode, kann man das abstellen?
 
-Geht die Anlage selbstständig in den installateur-Mode, so wurde in der _base.xml_-Datei das Feature _Admin_ gesetzt. Nur dann werden auch einige Werte aus diesem Mode geholt, welche für bestimmte Kanäle oder zur Optimierung genutzt werden. Der SolvisSmarthomeServer ist aber auch ohne diese Werte nutzbar.
+Geht die Anlage selbstständig in den Installateur-Mode, so wurde in der _base.xml_-Datei das Feature _Admin_ gesetzt. Nur dann werden auch einige Werte aus diesem Mode geholt, welche für bestimmte Kanäle oder zur Optimierung genutzt werden. Der SolvisSmarthomeServer ist aber auch ohne diese Werte nutzbar.
 
 Wird das Feature _Admin_ gelöscht oder auf _false_ gesetzt, sollte die Anlage nicht mehr selbständig in den Installateur-Mode wechseln.
 
