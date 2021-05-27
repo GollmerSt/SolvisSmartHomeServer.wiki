@@ -56,6 +56,13 @@ Dabei ist zu beachten, dass vorher der Learning-Vorgang einmal fehlerfrei ausgef
 
 # Können die Zeiten der GUI-Bedienung an meine Anlage angepasst werden?
 
-Aktuell sind die Zeiten der Gui-Bedienung so eingestellt, dass sie bei den verschiednen Anlagenkonfigurationen sicher funktionieren sollten. Sie sind daher eher zu lang eingestellt, man könnte hier anlagenspezifisch sicher noch optimieren.Es könnte auch sein, dass die Zeiten für bestimmte Anlagen doch zu knapp eingestellt sind.
+Aktuell sind die Zeiten der Gui-Bedienung so eingestellt, dass sie bei den verschiedenen Anlagenkonfigurationen sicher funktionieren sollten. Sie sind daher eher zu lang eingestellt, man könnte hier anlagenspezifisch sicher noch optimieren.Es könnte auch sein, dass die Zeiten für bestimmte Anlagen doch zu knapp eingestellt sind.
 
 Man kann die vorgegeben Zeiten Anlagen-spezifisch ändern. Dies erfolgt durch die Sektion _Durations_ in der _base.xml_. Die Beschreibung der verschiedneen Zeiten ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml#anpassung-programm-interner-zeiten-ab-010300) zu finden.
+
+# Die Anlage geht selbständig in den Installateur-Mode, kann man das abstellen?
+
+Geht die Anlage selbstständig in den installateur-Mode, so wurde in der _base.xml_-Datei das Feature _Admin_ gesetzt. Nur dann werden auch einige Werte aus diesem Mode geholt, welche für bestimmte Kanäle oder zur Optimierung genutzt werden. Der SolvisSmarthomeServer ist aber auch ohne diese Werte nutzbar.
+
+Wird das Feature _Admin_ gelöscht oder auf _false_ gesetzt, sollte die Anlage nicht mehr selbständig in den Installateur-Mode wechseln.
+
