@@ -41,6 +41,8 @@ Diese Meldung erschein dann, wenn man die `control.xml` bearbeitet hat, welche i
 
 Besser ist es natürlich, wenn der Anwender seine Ergänzung der Community zur Verfügung stellt, z.B.  auf GitHub als Issue oder gar in einem Branch mit Pull-Request.
 
+Es gib noch einige wenige andere Fälle, bei denen diese Meldung entsteht. Diese kann man ignorieren, wenn man sich sicher ist, dass man keine eigenen Änderungen an der control.xml ausgeführt hat.
+
 # Nach einem Update ist der Zugriff vom Smart-Home-System erst nach ca. 5 Minuten möglich
 
 Bei einer neuen Versioen des SolvisSmartHomeServers wurde meist die zentrale Steuerdatei _control.xml_ verändert. Dadurch ist beim ersten Programmstart mit der neuen Version ein Learning erforderlich, das seit der Version 1.2.1 automatisch angestoßen wird. Ein Zugriff vom Smart-Home-System ist erst nach dem vollständigen Durchlauf des Learnings möglich. Das dauert ca. 5 Minuten.
