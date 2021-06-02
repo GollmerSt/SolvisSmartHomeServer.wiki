@@ -20,6 +20,8 @@
 * [Dokumentationsfunktionen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentationsfunktionen)
 
 * [Besonderheiten](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten)
+  * [Das Admin-Feature](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#das-admin-feature)
+  * [Nachheizen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#nachheizen)
   * [Aktualisierung der Gui-Kanäle](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#aktualisierung-der-%C3%BCber-das-gui-der-solviscontrol-gelesenen-kan%C3%A4le)
 
 * [Entwicklungsumgebung](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Aufbau-der-Entwicklungsumgebung)
