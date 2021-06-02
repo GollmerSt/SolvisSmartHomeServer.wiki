@@ -69,6 +69,9 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 			<tns:Durations>
 				<!-- <tns:Duration id="ModeChange" time_ms="3500" /> -->
 			</tns:Durations>
+			<tns:FixChannelValues>
+				<!-- tns:ChannelValue id="C47.Puffer_dT_Start" value="12" -->
+			</tns:FixChannelValues>
 
 		</tns:Unit>
 	</tns:Units>
@@ -246,9 +249,17 @@ checkCalculation    | 86400000     | Bestimmte Werte (z.B. Brennerlaufzeiten) we
 ### ChannelAssignments (ab 01.03.00)
 Durch diese Sektion können noch die Kanalnamen und optional deren Einheiten den eigenen Wünschen angepasst werden. Für jeden zu ändernden Kanal ist ein Assignment-Tag mit folgendem Aufbau zu definieren:
 
-`<tns:Assignment id="`_Id_`" name="`_Kanalname_`" unit="`_Unit_`">`
+`<tns:Assignment id="`_Id_`" name="`_Kanalname_`" unit="`_Unit_`"/>`
 
 Hierbei ist die _Id_ der Präfix des zu ändernden Kanalnamens, z.B. A01, S01 etc., _Kanalname_ der neue Name des Kanals und _Unit_ die Einheit. Das Attribut _unit_ ist optional.
+
+### FixChannelValues (ab 01.04.00)
+
+Durch diese Sektion können Kanäle mit bestimmten Werten vorbelegt werden. Aktuell sinnvoll (Stand 2.6.2021) ist es nur für den Kanal _C47.Puffer_dT_Start_. Näheres siehe unter [Nachheizen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#nachheizen). Mit folgendem Tag kann dann ein bestimmter Wert für einen Kanal definiert werden:
+
+`<tns:ChannelValue id="`_Id_`" value="`_Wert_`"/>`
+
+Hierbei ist die _Id_ der Kanalnamee, z.B. "C47.Puffer_dT_Start", _Wert_ der Wert, mit dem der Kanl vorbelegt wird.
 
 ### Anpassungen für eine Anlagen-Störungs-Mail
 
