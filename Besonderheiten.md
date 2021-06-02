@@ -15,11 +15,21 @@ Diese Werte des Installateur-Bereichs werden nur dann behandelt, wenn das Admin-
 
 ## Nachheizen
 
-Der SmartHomeServer erlaubt ab Version 1.4 auch das Nutzen des Nachheizens für Warmwasser. Das Nachheizen kann durch den Kanal _C46.WarmwasserNachheizen_ angestoßen werden. Dazu ist er auf den Wert `heating ` zu setzen. Als Rückmeldung erhält das das Smarthome-System folgende drei Werte.
+Der SmartHomeServer erlaubt ab Version 1.4 auch das Nutzen des Nachheizens für Warmwasser. Das Nachheizen kann durch den Kanal _C46.WarmwasserNachheizen_ angestoßen werden. Der Name bezieht sich auf die Server-Client-Schnittstelle. Bei Verwendung der MQTT-Schnittstelle ist im Topic der Name _C46:WarmwasserNachheizen_ zu verwenden.
+
+Der Server greift dabei auf folgenden Screen der SolvisControl zu:
+
+![Wasser](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Hierarchie/2%20Wasser.png)
+
+Er überprüft auch, ob nach dem Touch auf den Nachheizen-Button entweder das Aktiv-Symbol ausgefüllt wird oder folgender Screen erscheint:
+
+![Nachheizen nicht erforderlich!](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Hierarchie/2%20Wasser/Nachheizen%20nicht%20erforderlich.png)
+
+Um das Nachheizen vom Smarthome-System anzustoßen, ist der Kanal _C46.WarmwasserNachheizen_ auf den Wert `heating ` zu setzen, andere Werte sind nicht möglich. Als Rückmeldung erhält das das Smarthome-System folgende drei Werte.
 
 Wert         | Bedeutung
 ------------ | ----
-heating      | Das nachheizen läuft
+heating      | Das Nachheizen läuft
 not_required | Das Nachheizen ist nicht erfoderlich
 off          | Das Nachheizen ist beendet.
 
@@ -32,9 +42,11 @@ Um ein unnötiges Ansteuern der SolvisControl 2 zu vermeiden, untersucht der Ser
 
 1. Ist in der _base.xml_ das Admin-Feature auf true gesetzt, liest der Solvis-Server diesen Wert selbstständig aus dem Installateur-Bereich.
 1. Der Anwender ermittelt diesen Wert selber aus dem Installateur-Bereich und trägt es in den _FixChannelValues_-Bereich der _base.xml_-datei ein.
-1. Der Anwender verzichtet darauf. Dann erfolgt doch ein Zugriff auf den Warmwasser-Screen und der Button _Nachheizen_ wird gedrückt. Anschließend untersucht der Server, ob der Kreis Nachheiz-Symbol augefüllt wird oder der Screen _Nachheizen nicht erforderlich_ erscheint. Entsprechend werden die obigen Werte an das Smarthom-System zurück gemeldet.
+1. Der Anwender verzichtet darauf. Dann erfolgt doch ein Zugriff auf den Warmwasser-Screen und der Button _Nachheizen_ wird gedrückt. Anschließend untersucht der Server, ob der Kreis des Aktiv-Symbol augefüllt wird oder der Screen _Nachheizen nicht erforderlich_ erscheint. Entsprechend werden die obigen Werte an das Smarthom-System zurück gemeldet.
 
-Prinzipiel funktioniert das Monitoring des Nachheizen auch dann, wenn es über die SolvisControl 2 oder über das WebInterface angestoßen wurde. Da nach einen manuellem Eingrif der Server erstmal 5 Minuten (in _base.xml_ definiert, Attribut: `releaseBlockingAfterUserAccess_ms` ) wartet, kann es sein, dass der Server von einem manuellen über die SolvisControl angestoßenen Nachheizen nichts mitbekommt. Wer das vernünftig monitoren will, sollte daher das Nachheizen immer vom Smarthome-System anstoßen. Einen andere Möglichkeit wäre das reduzierne der Zeit `releaseBlockingAfterUserAccess_ms` in der _base.xml_. Aber auch das ist nicht ideal, da der Server erstmal sämtliche beschreibbaren Werte holt, die der Anwender verändert haben könnte. Und das dauert eine Weile.
+Nachdem das Nachheizen angestoßen wurde, fragt der Server solange wiederholt den obigen Screen ab, bis das Aktiv-Symbol wieder einen nicht ausgefüllten Kreis darstellt, also das Nachheizen beendet ist. Das wird durch den Wert _off_ an das Smarthome-System gemeldet.
+
+Prinzipiel funktioniert das Monitoring des Nachheizen auch dann, wenn es direkt über die SolvisControl 2 oder über das Solvis-WebInterface angestoßen wurde. Da nach einen manuellem Eingrif der Server erstmal 5 Minuten (in _base.xml_ definiert, Attribut: `releaseBlockingAfterUserAccess_ms` ) wartet, kann es sein, dass der Server von einem manuellen über die SolvisControl angestoßenen Nachheizen nichts mitbekommt. Wer das vernünftig monitoren will, sollte daher das Nachheizen immer vom Smarthome-System anstoßen. Eine andere Möglichkeit wäre das Reduzieren der Zeit `releaseBlockingAfterUserAccess_ms` in der _base.xml_. Aber auch das ist nicht ideal, da der Server erstmal sämtliche beschreibbaren Werte holt, die der Anwender verändert haben könnte (siehe auch [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten/_edit#nach-einem-anwenderzugriff-auf-die-solviscontrol)). Und das dauert eine Weile.
 
 ## Aktualisierung der über das Gui der SolvisControl gelesenen Kanäle
 
