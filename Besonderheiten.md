@@ -29,8 +29,8 @@ Um das Nachheizen vom Smarthome-System anzustoßen, ist der Kanal _C46.Warmwasse
 
 Wert         | Bedeutung
 ------------ | ----
-heating      | Das Nachheizen läuft
-not_required | Das Nachheizen ist nicht erfoderlich
+heating      | Das Nachheizen läuft.
+not_required | Das Nachheizen ist nicht erfoderlich.  Nach ca. 30s wechselt der Kanal dann wieder in den _off_- Zustand.
 off          | Das Nachheizen ist beendet.
 
 Ein vorzeitiges Beenden ist von der Solvis-Anlage nicht vorgesehen und wird daher nicht unterstützt. Prinzipiell kann man den Nachheizmodus verlassen, indem man die WW-Solltemperatur (C05.WassertemperaturSoll) erst auf einen niedrigen Wert setzt und nach Beenden des Nachheizens (C46.WarmwasserNachheizen -> off) wieder auf den ursprünglichen Wert zurück setzt. Dise Möglcihkeit wird vom Server jedoch nicht angeboten, da man sie - bei Bedarf - im Smarthome-System realisieren kann.
