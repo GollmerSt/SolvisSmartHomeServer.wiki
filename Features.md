@@ -2,6 +2,7 @@ Der neue Server bietet folgende Features:
 * Auslesen der Messwerte der Sensoren
 * Einstellung der Anlagenparameter wie Temperatur-Sollwerte, Raumabhängigkeiten etc.
 * Monitoring der Solvis-Uhr und mit entsprechender Nachjustierung.
+* Unterstützung des WW-Nachheizens. Das Ende des Nachheizens wird beobachtet und entsprechend an das Smarthome-System gemeldet.
 * Es werden Anwender und Service-Zugriffe auf den Touchscreen der SolvisControl erkannt und nach beenden die möglicherweise veränderten Anlagenparameter wieder erneut gelesen. Für Service-/normaler Anwender existieren unterschiedliche Wartezeiten, ehe dieser Vorgang abläuft.
 Das gleiche erfolgt auch nach einem Einschalten der Anlage.
 * Anbindung über MQTT, damit ist das System in SmartHome-Systeme ohne speziellen Client möglich. Voraussetzung ist nur eine MQTT-Schnittstelle(-Erweiterung) im SmartHome-System.
