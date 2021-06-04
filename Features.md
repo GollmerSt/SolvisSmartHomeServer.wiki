@@ -1,6 +1,7 @@
 Der neue Server bietet folgende Features:
 * Auslesen der Messwerte der Sensoren
-* Einstellung der Anlagenparameter wie Temperatur-Sollwerte, Raumabhängigkeiten etc.
+* Einstellung der Anlagenparameter wie Temperatur-Sollwerte, Raumabhängigkeiten etc. über das Gui der SolvisControl 2
+* Das Einstellen und Auslesen der Anlagenparameter über das Gui der SolvisControl2 erfolgt gepuffert, d.h. auf die Ausführung eines Befehls, der auf das Gui der SolvisControl 2 zugreift, muss nicht gewartet werden. Es gibt Status-Meldungen an das Smarthome-System, welche anzeigen, ob die Gui-Befehle ausgeführt werden oder beendet wurden.
 * Monitoring der Solvis-Uhr und mit entsprechender Nachjustierung.
 * Unterstützung des WW-Nachheizens. Das Ende des Nachheizens wird beobachtet und entsprechend an das Smarthome-System gemeldet.
 * Es werden Anwender und Service-Zugriffe auf den Touchscreen der SolvisControl erkannt und nach beenden die möglicherweise veränderten Anlagenparameter wieder erneut gelesen. Für Service-/normaler Anwender existieren unterschiedliche Wartezeiten, ehe dieser Vorgang abläuft.
