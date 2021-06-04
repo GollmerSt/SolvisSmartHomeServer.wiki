@@ -106,9 +106,12 @@ CLIENT_UNKNOW           | Reconnect mit unbekannterClient-Id wurde versucht.
 CONNECTION_NOT_POSSIBLE | Verbindung zur Solvis-Anlage nicht möglich.
 COMMAND_ERROR           | Vom Client wurde ein unbekannter Befehl gesendet.
 ALIVE                   | Zur Alive-Überwachung, sendet der Server, wenn er 2 min lang keine Daten gesendet hat. 
-USER_ACCESS_DETECTED    | Eine Anwender-Bedienung der Solvis-Anlage erkannt, **nur bis Version 01.02.10, Format 1.xx**
-SERVICE_ACCESS_DETECTED | Eine Wartungs-Bedienung der Solvis-Anlage erkannt, **nur bis Version 01.02.10, Format 1.xx**
-HUMAN_ACCESS_FINISHED   | Manuelle Bedienung der Solvis-Anlage beendet, **nur bis Version 01.02.10, Format 1.xx**
+USER_ACCESS_DETECTED    | Eine Anwender-Bedienung der Solvis-Anlage erkannt, **nur bis Version 01.02.10, Format 1.xx**.
+SERVICE_ACCESS_DETECTED | Eine Wartungs-Bedienung der Solvis-Anlage erkannt, **nur bis Version 01.02.10, Format 1.xx**.
+CONTROL_WRITE_ONGOING   | Es befindet sich noch mindestens ein Schreib-Kommando (Veränderung eines Anlagenparameters) in der Gui-Ausführungs-Queue.
+CONTROL_READ_ONGOING    | Es befindet sich noch mindestens ein Lese-Kommando (Auslesen eines Anlagenparameters) in der Gui-Ausführungs-Queue.
+CONTROL_FINISHED        | Die Gui-Ausführungs-Queue ist leer, sämliche Commandos wurden ausgeführt.
+HUMAN_ACCESS_FINISHED   | Manuelle Bedienung der Solvis-Anlage beendet, **nur bis Version 01.02.10, Format 1.xx**.
 
 Die Status USER_ACCESS_DETECTED, SERVICE_ACCESS_DETECTED und HUMAN_ACCESS_FINISHED sind ab Version 01.02.11 (ab Format-Version 2.00) 
 im SOLVIS_STATE zu finden. CONNECTION_STATE soll nur etwas über die Verbindung zwischen Server und Client etwas aussagen. Daher war einen Bereinigung notwendig.
