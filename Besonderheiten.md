@@ -58,6 +58,8 @@ Da der Aufwand der Aktualisierung dieser Kanäle recht hoch ist (es muss durch v
 
 Wird über das Smarthome-System ein Gui-Kanal modifiziert, werden automatisch auch die Gui-Kanäle aktualisiert, welche im Bildschirm des zu schreibenden Kanals sich mit befinden. Dies erfolgt im Anschluss an den Schreibvorgang. Hat also der Schreibvorgang Einfluss auf einen nur zu lesenden Gui-Kanals (z.B. Raumeinfluss/Sollwert Vorlauftemperatur), so erkennt man gleich dessen Einfluss im aktualisierten Kanal.
 
+Bei besonderen Kanälen erfolgt selbst bei einen Schreiben kein Zugriff zum Gui, und zwar man das Ergebnis des Schreibens schon aus den Anlagenparametern voraussehen kann und es nicht erforderlich ist, dass die Solvis-Anlage auf dieses Ergebnis reagiert. Aktuelle betrifft das nur einen einzigen Kanal und zwar _C46.WarmwasserNachheizen_. Hier kann man aus den vorhandnen ständig durch den XML-String gemonitorten Anlagenparametern das Ergebnis vorausberchnen, wenn ein Nachheizen gar nicht notwendig ist. Erst wenn ein wirlich notwendig ist, erfolgt der Zugriff auf das Gui und stößt das Nachheizen an.
+
 #### Nach einem Anwenderzugriff auf die SolvisControl
 
 Der Server bzw. das Smarthome-System muss mitbekommen, wenn der Anwender einen Wert direkt über die SolvisControl (oder per SolvisRemote per Browser) modifiziert. Dazu wird ständig der Bildschirm der SolvisControl überwacht, erfolgt dabei einen Änderung, welche nicht vom Server veranlasst wurde, liegt ein Anwender-Zugriff vor.
@@ -89,3 +91,21 @@ Unter FHEM verwendet man dazu den Befehl `GET deviceName Kanalname`
 
 Das gleiche erreicht man über die MQTT-Schnittstelle, indem man einen beliebigen Wert (auch null) an den Topic "_prefix_/_client_/_unit_/_channel_/update" sendet (publish). Das wird bei der Beschreibung der MQTT-Schnittstelle etwas genauer beschrieben. Sie ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle#unit-spezifische-topics]) zu finden.
 
+
+#### Erkennung des Abschlusses des Auslesens/Beschreibens der Gui-Kanale
+
+Das Auslesen/Beschreiben erfolgt intern über einen Command-Queue.  Man kan daher also schon andere Kanalwerte auslesen/verändern, ehe ein solcher Befehl abgeschlossen ist. In manchen Fällen ist es erforderlich, dass auf der Smarthomeseite etwas weiteres angestoßen werden muss, wenn das Auslesen/Beschreiben eines bestimmten Werte abgeschliossen ist oder wenn alle in der Queue befindlichen Commands abgearbeitet sind.
+
+Es wird daher - im Gegensatz zu den anderen Kanälen - immer der geschrieben/gelesene Wert zurückgegeben, auch dann wenn sich der Wert gar nicht verändert hat. Auf diese Weise erkennt das Smarthome-System, dass die Gui-Bearbeitun abgeschlossen ist.
+
+Zusätzlich wird das Ende des Abarbeitung der gesamten Queue in dem SolvisStatus zurückgemeldet. Dazu gibt es folgende SolvisStatus:
+
+SolvisStatus          | Bedeutung
+--------------------- | --------------
+CONTROL_FINISHED      | Die Queue ist abgearbeitet.
+CONTROL_READ_ONGOING  | Es befindet sich noch mindestens ein lesender Zugriff in der Queue.
+CONTROL_WRITE_ONGOING | Es befindet sich noch mindestens ein schreibender Zugriff in der Queue.
+
+Anmerkung:
+
+Es gibt keinen Status, der Anzeigt, dass es sowohl lesende als auch schreibende Zugriffe in der Queue gibt. Aus meiner Sicht ist das unnötig, da ein Schreibender Zugriff immer vorrangig ist. Ob sich noch lesnde Befehle in der Queue befinden, ist aus meiner Sicht in diesem Fall belanglos. Wenn sämtliche schreibenden Befehle ausgeführt wurde und es befinden sich noch lesende in der Queue, wird der Status CONTROL_READ_ONGOING an das Smarthome-System gesendet.
