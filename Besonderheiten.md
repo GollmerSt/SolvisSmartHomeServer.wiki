@@ -7,11 +7,11 @@ Kanalname                | Zugriffsart | Beschreibung
 C35.Min_Vorlauf_Temp_HK1 | read/write  | Minimale Vorlauftemperatur Heizkreis 1
 C40.Min_Vorlauf_Temp_HK2 | read/write  | Minimale Vorlauftemperatur Heizkreis 2
 C45.Min_Vorlauf_Temp_HK3 | read/write  | Minimale Vorlauftemperatur Heizkreis 3
-C47.Puffer_dT_Start      | read only   | Maximale Differenztemperatur zwischen oberer Heizungspuffer-Temperatur und dem WW-Sollwert, bei dem dem das Nachheizen für das WW startet
+C47.Puffer_dT_Start      | read only   | Maximale Differenztemperatur zwischen oberer Heizungspuffer-Temperatur und dem WW-Sollwert, bei dem das Nachheizen für das WW startet
 
 Werden noch weitere Werte gewünscht, meldet Euch.
 
-Diese Werte des Installateur-Bereichs werden nur dann behandelt, wenn das Admin-Feature in der _base.xml_-Datei auf dem Wert _true_ steht. Ist es in der _base.xml_ nicht definiert oder steht es auf dem Wert _false_, so wird verhindert, dass der Server den Installateur-Berich ansteuert..
+Diese Werte des Installateur-Bereichs werden nur dann behandelt, wenn das Admin-Feature in der _base.xml_-Datei auf dem Wert _true_ steht. Ist es in der _base.xml_ nicht definiert oder steht es auf dem Wert _false_, so wird verhindert, dass der Server den Installateur-Bereich ansteuert.
 
 ## Nachheizen
 
@@ -25,28 +25,28 @@ Er überprüft auch, ob nach dem Touch auf den Nachheizen-Button entweder das Ak
 
 ![Nachheizen nicht erforderlich!](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Hierarchie/2%20Wasser/Nachheizen%20nicht%20erforderlich.png)
 
-Um das Nachheizen vom Smarthome-System anzustoßen, ist der Kanal _C46.WarmwasserNachheizen_ auf den Wert `heating ` zu setzen, andere Werte sind nicht möglich. Als Rückmeldung erhält das das Smarthome-System folgende drei Werte.
+Um das Nachheizen vom Smarthome-System anzustoßen, ist der Kanal _C46.WarmwasserNachheizen_ auf den Wert `heating ` zu setzen, andere Werte sind nicht möglich. Als Rückmeldung erhält das Smarthome-System einer der folgenden drei Werte.
 
 Wert         | Bedeutung
 ------------ | ----
 heating      | Das Nachheizen läuft.
-not_required | Das Nachheizen ist nicht erfoderlich.  Nach ca. 30s wechselt der Kanal dann wieder in den _off_- Zustand.
+not_required | Das Nachheizen ist nicht erforderlich.  Nach ca. 30s wechselt der Kanal dann wieder in den _off_- Zustand.
 off          | Das Nachheizen ist beendet.
 
-Ein vorzeitiges Beenden ist von der Solvis-Anlage nicht vorgesehen und wird daher nicht unterstützt. Prinzipiell kann man den Nachheizmodus verlassen, indem man die WW-Solltemperatur (C05.WassertemperaturSoll) erst auf einen niedrigen Wert setzt und nach Beenden des Nachheizens (C46.WarmwasserNachheizen -> off) wieder auf den ursprünglichen Wert zurück setzt. Dise Möglcihkeit wird vom Server jedoch nicht angeboten, da man sie - bei Bedarf - im Smarthome-System realisieren kann.
+Ein vorzeitiges Beenden ist von der Solvis-Anlage nicht vorgesehen und wird daher nicht unterstützt. Prinzipiell kann man den Nachheizmodus verlassen, indem man die WW-Solltemperatur (C05.WassertemperaturSoll) erst auf einen niedrigen Wert setzt und nach Beenden des Nachheizens (C46.WarmwasserNachheizen -> off) wieder auf den ursprünglichen Wert zurück setzt. Diese Möglichkeit wird vom Server jedoch nicht angeboten, da man sie - bei Bedarf - im Smarthome-System realisieren kann.
 
 
-Die Solvis-Anlage führt dieses Nachheizen nur aus, wenn die Differenz zwischen obere Puffertemperatur (S04.Heizungspuffertemperatur_oben) und der eingestellen WW-Sollwerttemperatur (C05.WassertemperaturSoll) kleiner ist als der Wert _Puffer dT-Start_ (C47.Puffer_dT_Start). Der Wert _Puffer dT-Start_ ist nur in den Installateur-Menüs zu finden und ist dort einstellbar. Standardmäßig ist er 12K, ist aber laut Solvis-Beschreibung installionsabhängig.
+Die Solvis-Anlage führt dieses Nachheizen nur aus, wenn die Differenz zwischen obere Puffertemperatur (S04.Heizungspuffertemperatur_oben) und der eingestellten WW-Sollwerttemperatur (C05.WassertemperaturSoll) kleiner ist als der Wert _Puffer dT-Start_ (C47.Puffer_dT_Start). Der Wert _Puffer dT-Start_ ist nur in den Installateur-Menüs zu finden und ist dort einstellbar. Standardmäßig ist er 12K, ist aber laut Solvis-Beschreibung installionsabhängig.
 
-Um ein unnötiges Ansteuern der SolvisControl 2 zu vermeiden, untersucht der Server dise obige Bedingung, wenn ihm _Puffer dT-Start_ bekannt ist. Das kann auf unterschiedliche Arten erfolgen:
+Um ein unnötiges Ansteuern der SolvisControl 2 zu vermeiden, untersucht der Server diese obige Bedingung, wenn ihm _Puffer dT-Start_ bekannt ist. Das kann auf unterschiedliche Arten erfolgen:
 
 1. Ist in der _base.xml_ das Admin-Feature auf true gesetzt, liest der Solvis-Server diesen Wert selbstständig aus dem Installateur-Bereich.
 1. Der Anwender ermittelt diesen Wert selber aus dem Installateur-Bereich und trägt es in den _FixChannelValues_-Bereich der _base.xml_-datei ein.
-1. Der Anwender verzichtet darauf. Dann erfolgt doch ein Zugriff auf den Warmwasser-Screen und der Button _Nachheizen_ wird gedrückt. Anschließend untersucht der Server, ob der Kreis des Aktiv-Symbol augefüllt wird oder der Screen _Nachheizen nicht erforderlich_ erscheint. Entsprechend werden die obigen Werte an das Smarthom-System zurück gemeldet.
+1. Der Anwender verzichtet darauf. Dann erfolgt doch ein Zugriff auf den Warmwasser-Screen und der Button _Nachheizen_ wird gedrückt. Anschließend untersucht der Server, ob der Kreis des Aktiv-Symbol ausgefüllt wird oder der Screen _Nachheizen nicht erforderlich_ erscheint. Entsprechend werden die obigen Werte an das SmartHome-System zurück gemeldet.
 
 Nachdem das Nachheizen angestoßen wurde, fragt der Server solange wiederholt den obigen Screen ab, bis das Aktiv-Symbol wieder einen nicht ausgefüllten Kreis darstellt, also das Nachheizen beendet ist. Das wird durch den Wert _off_ an das Smarthome-System gemeldet.
 
-Prinzipiel funktioniert das Monitoring des Nachheizen auch dann, wenn es direkt über die SolvisControl 2 oder über das Solvis-WebInterface angestoßen wurde. Da nach einen manuellem Eingrif der Server erstmal 5 Minuten (in _base.xml_ definiert, Attribut: `releaseBlockingAfterUserAccess_ms` ) wartet, kann es sein, dass der Server von einem manuellen über die SolvisControl angestoßenen Nachheizen nichts mitbekommt. Wer das vernünftig monitoren will, sollte daher das Nachheizen immer vom Smarthome-System anstoßen. Eine andere Möglichkeit wäre das Reduzieren der Zeit `releaseBlockingAfterUserAccess_ms` in der _base.xml_. Aber auch das ist nicht ideal, da der Server erstmal sämtliche beschreibbaren Werte holt, die der Anwender verändert haben könnte (siehe auch [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten/_edit#nach-einem-anwenderzugriff-auf-die-solviscontrol)). Und das dauert eine Weile.
+Prinzipiell funktioniert das Monitoring des Nachheizens auch dann, wenn es direkt über die SolvisControl 2 oder über das Solvis-WebInterface angestoßen wurde. Da nach einem manuellen Eingriff der Server erst mal 5 Minuten (in _base.xml_ definiert, Attribut: `releaseBlockingAfterUserAccess_ms` ) wartet, kann es sein, dass der Server von einem manuellen über die SolvisControl angestoßenen Nachheizen nichts mitbekommt. Wer das vernünftig Monitoren will, sollte daher das Nachheizen immer vom Smarthome-System anstoßen. Eine andere Möglichkeit wäre das Reduzieren der Zeit `releaseBlockingAfterUserAccess_ms` in der _base.xml_. Aber auch das ist nicht ideal, da der Server erst mal sämtliche beschreibbaren Werte holt, die der Anwender verändert haben könnte (siehe auch [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten/_edit#nach-einem-anwenderzugriff-auf-die-solviscontrol)). Und das dauert eine Weile.
 
 ## Aktualisierung der über das Gui der SolvisControl gelesenen Kanäle
 
@@ -58,7 +58,7 @@ Da der Aufwand der Aktualisierung dieser Kanäle recht hoch ist (es muss durch v
 
 Wird über das Smarthome-System ein Gui-Kanal modifiziert, werden automatisch auch die Gui-Kanäle aktualisiert, welche im Bildschirm des zu schreibenden Kanals sich mit befinden. Dies erfolgt im Anschluss an den Schreibvorgang. Hat also der Schreibvorgang Einfluss auf einen nur zu lesenden Gui-Kanals (z.B. Raumeinfluss/Sollwert Vorlauftemperatur), so erkennt man gleich dessen Einfluss im aktualisierten Kanal.
 
-Bei besonderen Kanälen erfolgt selbst bei einen Schreiben kein Zugriff zum Gui, und zwar man das Ergebnis des Schreibens schon aus den Anlagenparametern voraussehen kann und es nicht erforderlich ist, dass die Solvis-Anlage auf dieses Ergebnis reagiert. Aktuelle betrifft das nur einen einzigen Kanal und zwar _C46.WarmwasserNachheizen_. Hier kann man aus den vorhandnen ständig durch den XML-String gemonitorten Anlagenparametern das Ergebnis vorausberchnen, wenn ein Nachheizen gar nicht notwendig ist. Erst wenn ein wirlich notwendig ist, erfolgt der Zugriff auf das Gui und stößt das Nachheizen an.
+Bei besonderen Kanälen erfolgt selbst bei einen Schreiben kein Zugriff zum Gui, und zwar man das Ergebnis des Schreibens schon aus den Anlagenparametern voraussehen kann und es nicht erforderlich ist, dass die Solvis-Anlage auf dieses Ergebnis reagiert. Aktuelle betrifft das nur einen einzigen Kanal und zwar _C46.WarmwasserNachheizen_. Hier kann man aus den vorhandenen ständig durch den XML-String gemonitorten Anlagenparametern das Ergebnis vorausberechnen, wenn ein Nachheizen gar nicht notwendig ist. Erst wenn es wirklich notwendig ist, erfolgt der Zugriff auf das Gui und stößt das Nachheizen an.
 
 #### Nach einem Anwenderzugriff auf die SolvisControl
 
@@ -78,7 +78,7 @@ Dies erfolgt über die Server-Client-Schnittstelle mittels des Server-Commands _
 
 Unter FHEM verwendet man dazu den Befehl `SET deviceName ServerCommand UPDATE_CHANNELS`
 
-Das gleiche erreicht man über die MQTT-Schnittstelle, indem man den Wert "UPDATE_CHANNELS" an den Topic "_prefix_/_client_/_unit_/server/cmnd" sendet (publish). Das wird bei der Beschreibung der MQTT-Schnittstelle genauer beschrieben. Sie ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle) zu finden.
+Das gleiche erreicht man über die MQTT-Schnittstelle, indem man den Wert "UPDATE_CHANNELS" an das Topic "_prefix_/_client_/_unit_/server/cmnd" sendet (publish). Das wird bei der Beschreibung der MQTT-Schnittstelle genauer beschrieben. Sie ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle) zu finden.
 
 
 #### Gezielter Update einzelner Gui-Kanäle
@@ -92,13 +92,13 @@ Unter FHEM verwendet man dazu den Befehl `GET deviceName Kanalname`
 Das gleiche erreicht man über die MQTT-Schnittstelle, indem man einen beliebigen Wert (auch null) an den Topic "_prefix_/_client_/_unit_/_channel_/update" sendet (publish). Das wird bei der Beschreibung der MQTT-Schnittstelle etwas genauer beschrieben. Sie ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle#unit-spezifische-topics]) zu finden.
 
 
-#### Erkennung des Abschlusses des Auslesens/Beschreibens der Gui-Kanale
+#### Erkennung des Abschlusses des Auslesens/Beschreibens der Gui-Kanale (ab Version 1.4.0)
 
-Das Auslesen/Beschreiben erfolgt intern über einen Command-Queue.  Man kan daher also schon andere Kanalwerte auslesen/verändern, ehe ein solcher Befehl abgeschlossen ist. In manchen Fällen ist es erforderlich, dass auf der Smarthomeseite etwas weiteres angestoßen werden muss, wenn das Auslesen/Beschreiben eines bestimmten Werte abgeschliossen ist oder wenn alle in der Queue befindlichen Commands abgearbeitet sind.
+Das Auslesen/Beschreiben erfolgt intern über einen Command-Queue.  Man kann daher schon andere Kanalwerte auslesen/verändern, ehe ein solcher Befehl abgeschlossen ist. In manchen Fällen ist es erforderlich, dass auf der SmartHome-Seite etwas Weiteres angestoßen werden muss, wenn das Auslesen/Beschreiben eines bestimmten Werts abgeschlossen ist oder wenn alle in der Queue befindlichen Commands abgearbeitet sind.
 
-Es wird daher - im Gegensatz zu den anderen Kanälen - immer der geschrieben/gelesene Wert zurückgegeben, auch dann wenn sich der Wert gar nicht verändert hat. Auf diese Weise erkennt das Smarthome-System, dass die Gui-Bearbeitun abgeschlossen ist.
+Es wird daher - im Gegensatz zu den anderen Kanälen - immer der geschrieben/gelesene Wert zurückgegeben, auch dann wenn sich der Wert gar nicht verändert hat. Auf diese Weise kann das Smarthome-System erkennen, dass die Gui-Bearbeitung abgeschlossen ist.
 
-Zusätzlich wird das Ende des Abarbeitung der gesamten Queue in dem SolvisStatus zurückgemeldet. Dazu gibt es folgende SolvisStatus:
+Zusätzlich wird das Ende der Abarbeitung der gesamten Queue in dem SolvisStatus zurückgemeldet. Dazu gibt es folgende SolvisStatus:
 
 SolvisStatus          | Bedeutung
 --------------------- | --------------
@@ -108,4 +108,4 @@ CONTROL_WRITE_ONGOING | Es befindet sich noch mindestens ein schreibender Zugrif
 
 Anmerkung:
 
-Es gibt keinen Status, der Anzeigt, dass es sowohl lesende als auch schreibende Zugriffe in der Queue gibt. Aus meiner Sicht ist das unnötig, da ein Schreibender Zugriff immer vorrangig ist. Ob sich noch lesnde Befehle in der Queue befinden, ist aus meiner Sicht in diesem Fall belanglos. Wenn sämtliche schreibenden Befehle ausgeführt wurde und es befinden sich noch lesende in der Queue, wird der Status CONTROL_READ_ONGOING an das Smarthome-System gesendet.
+Es gibt keinen Status, der Anzeigt, dass es sowohl lesende als auch schreibende Zugriffe in der Queue gibt. Aus meiner Sicht ist das unnötig, da ein Schreibender Zugriff immer vorrangig ist. Ob sich noch lesende Befehle in der Queue befinden, ist aus meiner Sicht in diesem Fall belanglos. Wenn sämtliche schreibenden Befehle ausgeführt wurde und es befinden sich noch lesende in der Queue, wird der Status CONTROL_READ_ONGOING an das Smarthome-System gesendet. Gibt es trifftige Gründe, diese Behandlung doch zu ändern, meldet Euch!
