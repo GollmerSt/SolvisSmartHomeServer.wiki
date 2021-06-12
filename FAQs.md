@@ -18,7 +18,9 @@ Von der Version 1.2.0 an sollte dieser Fehler nicht mehr auftreten, da in dieser
 
 Damit das Setzen von Anlagenparametern über das Smarthome-System funktioniert, muss durch das Smarthomesystem bis Version 1.3.x das Topic `SolvisSmartHomeServer/clientId/online` auf _true_ gesetzt werden. Erst dann kann der Client auch Anlagenparameter verändern.
 
-Ab Version 1.4 wurde das Verfahren abgeändert. Im Topic eines Parameter-verändenden Befehls ist immer die clientId zu finden. Daher wird immer bei einem Server/Anlagenparameter-modifizierenden Befehl angenommen, dass das Smarthome-System (Client) online ist und eine Zuordnung des Befehls zum Client ist auch ohne das Online-Topic möglich. Das Online-Topic wird nach wie vor benötigt, wenn der Client offline geht. Dann sollte das Topic `SolvisSmartHomeServer/clientId/online` auf _false_ gestetzt werden, da andernfalls Client-spezifische Einstellungen im Server erhalten bleiben.
+Das Versenden der Daten durch den Server erfolgt "anonym", also ohne ClientId. Daher kann das SmartHome-Syswtem die Daten in dem Fall eines "Offline"-Smarthome-Systems nur lesen.
+
+Ab Version 1.4 wurde das Verfahren abgeändert. Im Topic eines Parameter-verändenden Befehls ist immer die clientId zu finden. Daher wird immer bei einem Server/Anlagenparameter-modifizierenden Befehl angenommen, dass das Smarthome-System (Client) online ist und eine Zuordnung des Befehls zum Client ist auch ohne das Online-Topic möglich. Das Online-Topic wird nach wie vor benötigt, wenn der Client offline geht. Dann sollte das Topic `SolvisSmartHomeServer/clientId/online` auf _false_ gesetzt werden, da andernfalls Client-spezifische Einstellungen im Server erhalten bleiben.
 
 
 # Nach einen Versions-Update erscheint eine umfangreiche Attention-Meldung
