@@ -22,6 +22,12 @@ Eine Ausnahme hierzu ist die Rückmeldung des Servers bei einem Fehler auf Grund
 
 > `prefix/client/error`
 
+**Wichtig:**
+
+Das Smarthome-System sollte seinen Online-Status dem Server übermitteln. Wenn er mit dem Server sich "verbindet", sollte er zu Beginn das Online-Topic `SolvisSmartHomeServer/ClientId/online` auf _true_ setzen. Als MQTT-Last-Will sollte man diesen Wert dann auf "false" setzen.
+
+Bis zur Version 1.3.x war dies zwingend erforderlich, da andernfalls Änderungen der Anlagenparameter nicht möglich waren.  Mit Version 1.4.0 wurde dieses Verhalten abgeändert. Von dieser Version an ist das Setzen auf den Wert _false_ nach wie vor wichtig, da damit dann Client-spezifische Einstellungen im Server wieder zurück gesetzt werden.
+
 ### Present Topics
 
 Alle Topics, welche der Server schreibt (publish) sind vom Typ „present“ mit Ausnahme von „prefix/ client /error“.
