@@ -14,17 +14,12 @@ Dieser Fehler tritt auf, wenn **vor** dem Start des Learning der Anlagenstatus (
 
 Von der Version 1.2.0 an sollte dieser Fehler nicht mehr auftreten, da in dieser Version der Learning-Algorithmus umfangreich verbessert wurde und der Anlagenstatus auf einem beliebiken Kreis stehen kann.
 
-# Das frühere Google-Drive mit älteren Versionen existiert nicht mehr, wie komme ich an ältere Versionen ran?
+# MQTT-Schnittstelle: Daten kann das Smarthome-System empfangen, es können jedoch keine Anlagenparameter gesetzt werden (publish)
 
-Auf folgender Seite finden sich die Tags der älteren Versionen:
+Damit das Setzen von Anlagenparametern über das Smarthome-System funktioniert, muss durch das Smarthomesystem bis Version 1.3.x das Topic `SolvisSmartHomeServer/clientId/online` auf _true_ gesetzt werden. Erst dann kann der Client auch Anlagenparameter verändern.
 
-[https://github.com/GollmerSt/SolvisSmartHomeServer/tags](https://github.com/GollmerSt/SolvisSmartHomeServer/tags)
+Ab Version 1.4 wurde das Verfahren abgeändert. Im Topic eines Parameter-verändenden Befehls ist immer die clientId zu finden. Daher wird immer bei einem Server/Anlagenparameter-modifizierenden Befehl angenommen, dass das Smarthome-System (Client) online ist und eine Zuordnung des Befehls zum Client ist auch ohne das Online-Topic möglich. Das Online-Topic wird nach wie vor benötigt, wenn der Client offline geht. Dann sollte das Topic `SolvisSmartHomeServer/clientId/online` auf _false_ gestetzt werden, da andernfalls Client-spezifische Einstellungen im Server erhalten bleiben.
 
-* Dort klickt man auf die gewünschte Version
-* Dort läd man sich dann das komplette "Source code"-Package runter
-* Im Verzeichnis "SolvisSmartHomeServer-xx.yy.zz\SolvisSmartHomeServer Package" befindet sich dann die Einzeldateien der damals freigegeben Version
-
-Für Git-Insider kann man sich natürlich auch direkt an das Repository hängen und sich den entsprechenden Tag holen.
 
 # Nach einen Versions-Update erscheint eine umfangreiche Attention-Meldung
 
@@ -68,3 +63,15 @@ Geht die Anlage selbstständig in den Installateur-Mode, so wurde in der _base.x
 
 Wird das Feature _Admin_ gelöscht oder auf _false_ gesetzt, sollte die Anlage nicht mehr selbständig in den Installateur-Mode wechseln.
 
+
+# Das frühere Google-Drive mit älteren Versionen existiert nicht mehr, wie komme ich an ältere Versionen ran?
+
+Auf folgender Seite finden sich die Tags der älteren Versionen:
+
+[https://github.com/GollmerSt/SolvisSmartHomeServer/tags](https://github.com/GollmerSt/SolvisSmartHomeServer/tags)
+
+* Dort klickt man auf die gewünschte Version
+* Dort läd man sich dann das komplette "Source code"-Package runter
+* Im Verzeichnis "SolvisSmartHomeServer-xx.yy.zz\SolvisSmartHomeServer Package" befindet sich dann die Einzeldateien der damals freigegeben Version
+
+Für Git-Insider kann man sich natürlich auch direkt an das Repository hängen und sich den entsprechenden Tag holen.
