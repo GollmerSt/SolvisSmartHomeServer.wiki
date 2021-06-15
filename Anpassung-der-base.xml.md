@@ -9,11 +9,13 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://www.example.org/control base.xsd ">
 	<tns:ExecutionData timeZone="Europe/Berlin"
-		port="10735" writablePathLinux="/opt/fhem"
+		port="10735"
+		writablePathLinux="/opt/fhem"
 		writeablePathWindows="C:\JavaPgms\SolvisSmartHomeServer\log"
 		echoInhibitTime_ms="2000" />
 	<tns:Units>
-		<tns:Unit id="mySolvis"
+		<tns:Unit
+			id="mySolvis"
 			type="SolvisMax"
 			mainHeating="OelBW"
 			heatingCircuits="1"
@@ -76,13 +78,22 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 		</tns:Unit>
 	</tns:Units>
 
-	<tns:Mqtt enable="false" brokerUrl="192.168.0.71" port="1883"
-		subscribeQoS="1" publishQoS="1" idPrefix="SolvisSmartHomeServer"
-		topicPrefix="SolvisSmartHomeServer" />
+	<tns:Mqtt
+		enable="false"
+		brokerUrl="192.168.0.71"
+		port="1883"
+		subscribeQoS="1"
+		publishQoS="1"
+		idPrefix="SolvisSmartHomeServer"
+		topicPrefix="SolvisSmartHomeServer"
+		smartHomeId="MySmarthomeSystem" />
 
 	<tns:ExceptionMail port="5870"
-		passwordCrypt="AES-coded" name="Vorname Nachname" securityType="TLS"
-		provider="securesmtp.t-online.de" from="Mailadresse@t-online.de">
+		passwordCrypt="AES-coded"
+		name="Vorname Nachname"
+		securityType="TLS"
+		provider="securesmtp.t-online.de"
+		from="Mailadresse@t-online.de">
 		<tns:Recipients>
 			<tns:Recipient address="Mailadresse@t-online.de"
 				type="TO" />
@@ -90,7 +101,7 @@ Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
 				type="TO" />
 		</tns:Recipients>
 		<!--<tns:Proxy host="HttpProxy" port="80" user="user" passwordCrypt="EhDnGP6WICnLIIA2q9ZTew=="/>-->	</tns:ExceptionMail>
-	<tns:Iobroker iobrokerName="IoBroker"
+	<tns:Iobroker
 		mqttInterface="mqtt-client.0"
 		javascriptInterface="javascript.0" />
 
@@ -183,8 +194,9 @@ brokerUrl    | Url des Brokers (ohne Protokoll)
 port         | Port dees Brokers, Standard ist 1883
 subscribeQoS | Quality of service zum Empfang (0 … 2)
 publishQoS   | Quality of service zum Sendeng (0 … 2)
-idPrefix     | Prefix der Mqtt-Id des Servers (wird mit einer eindeutigen Zufallsnummer ergänzt)
+idPrefix     | MQTT-ClientId des Servers (wird mit einer Zufallsnummer ergänzt). Wird bei der Verbindung mit dem MQTT-Broker benötigt und definiert den Server eindeutig im MQTT-System. Dadurch sind MQTT-Reconnections möglich.
 topicPrefix  | Prefix der MQTT-Topics
+smartHomeId  | Id des Smarthome-Systems. Diese Id wird nur für die Dokumentations-Funktion und zur Erstellung der _iobroker_-Dateien verwendet. Zur Laufzeit des Servers ist dieser wert ohne Bedeutung, da sich der Server die wirkliche _smartNomeId_ aus dem Topic liest. Auf diese Weise können sich beliebig viele SmartHome-Systeme per MQTT-Schnittstelle mit der Server verbinden. Wichtig ist, dass jedes System einen eindeutige _smartHomeId_ besitzt.
 
 # Weitere Anpassungsmöglichkeiten
 
@@ -285,12 +297,11 @@ port          | Portnummer
 user          | Username (optional)
 passwordCrypt | Passwort AES-256 verschlüsselt (optional)
 
-### Anpassungen für den _iobroker_ (ab 01.03.00)
+### Anpassungen für den _iobroker_ (ab 01.04.00)
 
 Mit dem Server können auch die Objektliste und ein Pairing-Skript für den _iobroker_ erstellt werden. Um dies generierten Objekte individuell an die _iobroker_-Realisierung anzupassen, können folgende Attribute in der Iobroker-Sektion definiert werden:
 
 Wert                | Bedeutung
 ------------------- | ---------
-iobrokerName        | Name, unter dem sich der _iobroker_ beim Server identifiziert (default: IoBroker).
 mqttInterface       | Name des Mqtt-Interface auf der _iobroker_-Seite. Dieser wird der Prefix des Objektnamens (default: mqtt-client.0).
 javascriptInterface | Prefix der generierten Pairing-Objekte (default: javascript.0).
