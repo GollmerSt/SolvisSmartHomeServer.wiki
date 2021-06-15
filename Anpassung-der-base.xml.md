@@ -1,6 +1,6 @@
 Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen.
 Die Datei „base.xml“ enthält die wesentlichen Daten, welche vom Anwender anzupassen sind.
-Es enthält aktuell (Stand 4.08.2020) folgenden Inhalt:
+Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 
 # Aufbau der XML-Datei:
 ```xml
