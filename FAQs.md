@@ -14,9 +14,9 @@ Dieser Fehler tritt auf, wenn **vor** dem Start des Learning der Anlagenstatus (
 
 Von der Version 1.2.0 an sollte dieser Fehler nicht mehr auftreten, da in dieser Version der Learning-Algorithmus umfangreich verbessert wurde und der Anlagenstatus auf einem beliebiken Kreis stehen kann.
 
-# Ich möchte das Zusammenspiel der drei Komponenten Smarthome-System, SolvisSmarthomeServer und Solvis-Analge testen, möchte aber dazu nicht die Solvis-Anmlage in diesen Zustand bringen. Mancmal ist das gar nicht mögich. Gibt es andere Möglichkeiten?
+# Ich möchte das Zusammenspiel der drei Komponenten Smarthome-System, SolvisSmarthomeServer und Solvis-Analge testen, möchte/kann aber dazu nicht die Solvis-Anlage in die zu testende Zustände bringen.
 
-Für diesen fall wurde der DebugChannel-befehl eingeführt (ab V 1.04.00). Dei Beschreibung dazu findet man [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Kanalunabh%C3%A4ngige-Befehle-und-Status#der-debug-channel-befehl)
+Für diesen Fall wurde der DebugChannel-Befehl eingeführt (ab V 1.04.00). Die Beschreibung dazu findet man [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Kanalunabh%C3%A4ngige-Befehle-und-Status#der-debug-channel-befehl)
 
 # MQTT-Schnittstelle: Daten kann das Smarthome-System empfangen, es können jedoch keine Anlagenparameter gesetzt werden (publish)
 
