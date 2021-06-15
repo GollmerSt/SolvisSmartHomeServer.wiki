@@ -87,4 +87,14 @@ Id  | Bedeutung
 Cxx | Aus dem Gui der SolvisControl ermittelte Werte. Teilweise lassen sie sich beschreiben
 Xxx | Aus anderen Kanälen berechnete Werte wie Laufzeiten, Mischerposition0 etc.
 
+## Bedeutung der Spalten der CSV-Dokumentation der MQTT-Topics:
+
+Diese Dokumentation hat folgende 3 Spalten:
+
+Spalte    | Bedeutung
+--------- | --------------
+direction | Bezogen auf die Seite des Smarthome-Systems. _Publish_ bedeutet, dass das Smarthome-System der Sender ist, bei _subscribe_ versendet der SolvisSmartHomeServer die Daten.
+topic     | Das komplette MQTT-Topic berücksichtigt die in der _base.xml_ definierten MQTT-Daten.
+comment   | Eine Kurzbeschreibung des Topics.
+
 
