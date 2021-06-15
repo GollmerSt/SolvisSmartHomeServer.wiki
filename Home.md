@@ -1,6 +1,8 @@
 ## Einführung
 Dieses Programm dient der Anbindung der SolvisMax 6 und 7 mit SolvisControl2 in Kombination der SolvisRemote an Smart-Home-Systeme wie z.B. Fhem, ioBroker, OpenHAB, Indigo.
 
+Die Anlagenparameter und Sensor-Werte wird in dieser Dokumentation _Kanäle_ bezeichnet.
+
 Eine Liste der Kanäle der Solvis-Anlage, welche das Programm dem Smart-Home-System zugänglich macht, findet sich u.a. im Kapitel [MQTT-Schnittstelle](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/MQTT-Schnittstelle#aktuell-definierte-channels). Hierbei handelt es sich um einen groben Überblick. Die genaue Kanalliste im CSV-Format kann das Programm selber für die eingestellte Konfiguration mittels CLI-Option ausgeben.
 
 Es eignet sich nicht für die neueren Anlagen der SolvisMax7 und SolvisBen, welche mit der neuen SolvisControl3 ausgeliefert werden. Bei diesen sollte man zur Smart-Home-System-Anbindung das Modbus-Interface nutzen.
