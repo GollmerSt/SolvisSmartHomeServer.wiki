@@ -16,7 +16,7 @@ liefert den Online-Zustand des Servers. Ist er _true_, ist der Server online.
 
 _topicPrefix_/_smartHomeId_/online
 
-muss das Smarthome-System dem Server mitteilen, ob es Online (true) ist.
+muss das Smarthome-System dem Server mitteilen, dass es Online (true) ist.
 
 ### Server-Error (nur MQTT)
 
@@ -76,7 +76,7 @@ HUMAN_ACCESS_FINISHED   | none    | Kein Zugriff durch den Anwender/Service
 USER_ACCESS_DETECTED    | user    | Zugriff durch den Anwenderwurde erkannt
 SERVICE_ACCESS_DETECTED | service | Zugriff durch den Service wurde erkannt
 
-Ein Service-Zugriff wird dann erkannt, wenn entweder in das Schornsteinfeger-Menü gewechselt wird oder in den Installateur-Bereich der SolvisControl gegangen wird. Der Service-Zugriff wird erst wieder nach 2h ohne Gui-Eingriff zurückgesetzt, der Anwenderzugriff schon nach 5 Minuten (bei _base.xml_-Standardwerten). Bei aktiviertem Feature _PowerOffIsServiceAccess_ geht der Server davon aus, dass ein Wiedereinschalten der Anlage ein Service-Zugriff ist. Ein erkannter Zugriff durch den Service kann vorzeitig durch den Server-Befehl _SERVICE_RESET_ beendet werden (siehe HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHIIIIIEEEEERRRRR).
+Ein Service-Zugriff wird dann erkannt, wenn entweder in das Schornsteinfeger-Menü gewechselt wird oder in den Installateur-Bereich der SolvisControl gegangen wird. Der Service-Zugriff wird erst wieder nach 2h ohne Gui-Eingriff zurückgesetzt, der Anwenderzugriff schon nach 5 Minuten (bei _base.xml_-Standardwerten). Bei aktiviertem Feature _PowerOffIsServiceAccess_ geht der Server davon aus, dass ein Wiedereinschalten der Anlage ein Service-Zugriff ist. Ein erkannter Zugriff durch den Service kann vorzeitig durch den Server-Befehl _SERVICE_RESET_ beendet werden (siehe [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Kanalunabh%C3%A4ngige-Befehle-und-Status#anlagenspezifische-server-befehle)).
 
 **Zu beachten:**
 
@@ -120,3 +120,36 @@ GUI_COMMANDS_ENABLE          | Gegenstück zu GUI_COMMANDS_DISABLE.
 SERVICE_RESET                | Löscht den Service-Zugriff. Man muss nicht 2h warten, bis er automatisch zurück gesetzt wird.
 UPDATE_CHANNELS              | Der SolvisSmartHomeServer aktualisiert nicht von sich aus die Gui-Kanäle. Dies muss man entweder kanalabhängig mittels des Update-Befehls anstoßen. Alternativ dazu kann man auch das Lesen sämtlicher Gui-Readonly-Kanäle mittels des _UPDATE_CHANNELS-Befehls starten.
 DEBUG_CLEAR                  | Sämtliche DEBUG-Einstellungen werden gelöscht.
+
+### Der Screen-Command
+
+Normalerweise versucht der Server nach der Ausführung von Gui-Befehlen den Screen anzufahren, den der Anwender zuletzt ausgewählt hatte. Die Voraussetzung hierzu ist, dass der Server den ausgewählten Bildschirm auch kennt.
+
+Dieses Verhalten kann man durch den Screen-Befehl ändern. Mit ihm kann man einen bestimmten Bildschirm auswählen, der nach Ausführung eines Gui-Befehls oder nach dem Ende des Anwender-Zugriffs automatisch wieder angefahren wird.
+
+Dies erfolgt mit dem Topic
+
+_topicPrefix_/_smartHomeId_/_unitId_/screen/cmnd.
+
+Unter der Server-Client-Schnittstelle (FHEM) ist es der Befehl _SET/SelectScreen_.
+
+Die Namen der Screens, welche dem Befehl übergeben werden können, kann man der Konfigurations-spezifischen Dokumentation (CSV-Datei) entnehmen. Sie wird [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentationsfunktionen#inhalte-der-dokumentation) beschrieben.
+
+### Der Debug-Channel-Befehl
+
+Zum Austesten der Smarthome-System/SmartHomeServer-Kombination auf bestimmte Anlagenzustände kann man die Anlage nicht immer in den gewünschten Zustand bringen. Das ist manchmal physikalisch unmöglich (niedrigere Temperaturen als die Umgebung) oder wäre auch Energieverschwendung. Um trotzdem solche Funktionen überhaupt testen zu können, können die Kanäle auf bestimmte Werte gesetzt werden. Dazu dient der DebugChannel-Befehl.
+
+Der Debug-Channel hat folgendes MQTT-Topic:
+
+_topicPrefix_/_smartHomeId_/_unitId_/debugChannel/cmnd
+
+Unter der Server-Client-Schnittstelle (FHEM) ist es der Befehl SET/DebugChannel. Diesem Befehl muss ein Wert eins der folgenden Formaten übergeben werden:
+
+1. _Kanalname_=_Wert_
+1. _Kanalname_
+
+Mit dem ersten Format setzt man einem bestimmten Kanal auf einen festen Wert zu. Dieser Wert bleibt solange erhalten, bis der Wert von einem neuen DebugChannel-Befehl überschrieben wird.
+
+Mit einem Wert des zweiten Formats deaktiviert man für diesen Kanal den Debug-Wert, der Wert des Kanals stellt wieder den der Anlage dar.
+
+Will sämtliche Debug-Werte wieder zurücksetzen, kann man auch den anlagenspezifischen Server-Befehl DEBUG_CLEAR (wie [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Kanalunabh%C3%A4ngige-Befehle-und-Status#anlagenspezifische-server-befehle) beschrieben) verwenden.
