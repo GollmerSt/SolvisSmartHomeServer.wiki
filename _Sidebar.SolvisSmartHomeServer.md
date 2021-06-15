@@ -19,6 +19,8 @@
 
 * [Dokumentationsfunktionen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentationsfunktionen)
 
+* [Kanalunabhängige Befehle und Status](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Kanalunabh%C3%A4ngige-Befehle-und-Status#der-debug-channel-befehl)
+
 * [Besonderheiten](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten)
   * [Das Admin-Feature](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#das-admin-feature)
   * [Nachheizen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#nachheizen)
