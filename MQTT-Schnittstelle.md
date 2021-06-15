@@ -28,6 +28,10 @@ Das Smarthome-System sollte seinen Online-Status dem Server übermitteln. Wenn e
 
 Bis zur Version 1.3.x war dies zwingend erforderlich, da andernfalls Änderungen der Anlagenparameter nicht möglich waren.  Mit Version 1.4.0 wurde dieses Verhalten abgeändert. Von dieser Version an ist das Setzen auf den Wert _false_ nach wie vor wichtig, da damit dann Client-spezifische Einstellungen im Server wieder zurück gesetzt werden.
 
+### Aufstellung aller vom SolvisSmartHomeServer verwendete Topics (ab V01.04.00)
+
+Die verwendeten Topics des SolvisSmartHomeServers mit einer Kurzbeschreibung kann über die Dokumentationsfunktion erzeugt werden. Das wird vermutlich für die Erstellung der Smarthome-System-Anpassung hilfreich sein. Wie diese Dokumentation zu erstellen ist und der Inhalt dieser Dokumentation wird [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentationsfunktionen) beschrieben.
+
 ### Present Topics
 
 Alle Topics, welche der Server schreibt (publish) sind vom Typ „present“ mit Ausnahme von „prefix/ client /error“.
@@ -99,7 +103,7 @@ Nähere Beschreibung hierzu [hier](https://github.com/GollmerSt/SolvisSmartHomeS
 
 ### Aktuell definierte Channels (Stand 18.08.2020)
 
-Mit Version 1.03.00 kann man mittels des Servers die Liste vom Programm selber erstellen lassen. Diese ist immer aktuell und an die durch das _base.xml_ vorgebene Anlagenkonfiguration angepasst. Die Erstellung dieser Liste und die Bedeutung der Spalten ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung) beschrieben.
+Mit Version 1.03.00 kann man mittels des Servers die Liste vom Programm selber erstellen lassen. Diese ist immer aktuell und an die durch das _base.xml_ vorgebene Anlagenkonfiguration angepasst. Die Erstellung dieser Liste und die Bedeutung der Spalten ist [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Dokumentation-der-Kanalbelegung) beschrieben. Diese Datei enthält zusätzlich eine Aufstellung aller vom SolvisSmartHomeServer verwendeten Topics mit einer Kurzbeschreibung (ab V1.04.00).
 
 Channel-Name                         | Publish / Subscribe | Einheit | Bemerkungen
 ------------------------------------ | ------------------- | ------- | ----------- 
