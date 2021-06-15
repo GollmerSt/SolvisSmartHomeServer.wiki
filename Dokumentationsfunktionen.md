@@ -21,7 +21,17 @@ Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix/S
 
 Die Dokumentation der Kanalbelegung erfolgt unter Windows über den Startmenüpunkt _CreateCsv_. Dabei wird die Dokumentation im CSV-Format in die Datei mit dem Pfad _Appendix\SolvisDocumentation.csv_ in den in _base.xml_ definierten beschreibbaren Pfad geschrieben.
 
-## Bedeutung der Spalten der CSV-Dokumentation:
+## Inhalte der Dokumentation
+
+Die erzeugte CSV-Datei enthält drei Teile:
+
+1. Dokumentation der Kanäle
+2. Dokumentation der mit dem Befehl _SeelctScreen_ auswählbaren Bildschirme
+3. Dokumentation der MQTT-Topics mit einer Kurzbeschreibung
+
+De Verwendung des CSV-Formates ist hier aktuell noch nicht das Gelbe vom Ei, möglicherweise werde ich in Zukunft ein anderes Datei-Format verwenden. Aber einen CSV-datei ist besser als nichts.
+
+## Bedeutung der Spalten der CSV-Dokumentation der Kanäle:
 
 Für jeden Kanal wird in die CSV-Datei eine Zeile mit folgenden Spalten geschrieben:
 
