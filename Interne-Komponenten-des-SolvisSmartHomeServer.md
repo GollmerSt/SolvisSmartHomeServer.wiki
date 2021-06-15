@@ -69,6 +69,14 @@ Erkennt der Server diesen Button, geht der Status des Servers auf _ERROR_ (falls
 
 Ist der _ERROR_-Status gesetzt werden GUI-Befehle immer ausgeführt. Nach der Ausführung wird immer wieder zum Home-Screen zurück gegangen und es wird weiter der Error-Button beobachtet. Erst wenn dieser verschwindet wird der _ERROR_-Status des Servers zurück gesetzt und es wird zur  letzten vom User ausgewählte Seite gegangen.
 
+## Nachheizen-Monitoring
+
+Wird das nachheizen angestoßen (C46.WarmwasserNachheizen), so wird der Screen "Wasser" solange beobachtet, bis das Nachheizen beendet ist. In dieser Zeit bleibt der Kanal _C46.WarmwasserNachheizen_ auf dem Wert _heating_. Ist das Nachheizen beendet, so wechselt der Kanal in den Zustand _off_.
+
+![Nachheizen aktiv](https://raw.githubusercontent.com/GollmerSt/SolvisSmartHomeServer/master/docu/images/Nachheizen%20aktiv.bmp)
+
+Beim Monitoring wird der im obigen Bild rot umrandete Kreis beobachtet. Ist er gefüllt, ist Nachheizen aktiv, ist er leer, ist Nachheizen beendet.
+
 ## Anwender-/Service-Erkennung
 Erfolgte eine Änderung des Bildschirms ohne vom Server veranlasst ist und es werden weder der Bildschirmschoner noch der beiden Fehler-Darstellungen erkannt, so geht der Server davon aus, dass der Anwender in die Anlage eingegriffen hat.
 Er sperrt dann für eine bestimmte Zeit (in base.xml definiert) die GUI-Command-Ausführung.
