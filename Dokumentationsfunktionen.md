@@ -93,7 +93,7 @@ Diese Dokumentation hat folgende 3 Spalten:
 
 Spalte    | Bedeutung
 --------- | --------------
-direction | Bezogen auf die Seite des Smarthome-Systems. _Publish_ bedeutet, dass das Smarthome-System der Sender ist, bei _subscribe_ versendet der SolvisSmartHomeServer die Daten.
+direction | Bezogen auf die Seite des SolvisSmatHomeServers. _Publish_ bedeutet, dass der SolvisSmatHomeServers der Sender ist, bei _subscribe_ versendet das Smarthome-System die Daten.
 topic     | Das komplette MQTT-Topic berücksichtigt die in der _base.xml_ definierten MQTT-Daten.
 comment   | Eine Kurzbeschreibung des Topics.
 
