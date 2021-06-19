@@ -103,6 +103,7 @@ Zusätzlich wird das Ende der Abarbeitung der gesamten Queue in dem SolvisStatus
 SolvisStatus          | Bedeutung
 --------------------- | --------------
 CONTROL_FINISHED      | Die Queue ist abgearbeitet.
+CONTROL_MONITORING    | Der Server beobachtet aktuell einen oder mehrer Screens der SolvisControl (Beispiel: Nachheizen).
 CONTROL_READ_ONGOING  | Es befindet sich noch mindestens ein lesender Zugriff in der Queue.
 CONTROL_WRITE_ONGOING | Es befindet sich noch mindestens ein schreibender Zugriff in der Queue.
 
