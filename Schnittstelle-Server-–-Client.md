@@ -374,6 +374,7 @@ GUI_COMMANDS_ENABLE          | Der Server kann wieder auf das GUI der SolvisCont
 SCREEN_RESTORE_INHIBIT       | Nach jedem GUI-Zugriff des Servers wird normalerweise auf den ursprünglich vom User selektierte Bildschirm zurück gegangen. Dieses Verhalten kann mit diesem Befehl verhindert werden.
 SCREEN_RESTORE_ENABLE        | Gegenstück zu SCREEN_RESTORE_INHIBIT
 SERVICE_RESET                | Wurde ein Service-Zugriff erkannt (z.B. Schornsteinfeger), führt der Server 2h keinen GUI-Befehle mehr aus. Mit diesem Befehl kann dieses Verhalten vorzeitig aufgehoben werden.
+SERVICE_TRIGGER              | Ein Service-Zugriff wird getriggert (simuliert), ohne dass die Service-Seiten manuell aufgesucht werden müssen.
 UPDATE_CHANNELS              | Sämtliche Channels können mit diesem Befehl aktualisiert werden, welche nur über das GUI gelesen werden können wie z.B. Laufzeiten Brenner, Solarpumpe, Vorlauftemperatur Soll.
 
 ### SELECT_SCREEN
