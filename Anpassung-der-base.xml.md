@@ -71,9 +71,24 @@ Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 			<tns:Durations>
 				<!-- <tns:Duration id="ModeChange" time_ms="3500" /> -->
 			</tns:Durations>
-			<tns:FixChannelValues>
-				<!-- tns:ChannelValue id="C47.Puffer_dT_Start" value="12" -->
-			</tns:FixChannelValues>
+			<tns:ChannelOptions>
+				<!--
+					<tns:Channel id="C47.Puffer_dT_Start" type="fix"
+						value="12" />
+					<tns:Channel id="X01.BrennerStarts" type="add"
+						value="65536" />
+				-->
+				<tns:Channel id="S03.Speicherreferenztemperatur"
+					powerOnDelay_s="600" />
+				<tns:Channel id="S04.Heizungspuffertemperatur_oben"
+					powerOnDelay_s="600" />
+				<tns:Channel id="S09.Heizungspuffertemperatur_unten"
+					powerOnDelay_s="600" />
+				<tns:Channel id="S10.Aussentemperatur"
+					powerOnDelay_s="900" />
+				<tns:Channel id="RF1.Raumfuehler_HK1"
+					powerOnDelay_s="1500" />
+			</tns:ChannelOptions>
 
 		</tns:Unit>
 	</tns:Units>
@@ -265,13 +280,42 @@ Durch diese Sektion können noch die Kanalnamen und optional deren Einheiten den
 
 Hierbei ist die _Id_ der Präfix des zu ändernden Kanalnamens, z.B. A01, S01 etc., _Kanalname_ der neue Name des Kanals und _Unit_ die Einheit. Das Attribut _unit_ ist optional.
 
-### FixChannelValues (ab 01.04.00)
+### ChannelOptions (ab 01.05.00)
 
-Durch diese Sektion können Kanäle mit bestimmten Werten vorbelegt werden. Aktuell sinnvoll (Stand 2.6.2021) ist es nur für den Kanal _C47.Puffer_dT_Start_. Näheres siehe unter [Nachheizen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#nachheizen). Mit folgendem Tag kann dann ein bestimmter Wert für einen Kanal definiert werden:
+Durch diese Sektion können Kanäle mit bestimmten Werten vorbelegt werden oder auch mittels konstanten Werten modifiziert werden. Außerdem kann dadurch bestimmt werden, dass Sensoren erst später erfasst werden. Die Temperatursensoren der SolvisMax sind nach dem PowerOn noch nicht sehr genau. Wenn Genauigkeit erforderlich ist z.B. abhängig von diesen etwas zu steuern, dann dürfen die nach dem PowerOn nicht zu früh ausgewertet werden. Das kann der SolvisSmarthomeServer übernehmen. Erst wenn eine einstellbare Zeit verstrichen ist, werden die Werte der entsprechenden Kanäle zum Smarthome-System übertragen
 
-`<tns:ChannelValue id="`_Id_`" value="`_Wert_`"/>`
+Aktuell sinnvoll (Stand 20.11.2021) ist eine fixe Festlegung für den Kanal _C47.Puffer_dT_Start_. Näheres siehe unter [Nachheizen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Besonderheiten#nachheizen).
 
-Hierbei ist die _Id_ der Kanalnamee, z.B. "C47.Puffer_dT_Start", _Wert_ der Wert, mit dem der Kanl vorbelegt wird.
+Eine Korrektur sind für die Brennerstarts _X01.BrennerStarts_ und _X03.BrennerStufe2Starts_ sinnvoll. Die Brennerstarts werden grafisch aus der SolvisControl gelesen und als Kanal _C01.StartsBrenner_ erfasst. Bei der SolvisMax6 wurde für diesen Zähler nur mit 16 Bit realisiert. Dadurch erfolgt nach 65536 Brennerstarts ein Überlauf und der Wert ist dann wieder 0.
+
+Das Channel-Tag der ChannelOptions ist wie folgt definiert:
+
+`<tns:Channel id="`_Id_`" type="`_Typ_`" value="`_Wert_`" powerOnDelay_s="`_Delay_`" />`
+
+Hierbei sind:
+
+Name  | optional | Bedeutung
+----- | -------- | ----------------
+Id    |          | Id des Kanals
+Typ   |    X     | Typ der Kanalmodifikation. Mögliche Werte siehe Tabelle weiter unten.
+Wert  |    X     | Wert der Kanalmodifikation
+Delay |    X     | Zeit in s, die nach einem Power-On der Anlage vergehen muss, bis der Sensorwert des Kanals erfasst wird. Die Delays nach dem Power-On sind nur dann wirksam, wenn das Attribut _delayAfterSwitchingOnEnable_ des Unit-Tags den Wert _true_ besitzt. 
+
+Wen Typ definiert ist muss auch ein Wert definiert sein, das gilt genauso auch umgekehrt.
+
+Folgende Modifikations-Typen sind aktuell möglich:
+
+Typ  | Bedeutung
+---- | ----------------
+fix  | Der Kanal wird auf den festen Wert "Wert" gesetzt.
+add  | "Wert" wird als Offset auf den ausgelesenen/berechneten Wert addiert.
+mult | Um den Faktor "Wert" wird der Kanal korrigiert.
+
+Die typen _add_ und _mult_ haben nur Auswirkung auf die Daten, welche an das Smarthome-System gesendet werden. Intern haben diese Korrekturen keine Wirkung.
+
+Einige Beispiele sind in der _base.xml_ zu finden.
+
+
 
 ### Anpassungen für eine Anlagen-Störungs-Mail
 
