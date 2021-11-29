@@ -288,7 +288,7 @@ Eine Korrektur sind für die Brennerstarts _X01.BrennerStarts_ und _X03.BrennerS
 
 Das Channel-Tag der ChannelOptions ist wie folgt definiert:
 
-`<tns:Channel id="`_Id_`" fix="`_Fix_`" offset="`_Offset_`" factore="`_Factort_`" powerOnDelay_s="`_Delay_`" />`
+`<tns:Channel id="`_Id_`" fix="`_Fix_`" offset="`_Offset_`" factor="`_Factor_`" powerOnDelay_s="`_Delay_`" />`
 
 Hierbei sind:
 
@@ -298,7 +298,9 @@ Id      |          | Id des Kanals
 Fix     |    X     | Der Kanal wird auf diesen festen Wert gesetzt.
 Factor  |    X     | Der Wert des Kanals wird mit diesem Faktor multipliziert.
 Offset  |    X     | Auf den Wert des Kanals wird dieser Offset addiert.
-Delay   |    X     | Zeit in s, die nach einem Power-On der Anlage vergehen muss, bis der Sensorwert des Kanals erfasst wird. Die Delays nach dem Power-On sind nur dann wirksam, wenn das Attribut _delayAfterSwitchingOnEnable_ des Unit-Tags den Wert _true_ besitzt. 
+Delay   |    X     | Zeit in s, die nach einem Power-On der Anlage vergehen muss, bis der Sensorwert des Kanals erfasst wird. Die Delays nach dem Power-On sind nur dann wirksam, wenn das Attribut _delayAfterSwitchingOnEnable_ des Unit-Tags den Wert _true_ besitzt.
+
+Ist in den Optionen für einen Kanal die Attribute factor und offset definiert, wird der Wert erst mit dem Faktor multipliziert, anschließend wird der Offset aufaddiert.
 
 Einige Beispiele sind in der _base.xml_ zu finden.
 
