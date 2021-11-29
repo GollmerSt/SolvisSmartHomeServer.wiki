@@ -73,10 +73,8 @@ Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 			</tns:Durations>
 			<tns:ChannelOptions>
 				<!--
-					<tns:Channel id="C47.Puffer_dT_Start" type="fix"
-						value="12" />
-					<tns:Channel id="X01.BrennerStarts" type="add"
-						value="65536" />
+					<tns:Channel id="C47.Puffer_dT_Start" fix="12" />
+					<tns:Channel id="X01.BrennerStarts" offset="65536" />
 				-->
 				<tns:Channel id="S03.Speicherreferenztemperatur"
 					powerOnDelay_s="600" />
@@ -290,28 +288,17 @@ Eine Korrektur sind für die Brennerstarts _X01.BrennerStarts_ und _X03.BrennerS
 
 Das Channel-Tag der ChannelOptions ist wie folgt definiert:
 
-`<tns:Channel id="`_Id_`" type="`_Typ_`" value="`_Wert_`" powerOnDelay_s="`_Delay_`" />`
+`<tns:Channel id="`_Id_`" fix="`_Fix_`" offset="`_Offset_`" factore="`_Factort_`" powerOnDelay_s="`_Delay_`" />`
 
 Hierbei sind:
 
-Name  | optional | Bedeutung
------ | -------- | ----------------
-Id    |          | Id des Kanals
-Typ   |    X     | Typ der Kanalmodifikation. Mögliche Werte siehe Tabelle weiter unten.
-Wert  |    X     | Wert der Kanalmodifikation
-Delay |    X     | Zeit in s, die nach einem Power-On der Anlage vergehen muss, bis der Sensorwert des Kanals erfasst wird. Die Delays nach dem Power-On sind nur dann wirksam, wenn das Attribut _delayAfterSwitchingOnEnable_ des Unit-Tags den Wert _true_ besitzt. 
-
-Wen Typ definiert ist muss auch ein Wert definiert sein, das gilt genauso auch umgekehrt.
-
-Folgende Modifikations-Typen sind aktuell möglich:
-
-Typ  | Bedeutung
----- | ----------------
-fix  | Der Kanal wird auf den festen Wert "Wert" gesetzt.
-add  | "Wert" wird als Offset auf den ausgelesenen/berechneten Wert addiert.
-mult | Um den Faktor "Wert" wird der Kanal korrigiert.
-
-Die typen _add_ und _mult_ haben nur Auswirkung auf die Daten, welche an das Smarthome-System gesendet werden. Intern haben diese Korrekturen keine Wirkung.
+Name    | optional | Bedeutung
+------- | -------- | ----------------
+Id      |          | Id des Kanals
+Fix     |    X     | Der Kanal wird auf diesen festen Wert gesetzt.
+Factor  |    X     | Der Wert des Kanals wird mit diesem Faktor multipliziert.
+Offset  |    X     | Auf den Wert des Kanals wird dieser Offset addiert.
+Delay   |    X     | Zeit in s, die nach einem Power-On der Anlage vergehen muss, bis der Sensorwert des Kanals erfasst wird. Die Delays nach dem Power-On sind nur dann wirksam, wenn das Attribut _delayAfterSwitchingOnEnable_ des Unit-Tags den Wert _true_ besitzt. 
 
 Einige Beispiele sind in der _base.xml_ zu finden.
 
