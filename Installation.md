@@ -17,7 +17,7 @@ Die installierte Version kann dann über
 
 angezeigt werden.
 
-Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_261, auf der Linux-Seite (Raspbian) mittels OpenJDK 9.
+Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_261, auf der Linux-Seite (Raspbian) mittels OpenJDK 9, OpenJDK11 (seit Mai 2021).
 
 # SolvisSmartHome-Server Linux-Installation
 ### Dateien des Linux-Installationspaketes
