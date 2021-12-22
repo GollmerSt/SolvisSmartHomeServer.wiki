@@ -81,3 +81,20 @@ Auf folgender Seite finden sich die Tags der älteren Versionen:
 * Im Verzeichnis "SolvisSmartHomeServer-xx.yy.zz\SolvisSmartHomeServer Package" befindet sich dann die Einzeldateien der damals freigegeben Version
 
 Für Git-Insider kann man sich natürlich auch direkt an das Repository hängen und sich den entsprechenden Tag holen.
+
+# Was unter Linux bei einem Wechsel von einer niedrigeren Version als V01.05.01 zu beachten ist
+
+Von der Version V01.05.01 an wurde das Linux-Makefile so geändert, dass der SolvisSmartHomeServer in einem anderen Verzeichnis installiert wird und unter dem User *solvis* läuft.
+
+Nach dem Update kann man daher den bisherigen Ordner */opt/SolvisSmartHomeServer* mit der alten Installation löschen. Das erfolgt am einfachsten mit folgendem Befehl:
+
+`sudo rm -r /opt/SolvisSmartHomeServer`
+
+Übernimmt man die Änderung `writablePathLinux="/opt/solvis"` des *writablePathLinux* in seiner eigenen *base.xml*, dann kann man den Ordner *SolvisServerData* in dem alten *writablePathLinux* löschen.
+
+Andernfalls muss man die Rechte für diesen Ordner ändern, da nun der User *solvis* dort Zugriffsmöglcihkeiten erhalten muss. Dazu kann man folgenden Befehl verwenden:
+
+`sudo chown -r solvis writablePathLinux/SolvisServerData`
+
+Es gibt natürlich auch noch andere Möglcihkeiten, so kann man auch den User *solvis* in die Gruppe des Ordners einbeziehen. Dazu sollte man die Rechteverwaltungsdokumentationen von Linux zu Rate ziehen.
+
