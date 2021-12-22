@@ -10,7 +10,7 @@ Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 	xsi:schemaLocation="http://www.example.org/control base.xsd ">
 	<tns:ExecutionData timeZone="Europe/Berlin"
 		port="10735"
-		writablePathLinux="/opt/fhem"
+		writablePathLinux="/opt/solvis"
 		writeablePathWindows="C:\JavaPgms\SolvisSmartHomeServer\log"
 		echoInhibitTime_ms="2000" />
 	<tns:Units>
@@ -136,7 +136,7 @@ Folgende Werte des obigen XML-Files müssen entsprechend der beim Anwender vorli
 
 Wert                         | Bedeutung
 ---------------------------- | ---------
-writablePathLinux            | Pfad (für Linux), in dem der Server seine Dateien ablegt
+writablePathLinux            | Pfad (für Linux), in dem der Server seine Dateien ablegt (default: /opt/solvis)
 writeablePathWindows         | Pfad (für Windows), in dem der Server seine Dateien ablegt
 id                           | ID der Solvis-Anlage, entspricht in FHEM dem Gerätenamen
 fwLth2_21_02A                | Die Solvis-RemoteControl-Firmwares vor der Version 2.21.02A haben einen Bug, der durch Setzen dieses Attributes auf „true“ umgangen wird. Da bei der Umgehung dieses Bugs eine Fehlermeldung ignoriert wird, sollte man auf eine neuere Firmware updaten.
