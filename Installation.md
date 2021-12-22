@@ -36,6 +36,16 @@ DebugSolvisSmartHomeServer.service       | SystemD-Datei für die Service-Einric
 CHANGES.txt                              | Datei mit den Änderungen
 73_SolvisClient.pm                       | FHEM-Modul
 
+### User Kennung *solvis* ab V01.05.01
+
+Bis zur Version V01.05.00 lief der SolvisSmartHomeServer unter der User-Kennung *fhem*. Damit auch User ohne FHEM das Makefile so verwenden können, wie es ist, läuft ab V01.05.01 der Server unter dem User *solvis*.
+
+Dieser User *solvis* legt das Makefile bei der Installation an. Es ist ein User, für den kein Login möglich ist. Sein Home-Directory liegt unter */opt/solvis* und wird ebenfalls vom Makefile angelegt.
+
+Wie später bei den Änderungen der Anpassung der *base.xml* beschrieben, benötigt der SolvisSmartHomeServer ein beschreibaren Ordner. Default-mäßig ist in der *base.xml* seit der V01.05.01 dort der Pfad */opt/solvis* definiert. Vor dieser Version war es */opt/fhem*. Das war jedoch ungünstig, wenn man es auf einem System installieren wollte, wo kein FHEM vorliegt.
+
+Wenn man das verzeichnis */opt/solvis* nutzt, erzeugt das Makefile dieses Verzeichnis (falls nicht vorhanden) und setzt die notwendigen Rechte.  Wenn der Anwender ein anderes Verzeichnis wählt, muss er selber dafür sorgen, dass dieses Verzeichnis existiert und vom User *solvis* beschrieben werden kann entweder in dem dieser Orner dem User *solvis* gehört, der User *solvis* der Gruppe des Orners zugehörig ist oder (weniger zu empfehlen) für alle schreibberechtigt ist.
+
 ### Anpassung der Datei *base.xml*
 
 Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Seite [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
