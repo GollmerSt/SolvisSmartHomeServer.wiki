@@ -160,12 +160,20 @@ debug                 | Der Server wird gestartet, wobei die VM mit einer agentl
 
 Das Makefile geht von folgenden Vorgaben aus:
 
-1. FHEM liegt im Verzeichnis _/opt/fhem_
-1. Der SolvisSmartHomeServer wird im Verzeichnis _/opt/SolvisSmartHomeServer_ installiert
+1. FHEM (falls vorhanden) liegt im Verzeichnis _/opt/fhem_
+1. Der SolvisSmartHomeServer wird im Verzeichnis _/opt/solvis/SolvisSmartHomeServer_ installiert
+1. Der Server läuft unter dem User *solvis*
 
 Ist das System etwas anders konfiguriert, ist der Header des Makefiles anzupassen. Im Header des Makefiles finden sich dazu folgende Variablen:
 
 Name      | Bedeutung
 --------- | ---------
 fhemDir   | Installationsverzeichnis von FHEM
-solvisDir | Installationsverzeichnis für den SolvisSmartHomeServer
+account   | User-Namen unter dem der Server läuft
+serverDir | Installationsverzeichnis für den SolvisSmartHomeServer
+
+Mit dem Release V01.05.01 wurde das Makefile so geändert, das hier normalerweise keine Anpassungen mehr notwendig sind, auch dann nicht, wenn kein FHEM auf dem System existiert. Der Server läuft seit V01.05.01 nicht mehr unter dem User *fhem* sondern unter dem User *solvis*. Außerdem ist das Default vom *writablePathLinux* im *base.xml* auf /opt/solvis geändert worden, ein Verzeichnis, dass das Makefile in der Grundkonfiguration automatisch erstellt und mit den entsprechenden Benutzerrechten versieht.
+
+Es empfiehlt sich seit dem Rrelease V01.05.01 daher nicht diese Einträge zu ändern.
+
+Will man es denoch ändern, ist zu beachten, dass man die Service-Datei *SolvisSmartHomeServer.service* möglicherweise ebenfalls ändern muss. Dort steht der Aufruf des Servers sowie der Usernamen drin.   
