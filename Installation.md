@@ -17,7 +17,7 @@ Die installierte Version kann dann über
 
 angezeigt werden.
 
-Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_261, auf der Linux-Seite (Raspbian) mittels OpenJDK 9, OpenJDK11 (seit Mai 2021).
+Getestet wurde es auf Windows mit der Oracle-JRE-Version jre1.8.0_261, auf der Linux-Seite (Raspbian) mittels OpenJDK 8 .. 11.
 
 # SolvisSmartHome-Server Linux-Installation
 ### Dateien des Linux-Installationspaketes
@@ -36,19 +36,21 @@ DebugSolvisSmartHomeServer.service       | SystemD-Datei für die Service-Einric
 CHANGES.txt                              | Datei mit den Änderungen
 73_SolvisClient.pm                       | FHEM-Modul
 
-### User Kennung *solvis* ab V01.05.01
+### User Kennung _solvis_ ab V01.05.01
 
-Bis zur Version V01.05.00 lief der SolvisSmartHomeServer unter der User-Kennung *fhem*. Damit auch User ohne FHEM das Makefile so verwenden können, wie es ist, läuft ab V01.05.01 der Server unter dem User *solvis*.
+Bis zur Version V01.05.00 lief der SolvisSmartHomeServer unter der User-Kennung _fhem_. Damit auch User ohne FHEM das Makefile so verwenden können, wie es ist, läuft ab V01.05.01 der Server unter dem User _solvis_.
 
-Dieser User *solvis* legt das Makefile bei der Installation an. Es ist ein User, für den kein Login möglich ist. Sein Home-Directory liegt unter */opt/solvis* und wird ebenfalls vom Makefile angelegt.
+Dieser User _solvis_ legt das Makefile bei der Installation an. Es ist ein User, für den kein Login möglich ist. Sein Home-Directory liegt unter _/opt/solvis_ und wird ebenfalls vom Makefile angelegt.
 
-Wie später bei den Änderungen der Anpassung der *base.xml* beschrieben, benötigt der SolvisSmartHomeServer ein beschreibaren Ordner. Default-mäßig ist in der *base.xml* seit der V01.05.01 dort der Pfad */opt/solvis* definiert. Vor dieser Version war es */opt/fhem*. Das war jedoch ungünstig, wenn man es auf einem System installieren wollte, wo kein FHEM vorliegt.
+Wie später bei den Änderungen der Anpassung der _base.xml_ beschrieben, benötigt der SolvisSmartHomeServer ein beschreibaren Ordner. Default-mäßig ist in der _base.xml_ seit der V01.05.01 dort der Pfad _/opt/solvis_ definiert. Vor dieser Version war es _/opt/fhem_. Das war jedoch ungünstig, wenn man es auf einem System installieren wollte, wo kein FHEM vorliegt.
 
-Wenn man das verzeichnis */opt/solvis* nutzt, erzeugt das Makefile dieses Verzeichnis (falls nicht vorhanden) und setzt die notwendigen Rechte.  Wenn der Anwender ein anderes Verzeichnis wählt, muss er selber dafür sorgen, dass dieses Verzeichnis existiert und vom User *solvis* beschrieben werden kann entweder in dem dieser Orner dem User *solvis* gehört, der User *solvis* der Gruppe des Orners zugehörig ist oder (weniger zu empfehlen) für alle schreibberechtigt ist.
+Wenn man das verzeichnis _/opt/solvis_ nutzt, erzeugt das Makefile dieses Verzeichnis (falls nicht vorhanden) und setzt die notwendigen Rechte.  Wenn der Anwender ein anderes Verzeichnis wählt, muss er selber dafür sorgen, dass dieses Verzeichnis existiert und vom User _solvis_ beschrieben werden kann entweder in dem dieser Owner dem User _solvis_ gehört, der User _solvis_ der Gruppe des Orners zugehörig ist oder (weniger zu empfehlen) für alle schreibberechtigt ist.
 
-### Anpassung der Datei *base.xml*
+Nur der Make-Aufruf `sudo make uninstallAll` löscht sowohl das angelegte Verzeichnis _/opt/solvis_ zusammen mit dem User _solvis_. Days erfogt nur dann, wenn im Verzeichnnis _/opt/solvis_ und dessen Unterverzeichnisse keine zusätzlichen Dateien hinzugekommen sind, die weder vom Makefile noch vom SolvisSmartHomeServer angelegt wurden.
 
-Im Paket liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Seite [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
+### Anpassung der Datei _base.xml_
+
+Im Paket liegt die Datei _base.xml.new_. Diese ist in _base.xml_ umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Seite [Anpassung der _base.xml_](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
 
 ### Installation des Servers mittels Make
 
@@ -71,21 +73,21 @@ Nur wenn der SolvisSmartHome-Server nicht auf dem gleichen System wie Fhem läuf
 installiert nur den SolvisSmartHomeServer.
 
 ###	Generieren der AES-Schlüssel für das Solvis-Zugriffspasswort sowie für die Mail
-Ab Version 1.00.02 sind die Passworte AES-256-Verschlüsselt in die *base.xml* einzutragen. Nur das Passwort der Solvis-Anlage kann – wegen der Abwärtskompatibilität - NOCH im Klartext eingetragen werden. Auf längere Sicht sollte jedoch auch bei der Solvis-Anlage auf das verschlüsselte Password übergegangen werden. Um die verschlüsselten Passworte zu erhalten, ist das Makefile wie folgt aufzurufen:
+Ab Version 1.00.02 sind die Passworte AES-256-Verschlüsselt in die _base.xml_ einzutragen. Nur das Passwort der Solvis-Anlage kann – wegen der Abwärtskompatibilität - NOCH im Klartext eingetragen werden. Auf längere Sicht sollte jedoch auch bei der Solvis-Anlage auf das verschlüsselte Password übergegangen werden. Um die verschlüsselten Passworte zu erhalten, ist das Makefile wie folgt aufzurufen:
 
 > `sudo make crypt`
 
 Es wird dann anschließend nach dem zu verschlüsselnden Wort gefragt. Danach erfolgt die Ausgabe des verschlüsselnden Wertes.
-Diesen Befehl kann man auch schon aufrufen, bevor man die *base.xml* fertig bearbeitet hat.
+Diesen Befehl kann man auch schon aufrufen, bevor man die _base.xml_ fertig bearbeitet hat.
 
 ### Senden einer Testmail
 Um die Funktionalität der Mail zu testen, kann das Makefile wie folgt gestartet werden:
 
 > `sudo make testmail`
 
-Anschließend wird mit den Daten der *base.xml*-Datei eine Testmail verschickt. Diese Make-Funktion arbeitet lokal in dem Verzeichnis, in dem das Makefile liegt und berücksichtigt die dort liegende *base.xml*.
+Anschließend wird mit den Daten der _base.xml_-Datei eine Testmail verschickt. Diese Make-Funktion arbeitet lokal in dem Verzeichnis, in dem das Makefile liegt und berücksichtigt die dort liegende _base.xml_.
 
-Sollte man beim Austesten des Mail-Versands die *base.xml* geändert haben, ist anschließend noch ein `sudo make update` notwendig.
+Sollte man beim Austesten des Mail-Versands die _base.xml_ geändert haben, ist anschließend noch ein `sudo make update` notwendig.
 
 ### Anlernen der Grafiken (gilt nur bis Version 1.02.00)
 Nach `sudo make install` oder `sudo make installSolvis` kann der Server auf dem System ausgeführt werden.
@@ -121,7 +123,7 @@ Ist der Lernvorgang erfolgreich, ist der Server als Service einzurichten. Das er
 
 > `make installService`
 
-Hierbei werden die Datei *SolvisSmartHomeServer.service* bzw. *DebugSolvisSmartHomeServer.service* in das Verzeichnis `/etc/systemd/system` abgelegt, anschließend der Service enabled und gestartet.
+Hierbei werden die Datei _SolvisSmartHomeServer.service_ bzw. _DebugSolvisSmartHomeServer.service_ in das Verzeichnis `/etc/systemd/system` abgelegt, anschließend der Service enabled und gestartet.
 
 Man kann auch dem Server im Debug-Mode starten. Diese Art ermöglicht es, den Server Remote zu debuggen. Näheres im Anhang unter den [Make-Aufrufen](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anhang#das-makefile) zu finden.
 
@@ -189,7 +191,7 @@ neu starten. Alternativ kann natürlich der Fhem-Service direkt unter Linux mit 
 > Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Starten des Servers (ab Version 1.2.1) automatisch ein Learning gestartet. Erst nach dem Learning werden die Client-/MQTT-Schnittstellen geöffnet. In diesem Fall kann es ca. 5-10 Minuten (Je nach Anlagen-Konfiguration) dauern, bis der Zugriff des Smart-Home-Systems möglich ist. Bei späteren Serverstarts erfolgt dieser Lernvorgang nicht mehr.
 
 ### Erneutes Anlernen der Grafik
-Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
+Sollte jemand die _control.xml_ an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte _control.xml_-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
 
 Wer ihn von Hand anstoßen und beobachten will kann folgenden Make-Aufruf nutzen:
 
@@ -204,20 +206,21 @@ Das Programmpaket kann mit folgendem Make-Befehl deinstalliert werden:
 
 Dieser Befehl löscht die vom Makefile angelegten Dateien. Auch der Dienst wird abgemeldet.
 
-Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Dateien, Steuerfiles, Sicherungadateien, so sollte man folgenden Make-Befehl nutzen:
+Will man wirklich alles löschen, auch die vom SmartHomeServer angelegten Log-Dateien, Steuerfiles, Sicherungadateien sowie den angelegten User _solvis_ mit dessen Userverzeichnis (siehe auch [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Installation/_edit#user-kennung-solvis-ab-v010501)), so sollte man folgenden Make-Befehl nutzen:
 
 > `sudo make uninstallAll`
 
 ### Veränderungen am Linux-System durch die Installation und durch das Programm
 
 * Die Datei _73_SolvisClient.pm_ wird in den Ordner _/opt/fhem/FHEM_ kopiert
-* Es wird ein Ordner _/opt/SolvisSmartHomeServer_ angelegt
-* In diesen werden die Dateien *base.xml*, _base.xsd_ und _SolvisSmartHomeServer.jar_ kopiert und mit entsprechenden Rechten versehen
+* Es wird ein User _solvis_ mit dem Home-Verzeichnis _/opt/solvis_ angelegt.
+* Es wird ein Ordner _/opt/solvis/SolvisSmartHomeServer_ angelegt
+* In diesen werden die Dateien _base.xml_, _base.xsd_ und _SolvisSmartHomeServer.jar_ kopiert und mit entsprechenden Rechten versehen
 * In den Ordner _/etc/systemd/system_ wird die Datei _SolvisSmartHomeServer.service_ sowie  _DebugSolvisSmartHomeServer.service_ kopiert
 * Durch den Befehl `systemctl enable SolvisSmartHomeServer` erstellt das System einen Link zur Datei _/etc/systemd/system/SolvisSmartHomeServer.service_ im Ordner _/etc/systemd/system/multi-user.target.wants_.
 * Durch den Befehl `systemctl enable DebugSolvisSmartHomeServer` erstellt das System einen Link zur Datei _etc/systemd/system/DebugSolvisSmartHomeServer.service_ im Ordner _/etc/systemd/system/multi-user.target.wants_
 
-Das Programm selber legt in das Verzeichnis _&lt;writablePathLinux&gt;/SolvisServerData_ folgende Dateien an:
+Das Programm selber legt in das Verzeichnis _&lt;writablePathLinux&gt;/SolvisServerData_ folgende Dateien an (Default: _/opt/solvis/SolvisServerData_):
 
 * _control.xml_, _control.xsd_, _graficData.xml_, _graficData.xsd_, _log4j2.xml_, _tinylog.properties_, _measurements.xml_ und _measurements.xsd_
 * Die Log-Dateien _solvis.log_, _solvis-tiny.log.*_, _solvis-error.log_
@@ -269,7 +272,7 @@ Die Einträge im Start-Menü haben folgende Bedeutung:
 
 Eintrag                             | Bedeutung
 ----------------------------------- | -------------------------------------------
-CreateCsv                           | Erstellt im Userverzeichnis eine CSV-formatierte Dokumentationsdatei mit den Kanälen der aktuellen Dokumentation. **Zu beachten:** Vorher muss ein Learning-Vorgang fehklerfrei ausgeführt worden sein.
+CreateCsv                           | Erstellt im Userverzeichnis eine CSV-formatierte Dokumentationsdatei mit den Kanälen der aktuellen Dokumentation. __Zu beachten:__ Vorher muss ein Learning-Vorgang fehklerfrei ausgeführt worden sein.
 Crypt                               | Aufruf zum Verschlüsseln der Passwörter
 Learn                               | Aufruf zum Anlernen der Solvis-Grafik
 Send testmail                       | Sendet eine Testmail
@@ -278,12 +281,12 @@ SolvisSmartHomeServer in DOS window | Server im DOS-Fenster starten
 Terminate                           | SolvisSmartHomeServer kontrolliert beenden
 Uninstall SolvisSmartHomeServer     | Server-Paket deinstallieren
 
-### Anpassung der Datei *base.xml*
+### Anpassung der Datei _base.xml_
 
-Im Installationsverzeichnis liegt die Datei *base.xml.new*. Diese ist in *base.xml* umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Page [Anpassung der *base.xml*](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
+Im Installationsverzeichnis liegt die Datei _base.xml.new_. Diese ist in _base.xml_ umzubenennen und dann entsprechend anzupassen. Die Anpassungsmöglichkeiten sind auf der Page [Anpassung der _base.xml_](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Anpassung-der-base.xml) beschrieben.
 
 ### Anlernen der Grafiken (gilt nur bis Version 1.02.00)
-Nachdem die base.xml angepasst wurde, muss der Server die Grafiken der Solvis-Anlage anlernen, wie [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms) erwähnt wird. Dazu ist er erst mal mittels des Startmenü-Eintrages *Learn* zu starten.
+Nachdem die base.xml angepasst wurde, muss der Server die Grafiken der Solvis-Anlage anlernen, wie [hier](https://github.com/GollmerSt/SolvisSmartHomeServer/wiki/Ablauf-des-Programms) erwähnt wird. Dazu ist er erst mal mittels des Startmenü-Eintrages _Learn_ zu starten.
 
 Nun beginnt das Lernen der Grafiken. Dieses Anlernen ist etwas kritisch. Man sollte dabei die Terminal-Ausgaben als auch den Solvis-Bildschirm im Auge behalten. Da die SolvisControl leider manchmal Touchs verschluckt, kann der Learn-Vorgang fehlerhaft sein. Ich habe sehr viel Aufwand dazu verwendet, dass dies erkannt wird und in den meisten Fällen wird auch richtig darauf reagiert und der fehlgelaufene Lern-Vorgang wird wiederholt. 100%ig ist es noch nicht, ganz selten muss man den Lernvorgang wiederholen.
 
@@ -325,9 +328,9 @@ Es empfiehlt sich den Server über den Startmenüeintrag SolvisSmartHomeServer i
 > Sollten sich die Grafik-Definitionen im neuen Programmpaket geändert haben, wird beim Programmsart automatisch der Lern-Vorgang gestartet. In dieser Zeit sind die MQTT- und Client-Schnittstelle noch nicht offen. Das Learning dauert ca. 5 Minuten!
 
 ### Erneutes Anlernen der Grafik
-Sollte jemand die *control.xml* an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte *control.xml*-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
+Sollte jemand die _control.xml_ an seine eigenen Wünschen anpassen oder enthält das Update-Paket ein aktualisierte _control.xml_-Datei ist immer ein neuer Lern-Vorgang auszuführen. Der erfolgt ab Version 1.2.1 mit dem Serverstart automatisch.
 
-Wer ihn von Hand anstoßen und beobachten will, kann über das Menü *Learn* den Vorgang von Hand anstoßen. Dabei öffnet sich ein DOS-Fenster, in dem man dann die einzelenn Schritte des Vorganges sieht.
+Wer ihn von Hand anstoßen und beobachten will, kann über das Menü _Learn_ den Vorgang von Hand anstoßen. Dabei öffnet sich ein DOS-Fenster, in dem man dann die einzelenn Schritte des Vorganges sieht.
 
 
 ### Deinstallation
