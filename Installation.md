@@ -44,9 +44,9 @@ Dieser User _solvis_ legt das Makefile bei der Installation an. Es ist ein User,
 
 Wie später bei den Änderungen der Anpassung der _base.xml_ beschrieben, benötigt der SolvisSmartHomeServer ein beschreibaren Ordner. Default-mäßig ist in der _base.xml_ seit der V01.05.01 dort der Pfad _/opt/solvis_ definiert. Vor dieser Version war es _/opt/fhem_. Das war jedoch ungünstig, wenn man es auf einem System installieren wollte, wo kein FHEM vorliegt.
 
-Wenn man das verzeichnis _/opt/solvis_ nutzt, erzeugt das Makefile dieses Verzeichnis (falls nicht vorhanden) und setzt die notwendigen Rechte.  Wenn der Anwender ein anderes Verzeichnis wählt, muss er selber dafür sorgen, dass dieses Verzeichnis existiert und vom User _solvis_ beschrieben werden kann entweder in dem dieser Owner dem User _solvis_ gehört, der User _solvis_ der Gruppe des Orners zugehörig ist oder (weniger zu empfehlen) für alle schreibberechtigt ist.
+Wenn man das Verzeichnis _/opt/solvis_ nutzt, erzeugt das Makefile dieses Verzeichnis (falls nicht vorhanden) und setzt die notwendigen Rechte.  Wenn der Anwender ein anderes Verzeichnis wählt, muss er selber dafür sorgen, dass dieses Verzeichnis existiert und vom User _solvis_ beschrieben werden kann entweder in dem dieser Owner dem User _solvis_ gehört, der User _solvis_ der Gruppe des Orners zugehörig ist oder (weniger zu empfehlen) für alle schreibberechtigt ist.
 
-Nur der Make-Aufruf `sudo make uninstallAll` löscht sowohl das angelegte Verzeichnis _/opt/solvis_ zusammen mit dem User _solvis_. Days erfogt nur dann, wenn im Verzeichnnis _/opt/solvis_ und dessen Unterverzeichnisse keine zusätzlichen Dateien hinzugekommen sind, die weder vom Makefile noch vom SolvisSmartHomeServer angelegt wurden.
+Nur der Make-Aufruf `sudo make uninstallAll` löscht sowohl das angelegte Verzeichnis _/opt/solvis_ zusammen mit dem User _solvis_. Das erfogt nur dann, wenn im Verzeichnnis _/opt/solvis_ und dessen Unterverzeichnisse keine zusätzlichen Dateien hinzugekommen sind, die weder vom Makefile noch vom SolvisSmartHomeServer angelegt wurden.
 
 ### Anpassung der Datei _base.xml_
 
