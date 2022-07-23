@@ -113,34 +113,34 @@ Es gibt keinen Status, der Anzeigt, dass es sowohl lesende als auch schreibende 
 
 # Erkennung grafisch gemeldeter Fehler und deren Behandlung
 
-Der Server beobachtet regelmäßig das Display der SolvisControl 2. Taucht darauf eine Fehlermeldung auf, dann wird dies vom Server erkannt und der Status wechselt in den Zustand ERROR.
+Der Server beobachtet regelmäßig das Display der SolvisControl 2. Taucht darauf eine Fehlermeldung auf, dann wird diese vom Server erkannt und der Status wechselt in den Zustand ERROR.
 
-Dabei gibt es folgende Zustandsmöglichkeiten der Anlgae:
+Dabei gibt es folgende Zustandsmöglichkeiten der Anlage:
 
 ### Fehlermeldungsbox ist im Display eingeblendet
 
 ![Fehlermeldung sichtbar](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/testFiles/images/Stoerung%205.png)
 
-Solange die Fehlermeldung auf dem Display sichtbar ist, ist die grafische Steuerung durch den Server über die SolvisControl 2 deaktiviert. Die Fehlermeldung bleibt daher weiterhin sichtbar. Erst wenn der Back-Button betätigt wird, kann die Anlage wieder über den Server gesteuert werden.
+Solange die Fehlermeldung auf dem Display sichtbar ist, ist die grafische Steuerung durch den Server über die SolvisControl 2 deaktiviert. Die Fehlermeldung bleibt weiterhin sichtbar. Erst wenn der Back-Button betätigt wird, kann die Anlage wieder über den Server gesteuert werden.
 
 Die Back-Button-Betätigung kann über 2 Methoden bewirkt werden:
 
-1.  Durch manuelles Drücken des Back-Buttons entweder über das WebInterfase der SolvisRemote oder an der SolvisControl 2 selber
-1.  Ist das Feature `ClearErrorMessageAfterMail` in der base.xml aktiviert (true) ist, dann wird im Fehlerfall versucht eine Mail mit der Hardcopy zu versenden. Ist der Versand erfolgreich, so erfolgt der Druck auf den Back-Button automatisiert. Nach dem Versand ist also ein Steuern der Anlage durch den Server wieder möglich.
+1.  Durch manuelles Drücken des Back-Buttons entweder über das WebInterfase der SolvisRemote oder an der SolvisControl 2 selber.
+1.  Ist das Feature `ClearErrorMessageAfterMail` in der base.xml aktiviert (true), dann wird im Fehlerfall versucht eine Mail mit der Hardcopy zu versenden. Ist der Versand erfolgreich, so erfolgt der Druck auf den Back-Button automatisiert. Nach dem Versand ist ein Steuern der Anlage durch den Server wieder möglich.
 
 ### Anlagenfehler noch vorhanden, die Fehlermeldungsbox ist jedoch nicht mehr sichtbar
 
-Wurde die Fehlermeldung wie oben beschrieben gelöscht, dann ist die Anlage natürlich noch weiter im Fehlermodus, dies wird nur im Home-Screen sichtbar:
+Wurde die Fehlermeldung wie oben beschrieben gelöscht, dann ist die Anlage noch weiter im Fehlermodus, dies wird nur im Home-Screen sichtbar:
 
 ![Home Screen mit Error-Button](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Home%20error%20Red.png)
 
 Dort, wo normalerweise die Uhrzeit und das Datum eingeblendet sind, erscheint ein blinkender Button mit einem Warn-Schild. Solange der Fehler vorliegt, ist auch dieser Error-Button im Home-Screen eingeblendet.
 
-Im Fehlerfall beobachtet der Server daher immer diesen HomeScreen. der Bildschirmschoner wird verhindert. Natürlich könne GUI-Befehle ausgeführt werden, wenn diese ausgeführt sind, erfolgt die Beobachtung des Home-Screens weiter. Erst wenn der Fehler nicht mehr vorhanden ist, wird der Bildschirmschoner nicht mehr unterdrückt und ein vorher manuell selektierter oder durch den Server-Befehl "SelectScreen" ausgewähler Screen wird wieder angefahren.
+Im Fehlerfall beobachtet der Server daher immer den HomeScreen, der Bildschirmschoner wird verhindert. Natürlich können weiterhin GUI-Befehle ausgeführt werden. Wenn diese ausgeführt sind, erfolgt die Beobachtung des Home-Screens weiter. Erst wenn Fehler nicht mehr vorhanden sind, wird der Bildschirmschoner nicht mehr unterdrückt und ein vorher manuell selektierter oder durch den Server-Befehl "SelectScreen" ausgewähler Screen wird wieder angefahren.
 
 **Zu beachten:**
 
-Ein Fehler erst verzögert gelöscht, d.h. nachdem im HomeScreen die Teit eingeblendet ist, vergeht noch einen gewisse Zeit, bis der ERROR-Status wieder gelöscht ist. Dies wurde erforderlich, da die Solvis-Anlage manchmal den vorhandenen Fehler löscht um in dann einige Minuten später wieder zu Melden.
+Ein Fehler wird verzögert gelöscht, d.h. nachdem im HomeScreen die Zeit eingeblendet ist, vergeht noch einen gewisse Zeit, bis der ERROR-Status wieder gelöscht ist. Dies wurde erforderlich, da die Solvis-Anlage manchmal den vorhandenen Fehler löscht um in dann einige Minuten später wieder zu Melden. Dies Zeit ist in der base.xml unter `resetErrorDelayTime_ms` einstellbar und sollte 300000 ms betragen.
 
 ### Features zur Beeinflussung der Fehlerbehandlung durch den SolvisSmartHomeServer
 
