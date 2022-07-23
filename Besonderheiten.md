@@ -110,3 +110,45 @@ CONTROL_WRITE_ONGOING | Es befindet sich noch mindestens ein schreibender Zugrif
 Anmerkung:
 
 Es gibt keinen Status, der Anzeigt, dass es sowohl lesende als auch schreibende Zugriffe in der Queue gibt. Aus meiner Sicht ist das unnötig, da ein Schreibender Zugriff immer vorrangig ist. Ob sich noch lesende Befehle in der Queue befinden, ist aus meiner Sicht in diesem Fall belanglos. Wenn sämtliche schreibenden Befehle ausgeführt wurde und es befinden sich noch lesende in der Queue, wird der Status CONTROL_READ_ONGOING an das Smarthome-System gesendet. Gibt es trifftige Gründe, diese Behandlung doch zu ändern, meldet Euch!
+
+## Erkennung grafisch gemeldeter Fehler und deren Behandlung
+
+Der Server beobachtet regelmäßig das Display der SolvisControl 2. Taucht darauf eine Fehlermeldung auf, dann wird dies vom Server erkannt und der Status wechselt in den Zustand ERROR.
+
+Dabei gibt es folgende Zustandmöglichkeiten der Anlgae:
+
+### Fehlermeldungsbox ist im Display eingeblendet
+
+![Fehlermeldung sichtbar](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/testFiles/images/Stoerung%205.png)
+
+Solange die Fehlermeldung auf dem Display sichtbar ist, ist die grafische Steuerung durch den Server über die SolvisControl 2 deaktiviert. Die Fehlermeldung bleibt daher weiterhin sichtbar. Erst wenn der Back-Button betätigt wird, kann die Anlage wieder über den Server gesteuert werden.
+
+Die Back-Button-Betätigung kann über 2 Methoden bewirkt werden:
+
+1.  Durch manuelles Drücken des Back-Buttons entweder über das WebInterfase der SolvisRemote oder an der SolvisControl 2 selber
+1.  Ist das Feature `ClearErrorMessageAfterMail` in der base.xml aktiviert (true) ist, dann wird im Fehlerfall versucht eine Mail mit der Hardcopy zu versenden. Ist der Versand erfolgreich, so erfolgt der Druck auf den Back-Button automatisiert. Nach dem Versand ist also ein Steuern der Anlage durch den Server wieder möglich.
+
+### Anlagenfehler noch vorhanden, die Fehlermeldungsbox ist jedoch nicht mehr sichtbar
+
+Wurde die Fehlermeldung wie oben beschrieben gelöscht, dann ist die Anlage natürlich noch weiter im Fehlermodus, dies wird nur im Home-Screen sichtbar:
+
+![Home Screen mit Error-Button](https://github.com/GollmerSt/SolvisSmartHomeServer/blob/master/docu/images/Home%20error%20Red.png)
+
+Dort, wo normalerweise die Uhrzeit und das Datum eingeblendet sind, erscheint ein blinkender Button mit einem Warn-Schild. Solange der Fehler vorliegt, ist auch dieser Error-Button im Home-Screen eingeblendet.
+
+Im Fehlerfall beobachtet der Server daher immer diesen HomeScreen. der Biöldschirschoner wird verhindert. Natürlich könne GUI-Befehle ausgeführt werden, wenn diese ausgeführt sind, erfolgt die Beobachtung des Home-Screens weiter. Erst wenn der Fehler nicht mehr vorhanden ist, wird der Bildschirmschoner nicht mehr unterdrückt und ein vorher manuell selektierter oder durch den Server-Befehl "SelectScreen" ausgewähler Screen wird wieder angefahren.
+
+**Zu beachten:**
+
+Ein Fehler erst verzögert gelöscht, d.h. nachdem im HomeScreen die Teit eingeblendet ist, vergeht noch einen geisse Zeit, bis der ERROR-Status wieder gelöscht ist. Dies wurde erforderlich, da die Solvis-Anlage manchmal den vorhandenen Fehler löscht um in dann einige Minuten später wieder zu Melden.
+
+### Features zur Beeinfluusung der Fehlwerbehandlung durch den SolvisSmartHomeServer
+
+Der Server hat in der base.xml meherer Features und Werte, mit dem man das Verhalten des Server im Anlagen-Fehlerfall beeinflussen kann:
+
+SolvisStatus          | Bedeutung
+--------------------- | --------------
+CONTROL_FINISHED      | Die Queue ist abgearbeitet.
+CONTROL_MONITORING    | Der Server beobachtet aktuell einen oder mehrere Screens der SolvisControl (Beispiel: Nachheizen). Es können andere Gui-Befehle ausgeführt werden, diese haben höhere Prio.
+CONTROL_READ_ONGOING  | Es befindet sich noch mindestens ein lesender Zugriff in der Queue.
+CONTROL_WRITE_ONGOING | Es befindet sich noch mindestens ein schreibender Zugriff in der Queue.
