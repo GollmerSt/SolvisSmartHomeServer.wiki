@@ -33,6 +33,7 @@ Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 			releaseBlockingAfterUserAccess_ms="300000"
 			releaseBlockingAfterServiceAccess_ms="3600000"
 			delayAfterSwitchingOnEnable="true"
+			resetErrorDelayTime_ms="300000"
 			ignoredFrameThicknesScreenSaver="3">
 
 			<tns:Extensions>
@@ -49,6 +50,7 @@ Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 				<tns:Feature id="DetectServiceAccess" value="false"/>
 				<tns:Feature id="PowerOffIsServiceAccess" value="false"/>
 				<tns:Feature id="SendMailOnError" value="false"/>
+				<tns:Feature id="SendMailOnErrorsCleared" value="false" />
 				<tns:Feature id="ClearErrorMessageAfterMail" value="false"/>
 				<tns:Feature id="Admin" value="false" />
 				<tns:Feature id="Min_Vorlauf_Temp" value="false"/>				
@@ -172,8 +174,9 @@ EquipmentTimeSynchronisation | true:	Synchronisation der sekundengenauen Laufzei
 UpdateAfterUserAccess        | true:	Nach jedem Anwenderzugriff werden automatisch die Anlagenparameter abgefragt
 DetectServiceAccess          | true:	Es werden die Service-Screens "Schornsteinfeger", "Nutzerauswahl", "Nutzerauswahl-Code" besonders behandlt, werden diese erkannt, sind sämtliche Gui-Actionen für 1h 	deaktiviert. Jeder Anwender-Eingriff in dieser Zeit triggert die Stunde erneut.
 PowerOffIsServiceAccess	     | true:	Wird ein Power-Off der Anlage erkannt, wird der wie ein Zugriff auf die Service-Screens behandelt (siehe vorheriges Element)
-SendMailOnError	True         | Wird das Fehlerfenster oder der Fehler-Button erkannt, wird einen Mail versendet
-ClearErrorMessageAfterMail   | true:	Im Fehlerfall der Solvis-Anlage erscheint eine Message-Box auf dem Bildschirm. Wenn die Mail eingerichtet ist wird eine Hardcopy dieser Messagebox per Mail versendet. Ist das erfolgt  wird mit der „<“-Taste die MessageBox verlassen und die GUI-Steuerung bleibt erhalten. Im anderen Fall ist die GUI-Steuerung unterdrückt.
+SendMailOnError              | true:    Wird das Fehlerfenster oder der Fehler-Button erkannt, wird einen Mail versendet.
+SendMailOnErrorsCleared      | true:    Verschwindet der Fehler-Button der Solvis-Anlage, wird eine Error-Cleared-Message (verzögert) versendet.
+ClearErrorMessageAfterMail   | true:	Im Fehlerfall der Solvis-Anlage erscheint eine Message-Box auf dem Bildschirm. Wenn die Mail eingerichtet ist wird eine Hardcopy dieser Messagebox per Mail versendet. Ist das erfolgt  wird mit der „<“-Taste die MessageBox verlassen und die GUI-Steuerung bleibt erhalten. Im anderen Fall ist die GUI-Steuerung unterdrückt, bis die „<“-Taste manuell gedrückt wird.
 Min_Vorlauf_Temp             | true:    Das Auslesen und Einstellen der minimalen Vorlauftemperatur eines Heizkreises ist möglich
 BetriebsartVT_HK             | true:    Das Auslesen und Einstellen der Betriebsart der Vorlauftemperatur (Kurve/Fix) samp deren Parameter wird ermöglicht.
 WW_Pumpe_Min_Laufzeit        | true:    Die minimale Laufzeit der Zirkulationspumpe des Heißwasserkreislaufes kann ausgelesen und modifiziert werden
@@ -231,6 +234,7 @@ delayAfterSwitchingOnEnable          | Bestimmte Sensoren benötigen bei meiner 
 defaultReadMeasurementsInterval_ms   | Ab V01.02.11 obsolet (durch die beiden nächsten Attribute ersetzt): Gibt die Zeit vor, in welchem Abstand die Messwerte der Solvis-Anlage gelesen werden.
 measurementsInterval_s               | Gibt die Zeit vor, in welchem Abstand die meisten Messwerte der Solvis-Anlage gelesen werden.
 measurementsIntervalFast_s           | Gibt die Zeit vor, in welchem Abstand die Ax-Messwerte der Solvis-Anlage gelesen werden.
+resetErrorDelayTime_ms               | Die Solvis-Anlage setzt bei manchen Fehlern im Fehlerfall die Meldung zurück um sie kurz darauf wieder zu bringen. Aus diesem Grund wird der Fehlerstatus um 5 Minuten (Default-Wert) verzögert zurück gesetzt, damit in diesem Fall der Fehlerstatus gesetzt bleibt, falls der Fehler erneut gemeldet wird.
 ignoredFrameThicknesScreenSaver      | Da bei manchen Anlagen am Rande des Bildschirms Fragmente zu sehen sind, muss der Rand-Bereich zur Bildschirmschoner-Erkennung ausgeblendet werden. Die Breite dieses Bereichs wird durch diesen Parameter bestimmt (Default: 3 Pixel).
 
 
