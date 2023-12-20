@@ -97,6 +97,8 @@ Es enthält aktuell (Stand 15.06.2021) folgenden Inhalt:
 		enable="false"
 		brokerUrl="192.168.0.71"
 		port="1883"
+		userName="MQTT-User-Name"
+		passwordCrypt="MQTT-Password-AES-coded"
 		subscribeQoS="1"
 		publishQoS="1"
 		idPrefix="SolvisSmartHomeServer"
@@ -208,6 +210,8 @@ Wert         | Bedeutung
 enable       | True enabled die MQTT-Schnittstelle
 brokerUrl    | Url des Brokers (ohne Protokoll)
 port         | Port dees Brokers, Standard ist 1883
+userName     | MQTT-User
+passwordCrypt| MQTT-Password AES-256 verschlüsselt 
 subscribeQoS | Quality of service zum Empfang (0 … 2)
 publishQoS   | Quality of service zum Sendeng (0 … 2)
 idPrefix     | MQTT-ClientId des Servers (wird mit einer Zufallsnummer ergänzt). Wird bei der Verbindung mit dem MQTT-Broker benötigt und definiert den Server eindeutig im MQTT-System. Dadurch sind MQTT-Reconnections möglich.
